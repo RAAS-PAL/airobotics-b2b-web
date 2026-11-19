@@ -87,11 +87,22 @@ sizes — on light sections use `amber-deep`, or amber only for fills and large 
 
 | Role | Face | Notes |
 |---|---|---|
-| Display | **Archivo** | `.display` class: `font-stretch: 125%`, uppercase, weight 800 — reads like equipment badging |
-| Body | **IBM Plex Sans** | |
-| Data | **IBM Plex Mono** | `.stencil` class for eyebrows/labels; all specs and numbers |
+| Display | **IBM Plex Sans** 600 | `.display`: caps, `text-wrap: balance`. Tracking and leading follow the size through one formula each (−0.01em / 1.0 at 60px to +0.036em / 1.33 at 14px) |
+| Body | **IBM Plex Sans** | Tailwind's text and leading utilities |
+| Data | **IBM Plex Mono** | `.stencil` for eyebrows and labels (12px, 0.14em); `.tag` for small chips, readouts and codes (11px, 0.12em, caps); all specs and numbers |
+| Thai | **IBM Plex Sans Thai** | behind every Latin face; Plex has no Thai glyphs |
 
 Numbers are always mono + `tabular-nums` — specs should read like instrument readouts.
+
+**Thai rules (globals.css, `:root[lang="th"]`):** no letter-spacing anywhere
+(`.display`, `.stencil`, `.tag`, `.caps`), no case transforms, a 12px floor for
+`.tag`, and more leading set through Tailwind's own theme variables
+(`--text-sm--line-height: 1.65`, `--leading-relaxed: 1.75`, …), so every
+utility picks it up. Display leading runs 1.35 at 60px to 1.6 at 14px. Never
+hand-write `tracking-[…]` or `text-[0.6rem]`-style sizes: use `.tag` / `.caps`.
+
+Small amber text on the light paper sections uses `amber-ink` (#A05500, 5.3:1);
+`amber-deep` stays for fills and rules only.
 
 ### Signature motifs
 
@@ -100,11 +111,34 @@ Numbers are always mono + `tabular-nums` — specs should read like instrument r
 - **Stencil eyebrows** — mono uppercase label preceded by a small amber square.
 - **Scanner stage** — the homepage robot spotlight (see §5).
 
+### Header
+
+The sticky header is the **only translucent surface** (`.header-material`: 78%
+graphite, blur 20px; solid under reduced transparency or more contrast). No
+hard bottom line: a short shade fades in once content scrolls under it.
+Current page = `aria-current` + an amber bar on the header's bottom edge.
+Desktop nav from **1024px** (English labels overflowed below that); the phone
+menu (`components/mobile-menu.tsx`) is a sheet over a dimmed page with a
+swipe-up dismiss. Below 640px the wordmark folds to its A mark once the first
+section has scrolled away, making room for the quote button.
+
 ### Motion
 
-`.reveal` + `components/reveal.tsx` (IntersectionObserver adds `.in-view`).
-`prefers-reduced-motion` is honoured globally in `globals.css` and via `useReducedMotion()`
-in the spotlight. **Every animation must survive being switched off.**
+Rules: respond on press, nothing animates on constantly repeated actions,
+transform/opacity only, **every animation must survive being switched off.**
+
+- **Press feedback:** `.press` (buttons, tabs: 0.97), `.press-card` (0.985),
+  `.press-text` (dims). 60ms in, 160ms out. Add one to anything pressable.
+- **Reveals:** `components/reveal.tsx`. Nothing is hidden in the server HTML;
+  only blocks still below the fold after load wait, then rise 8px in 300ms
+  when they come up from below. A block that lands mid-screen (nav jump,
+  fling) is simply shown. Never wrap above-the-fold content in it.
+- **Loops** (scan beam, point cloud, underglows) are CSS keyframes and pause
+  off screen via `components/offscreen-pause.tsx`.
+- Strong ease-out token: `--ease-strong`. Springs (Motion) only in the phone
+  menu, no bounce unless a flick carried momentum.
+- Reduced motion is handled in CSS, never by branching the render on
+  `useReducedMotion()` (that caused a hydration error on the home page).
 
 ---
 
@@ -170,16 +204,17 @@ slug to every row, or its column renders blank.
 | `/contact` | Quote form. Accepts `?robot=<slug>` to pre-select a machine |
 | `not-found` | 404 |
 
-### The homepage spotlight — `components/robot-spotlight.tsx`
+### The homepage finder — `components/robot-spotlight.tsx`
 
-A deliberate answer to Cenobots' generic particle carousel. Everything animated is
-something the robot **actually does**: a LiDAR-style sweep beam crosses the stage, spec
-callouts ping in like radar contacts anchored to real parts of the machine, the robot's
-own amber beacon breathes, and a fixed point-cloud flickers. Positions are hard-coded
-(not random) so server and client markup match — **don't introduce `Math.random()` here.**
-
-Currently shows the L3 only, labelled `01 / 05`. It's props-driven, so cycling through
-the fleet is a straightforward extension.
+"Which machine fits your floor?": six situation tabs (the full WAI tabs
+pattern: one tab stop, arrows, Home/End) and a scanner stage with **one slide
+per model**, robot and readouts together, at a fixed height (wide machines are
+drawn shorter so they never run under the edge readouts). The stage is a
+native scroll-snap row: phones swipe it with the browser's own momentum and
+the tabs follow. A tab click switches in the same frame with an 8px settle;
+arrow keys switch without motion. The answers share one grid cell so nothing
+below moves. Point-cloud positions are hard-coded so server and client markup
+match — **don't introduce `Math.random()` here.**
 
 ### The quote form — `app/contact/`
 
@@ -214,10 +249,11 @@ to English, and redirects any unprefixed path.
 are swapped and the spec-table unit toggle is hidden on Thai. See
 `docs/translation/README.md`.
 
-**Thai needs its own font.** Saira and IBM Plex carry no Thai glyphs, so
-Noto Sans Thai is loaded and sits behind them in every stack. `globals.css`
-also relaxes the display treatment for Thai — no uppercase, looser leading —
-because Thai has no letter case and its tone marks clip at tight line-height.
+**Thai needs its own font.** IBM Plex carries no Thai glyphs, so IBM Plex
+Sans Thai is loaded and sits behind it in every stack. `globals.css` also
+relaxes the type for Thai (no case, no tracking, more leading) because Thai
+has no letter case and its tone marks clip at tight line-height; see the Thai
+rules under Typography.
 
 ## 6. Environment gotchas
 
@@ -241,6 +277,15 @@ These have each cost time at least once.
 
 5. **Git reports `LF will be replaced by CRLF`** on every file. Cosmetic; a
    `.gitattributes` with `* text=auto eol=lf` would silence it. Not yet added.
+
+6. **The dev server can keep a stale 404 for a path it saw before a new route
+   existed.** After adding `app/[lang]/[...rest]`, `/th/no-such-page` (requested
+   earlier) still came back bare in dev while every new path and the production
+   build were correct. Check routing changes on `next build` + `next start`.
+
+7. **Headless touch emulation doesn't show `:active`** (neither raw CDP touches
+   nor synthesized taps), and synthesized scroll gestures don't scroll at all.
+   Drive swipes with `Input.dispatchTouchEvent`; check press states with a mouse.
 
 ---
 
