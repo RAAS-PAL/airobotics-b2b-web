@@ -17,6 +17,8 @@ import { isLocale, localePath, type Locale } from "@/lib/i18n/config";
 import { Faq, FaqJsonLd } from "@/components/faq";
 import { OrganizationJsonLd } from "@/components/organization-json-ld";
 import { faqIds } from "@/lib/faq";
+import { OffscreenPause } from "@/components/offscreen-pause";
+import heroLead from "@/public/robots/fleet/l3.webp";
 
 export async function generateMetadata({
   params,
@@ -73,6 +75,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
     <>
       {/* ── Hero ─────────────────────────────────────────────── */}
       <section className="relative isolate overflow-hidden bg-ink">
+        <OffscreenPause />
         <Image
           src={homeHero}
           alt={t("ALT.home_hero")}
@@ -108,8 +111,30 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             </p>
           </div>
 
-          {/* lets the aisle and its vanishing point breathe */}
-          <div className="min-h-[14svh] flex-1" aria-hidden="true" />
+          {/* Lets the aisle and its vanishing point breathe. Below lg, where
+              the fleet line is hidden, one machine stands here: a phone's
+              first screen used to show no robot at all. Lazy, so a desktop
+              (where it is display:none) never downloads it. */}
+          <div
+            className="flex min-h-[14svh] flex-1 items-end justify-center"
+            aria-hidden="true"
+          >
+            <div className="relative mb-3 lg:hidden [@media(max-height:500px)]:hidden">
+              <span
+                className="absolute bottom-0 left-1/2 block h-10 w-[165%] -translate-x-1/2 translate-y-[38%]"
+                style={{
+                  background:
+                    "radial-gradient(ellipse at center, rgba(255,193,96,0.5) 0%, rgba(255,154,31,0.22) 42%, transparent 72%)",
+                }}
+              />
+              <Image
+                src={heroLead}
+                alt=""
+                className="relative h-[clamp(8.5rem,24svh,14rem)] w-auto"
+                sizes="150px"
+              />
+            </div>
+          </div>
 
           {/* subcopy and actions on the ground, below the machine */}
           <div className="max-w-2xl">
@@ -132,7 +157,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             </div>
             <a
               href="#finder"
-              className="stencil mt-9 inline-block animate-pulse text-fog transition-colors hover:text-amber"
+              className="press-text stencil mt-9 inline-block text-fog hover:text-amber"
             >
               <span aria-hidden="true">▼ </span>
               {t("HOME.hero.scroll_cue")}

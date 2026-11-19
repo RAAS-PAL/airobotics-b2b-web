@@ -2,10 +2,10 @@
 
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
-import { useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import type { Robot } from "@/lib/robots";
 import { Eyebrow } from "@/components/ui";
+import { OffscreenPause } from "@/components/offscreen-pause";
 import { localePath, type Locale } from "@/lib/i18n/config";
 
 import l3 from "@/public/robots/fleet/l3.webp";
@@ -55,6 +55,18 @@ const CORNERS = [
   "bottom-3 right-3 border-b-2 border-r-2",
 ] as const;
 
+/* Choosing a model from the tabs or the keyboard settles everything that
+   changed (the robot, its readouts, the answer) as one unit: 8px on a strong
+   ease-out, readable from the first frame since nothing fades. Swipes get no
+   settle; there the finger is the motion. */
+const SETTLE: Keyframe[] = [{ transform: "translateY(8px)" }, { transform: "none" }];
+const SETTLE_TIMING: KeyframeAnimationOptions = {
+  duration: 220,
+  easing: "cubic-bezier(0.23, 1, 0.32, 1)",
+};
+/* the tab grid is three across at every width: Up and Down move by a row */
+const COLUMNS = 3;
+
 /** Machine finder. The selector is labelled by *situation* rather than model
  *  number, because a first-time visitor knows their building, not our SKUs —
  *  so the section answers "which one do I need?" instead of listing what we
@@ -80,16 +92,88 @@ export function RobotSpotlight({
   strings: SpotlightStrings;
 }) {
   const [active, setActive] = useState(0);
-  const still = useReducedMotion() ?? false;
+  const activeRef = useRef(0);
+  const settleNext = useRef(false);
+  const scrollerRef = useRef<HTMLDivElement>(null);
+  const panelsRef = useRef<HTMLDivElement>(null);
+  const tabsRef = useRef<(HTMLButtonElement | null)[]>([]);
 
   const robot = robots[active];
-  const { img, beacon } = stage[robot.slug];
-  const readouts = robot.heroStats.slice(0, 3).map((stat, i) => ({
-    pos: READOUTS[i],
-    value: stat.value,
-    unit: stat.unit,
-    label: stat.label,
-  }));
+
+  /* From a tab or a key: the stage goes straight to the model, without
+     travelling past the ones in between, and the switch is the same frame.
+     Arrow keys switch without the settle: keyboard moves repeat quickly, and
+     motion on each would only make them feel slower. */
+  const choose = (i: number, settle = true) => {
+    if (i === active) return;
+    settleNext.current = settle;
+    setActive(i);
+    const scroller = scrollerRef.current;
+    if (scroller) {
+      scroller.scrollTo({ left: i * scroller.clientWidth, behavior: "instant" });
+    }
+  };
+
+  useEffect(() => {
+    activeRef.current = active;
+    if (!settleNext.current) return;
+    settleNext.current = false;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const slide = scrollerRef.current?.children[active]?.firstElementChild;
+    const panel = panelsRef.current?.children[active];
+    for (const el of [slide, panel]) {
+      if (el instanceof HTMLElement) el.animate(SETTLE, SETTLE_TIMING);
+    }
+  }, [active]);
+
+  /* A swipe on the stage is the browser's own scroll: its momentum, its snap.
+     The tabs follow whichever model is centred, and a resize keeps the chosen
+     model in place. */
+  useEffect(() => {
+    const scroller = scrollerRef.current;
+    if (!scroller) return;
+    let frame = 0;
+    const onScroll = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const i = Math.round(scroller.scrollLeft / scroller.clientWidth);
+        if (i >= 0 && i < robots.length) setActive(i);
+      });
+    };
+    const resize = new ResizeObserver(() => {
+      scroller.scrollTo({
+        left: activeRef.current * scroller.clientWidth,
+        behavior: "instant",
+      });
+    });
+    scroller.addEventListener("scroll", onScroll, { passive: true });
+    resize.observe(scroller);
+    return () => {
+      scroller.removeEventListener("scroll", onScroll);
+      resize.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, [robots.length]);
+
+  // The tabs pattern: one tab stop, arrows move between models and choose.
+  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    const n = robots.length;
+    const step: Record<string, number> = {
+      ArrowRight: 1,
+      ArrowLeft: -1,
+      ArrowDown: COLUMNS,
+      ArrowUp: -COLUMNS,
+    };
+    let next: number | null = null;
+    if (e.key in step) next = (active + step[e.key] + n) % n;
+    else if (e.key === "Home") next = 0;
+    else if (e.key === "End") next = n - 1;
+    if (next === null) return;
+    e.preventDefault();
+    choose(next, false);
+    tabsRef.current[next]?.focus();
+  };
 
   return (
     <section
@@ -97,9 +181,11 @@ export function RobotSpotlight({
       aria-labelledby="finder-title"
       className="scroll-mt-16 border-b border-line bg-base"
     >
-      <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 sm:py-20 lg:grid-cols-[1fr_1.15fr]">
-        {/* ── Finder ── */}
-        <div>
+      {/* One grid, so a phone reads heading, tabs, the robot, then the answer
+          (the stage used to come last, below the buttons). From lg the stage
+          takes the right column across every row. */}
+      <div className="mx-auto grid max-w-6xl px-5 py-16 sm:py-20 lg:grid-cols-[1fr_1.15fr] lg:grid-rows-[auto_auto_auto_auto_1fr] lg:gap-x-12">
+        <div className="lg:col-start-1">
           <Eyebrow>{strings.eyebrow}</Eyebrow>
           <h2
             id="finder-title"
@@ -110,96 +196,57 @@ export function RobotSpotlight({
           <p className="mt-4 max-w-md text-sm leading-relaxed text-fog">
             {strings.intro}
           </p>
-
-          {/* Situation-led selector: what you have, not what we stock */}
-          <div
-            role="tablist"
-            aria-label={strings.tablistLabel}
-            className="mt-7 grid grid-cols-3 gap-px border border-line bg-line"
-          >
-            {robots.map((r, i) => (
-              <button
-                key={r.slug}
-                type="button"
-                role="tab"
-                aria-selected={i === active}
-                onClick={() => setActive(i)}
-                className={`press px-2 py-3 text-center ${
-                  i === active
-                    ? "bg-amber text-ink"
-                    : "bg-surface hover:bg-raise"
-                }`}
-              >
-                <span
-                  className={`block text-xs font-semibold leading-tight ${
-                    i === active ? "text-ink" : "text-snow"
-                  }`}
-                >
-                  {r.bestFor}
-                </span>
-                <span
-                  className={`tag mt-1 block ${
-                    i === active ? "text-ink/70" : "text-fog"
-                  }`}
-                >
-                  {r.model}
-                </span>
-              </button>
-            ))}
-          </div>
-
-          {/* The answer, keyed so it replays on every swap */}
-          <motion.div
-            key={robot.slug}
-            initial={still ? false : { opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
-            className="mt-8"
-          >
-            <p className="flex items-baseline gap-3">
-              <span className="display text-4xl text-snow sm:text-5xl">
-                {robot.model}
-              </span>
-              <span className="stencil text-fog">{robot.kind}</span>
-            </p>
-            <p className="mt-4 max-w-md leading-relaxed text-cloud">
-              {robot.pickIf}
-            </p>
-
-            <div className="mt-6">
-              <p className="stencil text-amber">{strings.worksIn}</p>
-              <ul className="mt-3 flex flex-wrap gap-2">
-                {robot.environments.map((env) => (
-                  <li
-                    key={env}
-                    className="border border-line px-2.5 py-1 tag text-cloud"
-                  >
-                    {env}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </motion.div>
-
-          <div className="mt-8 flex flex-wrap gap-4">
-            <Link
-              href={localePath(locale, `/robots/${robot.slug}`)}
-              className="press stencil rounded-sm bg-amber px-7 py-4 text-ink hover:bg-amber-hot"
-            >
-              {strings.viewTemplate.replace("{model}", robot.model)}
-            </Link>
-            <Link
-              href={localePath(locale, "/robots")}
-              className="press stencil rounded-sm border border-snow/40 px-7 py-4 text-snow hover:border-snow hover:bg-snow/10"
-            >
-              {strings.compare}
-            </Link>
-          </div>
         </div>
 
-        {/* ── Scanner stage ── */}
-        <div className="relative">
+        {/* Situation-led selector: what you have, not what we stock */}
+        <div
+          role="tablist"
+          aria-label={strings.tablistLabel}
+          onKeyDown={onKeyDown}
+          className="mt-7 grid grid-cols-3 gap-px border border-line bg-line lg:col-start-1"
+        >
+          {robots.map((r, i) => (
+            <button
+              key={r.slug}
+              ref={(el) => {
+                tabsRef.current[i] = el;
+              }}
+              type="button"
+              role="tab"
+              id={`finder-tab-${r.slug}`}
+              aria-selected={i === active}
+              aria-controls={`finder-panel-${r.slug}`}
+              tabIndex={i === active ? 0 : -1}
+              onClick={() => choose(i)}
+              className={`press px-2 py-3 text-center ${
+                i === active ? "bg-amber text-ink" : "bg-surface hover:bg-raise"
+              }`}
+            >
+              <span
+                className={`block text-xs font-semibold leading-tight ${
+                  i === active ? "text-ink" : "text-snow"
+                }`}
+              >
+                {r.bestFor}
+              </span>
+              <span
+                className={`tag mt-1 block ${
+                  i === active ? "text-ink/70" : "text-fog"
+                }`}
+              >
+                {r.model}
+              </span>
+            </button>
+          ))}
+        </div>
+
+        {/* ── Scanner stage: one slide per model, the robot and its readouts
+            together, at one fixed height whatever the machine's shape. A
+            visual companion to the answer, which carries the same facts for
+            screen readers, so the stage itself is hidden from them. ── */}
+        <div className="mt-8 lg:col-start-2 lg:row-span-5 lg:row-start-1 lg:mt-0 lg:self-center">
           <div className="grid-plate relative overflow-hidden border border-line bg-surface">
+            <OffscreenPause />
             {CORNERS.map((pos) => (
               <span
                 key={pos}
@@ -208,7 +255,10 @@ export function RobotSpotlight({
               />
             ))}
 
-            <p className="absolute right-5 top-4 z-20 font-mono text-xs tabular-nums text-fog">
+            <p
+              aria-hidden="true"
+              className="absolute right-5 top-4 z-20 font-mono text-xs tabular-nums text-fog"
+            >
               <span className="text-amber">
                 {String(active + 1).padStart(2, "0")}
               </span>
@@ -217,131 +267,196 @@ export function RobotSpotlight({
             </p>
 
             {POINTS.map((p, i) => (
-              <motion.span
+              <span
                 key={i}
                 aria-hidden="true"
-                className={`absolute z-0 h-1 w-1 rounded-full ${
+                className={`finder-point absolute z-0 h-1 w-1 rounded-full ${
                   p.hot ? "bg-amber" : "bg-fog"
                 }`}
-                style={{ left: `${p.x}%`, top: `${p.y}%` }}
-                animate={still ? { opacity: 0.3 } : { opacity: [0.08, 0.55, 0.08] }}
-                transition={
-                  still
-                    ? undefined
-                    : {
-                        duration: 3 + (i % 5) * 0.7,
-                        delay: p.d,
-                        repeat: Infinity,
-                        ease: "easeInOut",
-                      }
-                }
+                style={{
+                  left: `${p.x}%`,
+                  top: `${p.y}%`,
+                  animationDuration: `${3 + (i % 5) * 0.7}s`,
+                  animationDelay: `${p.d}s`,
+                }}
               />
             ))}
 
-            {!still && (
-              <motion.div
-                aria-hidden="true"
-                className="absolute inset-x-4 z-10 h-px"
+            {/* the sweep: the wrapper is the stage's height, so translating
+                it by a percentage moves the beam down the stage */}
+            <div
+              aria-hidden="true"
+              className="finder-scan pointer-events-none absolute inset-x-4 top-0 z-10 h-full"
+            >
+              <span
+                className="block h-px w-full"
                 style={{
                   background:
                     "linear-gradient(90deg, transparent, var(--color-amber) 20%, var(--color-amber) 80%, transparent)",
                   boxShadow: "0 0 18px 2px rgba(255, 154, 31, 0.35)",
                 }}
-                animate={{ top: ["7%", "90%", "7%"] }}
-                transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-              />
-            )}
-
-            {/* keyed on slug so swapping replays the machine entrance */}
-            <div
-              key={robot.slug}
-              className="relative mx-auto my-10 w-[52%] max-w-xs sm:my-12"
-            >
-              <motion.div
-                initial={still ? false : { opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, ease: "easeOut" }}
-              >
-                <Image
-                  src={img}
-                  alt={`${robot.model} ${robot.kind}, front view`}
-                  className="relative z-[5] h-auto w-full"
-                  sizes="(min-width: 1024px) 340px, 52vw"
-                />
-              </motion.div>
-
-              <motion.span
-                aria-hidden="true"
-                className="absolute z-[6] h-6 w-6 rounded-full bg-amber blur-md"
-                style={{
-                  left: `${beacon.x}%`,
-                  top: `${beacon.y}%`,
-                  transform: "translate(-50%, -50%)",
-                }}
-                animate={
-                  still ? { opacity: 0.5 } : { opacity: [0.15, 0.7, 0.15] }
-                }
-                transition={
-                  still
-                    ? undefined
-                    : { duration: 2.4, repeat: Infinity, ease: "easeInOut" }
-                }
               />
             </div>
 
-            {/* ── Edge readouts: figures about the machine, not labels of parts ── */}
-            {readouts.map((r, i) => (
-              <motion.div
-                key={`${robot.slug}-${r.label}`}
-                className={`absolute z-20 hidden w-32 border border-line bg-base/90 px-3 py-2 backdrop-blur-sm sm:block ${r.pos}`}
-                initial={still ? false : { opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.35 + i * 0.18, duration: 0.4 }}
-              >
-                <span className="flex items-center gap-2">
-                  <motion.span
-                    aria-hidden="true"
-                    className="block h-1.5 w-1.5 shrink-0 bg-amber"
-                    animate={still ? { opacity: 0.8 } : { opacity: [0.35, 1, 0.35] }}
-                    transition={
-                      still
-                        ? undefined
-                        : {
-                            duration: 2.2,
-                            repeat: Infinity,
-                            ease: "easeInOut",
-                            delay: i * 0.5,
-                          }
-                    }
-                  />
-                  <span className="font-mono text-sm font-semibold tabular-nums text-snow">
-                    {r.value}
-                    <span className="ml-0.5 text-xs font-normal text-fog">
-                      {r.unit}
-                    </span>
-                  </span>
-                </span>
-                <span className="tag mt-1 block text-fog">
-                  {r.label}
-                </span>
-              </motion.div>
-            ))}
-          </div>
+            <div
+              ref={scrollerRef}
+              aria-hidden="true"
+              tabIndex={-1}
+              className="relative z-[5] flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            >
+              {robots.map((r) => {
+                const { img, beacon } = stage[r.slug];
+                const readouts = r.heroStats.slice(0, 3);
+                return (
+                  <div
+                    key={r.slug}
+                    className="w-full shrink-0 snap-center [container-type:inline-size]"
+                  >
+                    <div className="relative h-full">
+                      {/* One floor line and one height for every machine, but
+                          never wider than the space the edge readouts leave
+                          (from sm, where they sit beside it): a wide machine
+                          like the V3 is drawn shorter instead of running under
+                          them. */}
+                      <div className="mx-auto my-10 flex h-56 items-end justify-center [--reserve:0px] sm:my-12 sm:h-72 sm:[--reserve:19rem] lg:h-[26rem]">
+                        <div
+                          className="relative"
+                          style={{
+                            height: `min(100%, calc((100cqw - var(--reserve)) * ${(
+                              img.height / img.width
+                            ).toFixed(3)}))`,
+                          }}
+                        >
+                          <Image
+                            src={img}
+                            alt=""
+                            className="relative z-[5] h-full w-auto"
+                            sizes="(min-width: 1024px) 360px, (min-width: 640px) 240px, 200px"
+                          />
+                          <span
+                            className="finder-beacon absolute z-[6] h-6 w-6 rounded-full bg-amber blur-md"
+                            style={{
+                              left: `${beacon.x}%`,
+                              top: `${beacon.y}%`,
+                              transform: "translate(-50%, -50%)",
+                            }}
+                          />
+                        </div>
+                      </div>
 
-          {/* mobile fallback for the hidden readouts */}
-          <dl className="mt-4 grid grid-cols-3 gap-px border border-line bg-line sm:hidden">
-            {readouts.map((r) => (
-              <div key={r.label} className="bg-surface p-3">
-                <dt className="tag text-fog">
-                  {r.label}
-                </dt>
-                <dd className="mt-1 font-mono text-sm font-semibold tabular-nums text-snow">
-                  {r.value}
-                  <span className="ml-0.5 text-xs text-fog">{r.unit}</span>
-                </dd>
+                      {/* edge readouts: figures about the machine, not labels of parts */}
+                      {readouts.map((s, i) => (
+                        <div
+                          key={s.label}
+                          className={`absolute z-20 hidden w-32 border border-line bg-base px-3 py-2 sm:block ${READOUTS[i]}`}
+                        >
+                          <span className="flex items-center gap-2">
+                            <span
+                              className="finder-blink block h-1.5 w-1.5 shrink-0 bg-amber"
+                              style={{ animationDelay: `${i * 0.5}s` }}
+                            />
+                            <span className="font-mono text-sm font-semibold tabular-nums text-snow">
+                              {s.value}
+                              <span className="ml-0.5 text-xs font-normal text-fog">
+                                {s.unit}
+                              </span>
+                            </span>
+                          </span>
+                          <span className="tag mt-1 block text-fog">
+                            {s.label}
+                          </span>
+                        </div>
+                      ))}
+
+                      {/* on a phone the readouts sit under the robot */}
+                      <dl className="mx-4 mb-4 grid grid-cols-3 gap-px border border-line bg-line sm:hidden">
+                        {readouts.map((s) => (
+                          <div key={s.label} className="bg-surface p-3">
+                            <dt className="tag text-fog">{s.label}</dt>
+                            <dd className="mt-1 font-mono text-sm font-semibold tabular-nums text-snow">
+                              {s.value}
+                              <span className="ml-0.5 text-xs text-fog">
+                                {s.unit}
+                              </span>
+                            </dd>
+                          </div>
+                        ))}
+                      </dl>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+
+        {/* The answers share one grid cell, so the block is always as tall as
+            the longest and nothing below moves when the model changes. */}
+        <div ref={panelsRef} className="mt-8 grid lg:col-start-1">
+          {robots.map((r, i) => {
+            const current = i === active;
+            return (
+              <div
+                key={r.slug}
+                role="tabpanel"
+                id={`finder-panel-${r.slug}`}
+                aria-labelledby={`finder-tab-${r.slug}`}
+                tabIndex={current ? 0 : -1}
+                inert={!current}
+                className={`[grid-area:1/1] ${current ? "" : "invisible"}`}
+              >
+                <p className="flex items-baseline gap-3">
+                  <span className="display text-4xl text-snow sm:text-5xl">
+                    {r.model}
+                  </span>
+                  <span className="stencil text-fog">{r.kind}</span>
+                </p>
+                <p className="mt-4 max-w-md leading-relaxed text-cloud">
+                  {r.pickIf}
+                </p>
+                {/* the stage's readouts, for screen readers */}
+                <dl className="sr-only">
+                  {r.heroStats.slice(0, 3).map((s) => (
+                    <div key={s.label}>
+                      <dt>{s.label}</dt>
+                      <dd>
+                        {s.value} {s.unit}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+
+                <div className="mt-6">
+                  <p className="stencil text-amber">{strings.worksIn}</p>
+                  <ul className="mt-3 flex flex-wrap gap-2">
+                    {r.environments.map((env) => (
+                      <li
+                        key={env}
+                        className="border border-line px-2.5 py-1 tag text-cloud"
+                      >
+                        {env}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
-            ))}
-          </dl>
+            );
+          })}
+        </div>
+
+        <div className="mt-8 flex flex-wrap gap-4 lg:col-start-1">
+          <Link
+            href={localePath(locale, `/robots/${robot.slug}`)}
+            className="press stencil rounded-sm bg-amber px-7 py-4 text-ink hover:bg-amber-hot"
+          >
+            {strings.viewTemplate.replace("{model}", robot.model)}
+          </Link>
+          <Link
+            href={localePath(locale, "/robots")}
+            className="press stencil rounded-sm border border-snow/40 px-7 py-4 text-snow hover:border-snow hover:bg-snow/10"
+          >
+            {strings.compare}
+          </Link>
         </div>
       </div>
     </section>
