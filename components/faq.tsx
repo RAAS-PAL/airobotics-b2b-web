@@ -31,7 +31,7 @@ export function Faq({
           {items.map((item, i) => (
             <Reveal key={item.q} delay={Math.min(i, 4) * 60}>
               <details className="group border-b border-line">
-                <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-5 text-left font-medium text-snow transition-colors hover:text-amber focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber [&::-webkit-details-marker]:hidden">
+                <summary className="press-text flex cursor-pointer list-none items-start justify-between gap-6 py-5 text-left font-medium text-snow hover:text-amber focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber [&::-webkit-details-marker]:hidden">
                   <span>{item.q}</span>
                   {/* + rotates into × when the answer is open */}
                   <span

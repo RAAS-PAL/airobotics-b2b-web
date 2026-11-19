@@ -124,7 +124,7 @@ export function RobotSpotlight({
                 role="tab"
                 aria-selected={i === active}
                 onClick={() => setActive(i)}
-                className={`px-2 py-3 text-center transition-colors ${
+                className={`press px-2 py-3 text-center ${
                   i === active
                     ? "bg-amber text-ink"
                     : "bg-surface hover:bg-raise"
@@ -184,13 +184,13 @@ export function RobotSpotlight({
           <div className="mt-8 flex flex-wrap gap-4">
             <Link
               href={localePath(locale, `/robots/${robot.slug}`)}
-              className="stencil rounded-sm bg-amber px-7 py-4 text-ink transition-colors hover:bg-amber-hot"
+              className="press stencil rounded-sm bg-amber px-7 py-4 text-ink hover:bg-amber-hot"
             >
               {strings.viewTemplate.replace("{model}", robot.model)}
             </Link>
             <Link
               href={localePath(locale, "/robots")}
-              className="stencil rounded-sm border border-snow/40 px-7 py-4 text-snow transition-colors hover:border-snow hover:bg-snow/10"
+              className="press stencil rounded-sm border border-snow/40 px-7 py-4 text-snow hover:border-snow hover:bg-snow/10"
             >
               {strings.compare}
             </Link>

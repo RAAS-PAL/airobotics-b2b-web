@@ -108,7 +108,7 @@ export default async function RobotPage({
         <div className="relative z-10 mx-auto flex min-h-[80svh] max-w-6xl flex-col justify-center px-5 py-20">
           <div className="max-w-xl">
             <nav aria-label="Breadcrumb" className="stencil text-fog">
-              <Link href={localePath(locale, "/robots")} className="hover:text-snow">
+              <Link href={localePath(locale, "/robots")} className="press-text hover:text-snow">
                 {t("ROBOTDETAIL.breadcrumb")}
               </Link>
               <span aria-hidden="true"> / </span>
@@ -136,13 +136,13 @@ export default async function RobotPage({
             <div className="mt-9 flex flex-wrap gap-4">
               <Link
                 href={localePath(locale, `/quote?robot=${robot.slug}`)}
-                className="stencil rounded-sm bg-amber px-7 py-4 text-ink transition-colors hover:bg-amber-hot"
+                className="press stencil rounded-sm bg-amber px-7 py-4 text-ink hover:bg-amber-hot"
               >
                 {t("ROBOTDETAIL.cta_quote")}
               </Link>
               <a
                 href="#specs"
-                className="stencil rounded-sm border border-snow/40 px-7 py-4 text-snow transition-colors hover:border-snow hover:bg-snow/10"
+                className="press stencil rounded-sm border border-snow/40 px-7 py-4 text-snow hover:border-snow hover:bg-snow/10"
               >
                 {t("ROBOTDETAIL.cta_specs")}
               </a>
@@ -326,7 +326,7 @@ export default async function RobotPage({
               </h2>
               <Link
                 href={localePath(locale, "/robots")}
-                className="stencil text-amber hover:text-amber-hot"
+                className="press-text stencil text-amber hover:text-amber-hot"
               >
                 {t("ROBOTDETAIL.crosssell_link")}
               </Link>

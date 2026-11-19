@@ -195,7 +195,7 @@ export default async function FleetPage({
                     >
                       <Link
                         href={localePath(locale, `/robots/${r.slug}`)}
-                        className="display text-lg text-snow hover:text-amber"
+                        className="press-text display text-lg text-snow hover:text-amber"
                       >
                         {r.model}
                       </Link>
@@ -233,7 +233,7 @@ export default async function FleetPage({
                     <td key={r.slug} className="px-4 py-5 align-top">
                       <Link
                         href={localePath(locale, `/quote?robot=${r.slug}`)}
-                        className="stencil text-amber hover:text-amber-hot"
+                        className="press-text stencil text-amber hover:text-amber-hot"
                       >
                         {t("FLEET.table.cta")}
                       </Link>

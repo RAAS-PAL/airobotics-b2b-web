@@ -64,7 +64,7 @@ export default async function ContactDetailsPage({
                 </p>
                 <a
                   href={`tel:${contact.phone.dial}`}
-                  className="mt-3 inline-block font-mono text-2xl text-snow transition-colors hover:text-amber sm:text-3xl"
+                  className="press-text mt-3 inline-block font-mono text-2xl text-snow hover:text-amber sm:text-3xl"
                 >
                   {contact.phone.display}
                 </a>
@@ -76,7 +76,7 @@ export default async function ContactDetailsPage({
                 </p>
                 <a
                   href={`mailto:${contact.email}`}
-                  className="mt-3 inline-block break-all font-mono text-lg text-snow transition-colors hover:text-amber sm:text-xl"
+                  className="press-text mt-3 inline-block break-all font-mono text-lg text-snow hover:text-amber sm:text-xl"
                 >
                   {contact.email}
                 </a>
@@ -144,7 +144,7 @@ export default async function ContactDetailsPage({
                     href={contact.line.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="stencil text-amber transition-colors hover:text-amber-hot"
+                    className="press-text stencil text-amber hover:text-amber-hot"
                   >
                     {t("CONTACTPAGE.line_open")} →
                   </a>
@@ -167,7 +167,7 @@ export default async function ContactDetailsPage({
             </div>
             <Link
               href={localePath(locale, "/quote")}
-              className="stencil shrink-0 rounded-sm bg-amber px-7 py-4 text-ink transition-colors hover:bg-amber-hot"
+              className="press stencil shrink-0 rounded-sm bg-amber px-7 py-4 text-ink hover:bg-amber-hot"
             >
               {t("CONTACTPAGE.quote_cta")}
             </Link>

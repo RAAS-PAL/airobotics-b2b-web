@@ -22,7 +22,7 @@ export function RobotCard({
   return (
     <Link
       href={localePath(locale, `/robots/${robot.slug}`)}
-      className="group flex h-full flex-col border border-line bg-surface transition-colors hover:border-amber/60"
+      className="press-card group flex h-full flex-col border border-line bg-surface hover:border-amber/60"
     >
       <div className="relative flex h-56 items-center justify-center overflow-hidden bg-raise">
         {product ? (

@@ -30,7 +30,7 @@ export async function QuoteBand({
         </div>
         <Link
           href={href}
-          className="group relative shrink-0 rounded-sm bg-amber px-8 py-4 text-ink transition-colors hover:bg-amber-hot"
+          className="press group relative shrink-0 rounded-sm bg-amber px-8 py-4 text-ink hover:bg-amber-hot"
         >
           <span className="stencil">{t("QUOTEBAND.cta")}</span>
           <span

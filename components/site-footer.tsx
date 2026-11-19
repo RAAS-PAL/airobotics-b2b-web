@@ -29,7 +29,7 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
               <li key={r.slug}>
                 <Link
                   href={localePath(locale, `/robots/${r.slug}`)}
-                  className="text-fog transition-colors hover:text-snow"
+                  className="press-text text-fog hover:text-snow"
                 >
                   {r.model} — {r.kind}
                 </Link>
@@ -44,22 +44,22 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
           </h2>
           <ul className="space-y-2.5 text-sm">
             <li>
-              <Link href={localePath(locale, "/robots")} className="text-fog transition-colors hover:text-snow">
+              <Link href={localePath(locale, "/robots")} className="press-text text-fog hover:text-snow">
                 {t("FOOTER.link_compare")}
               </Link>
             </li>
             <li>
-              <Link href={`${localePath(locale)}#why`} className="text-fog transition-colors hover:text-snow">
+              <Link href={`${localePath(locale)}#why`} className="press-text text-fog hover:text-snow">
                 {t("FOOTER.link_why")}
               </Link>
             </li>
             <li>
-              <Link href={localePath(locale, "/reference")} className="text-fog transition-colors hover:text-snow">
+              <Link href={localePath(locale, "/reference")} className="press-text text-fog hover:text-snow">
                 {t("FOOTER.link_reference")}
               </Link>
             </li>
             <li>
-              <Link href={localePath(locale, "/quote")} className="text-fog transition-colors hover:text-snow">
+              <Link href={localePath(locale, "/quote")} className="press-text text-fog hover:text-snow">
                 {t("FOOTER.link_quote")}
               </Link>
             </li>
@@ -75,7 +75,7 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
           </p>
           <Link
             href={localePath(locale, "/quote")}
-            className="stencil mt-5 inline-block rounded-sm border border-amber px-4 py-2.5 text-amber transition-colors hover:bg-amber hover:text-ink"
+            className="press stencil mt-5 inline-block rounded-sm border border-amber px-4 py-2.5 text-amber hover:bg-amber hover:text-ink"
           >
             {t("FOOTER.contact_cta")}
           </Link>

@@ -104,7 +104,7 @@ export function SiteHeader({
         className="header-material sticky top-0 z-50"
       >
         <div className="relative mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
-          <Link href={localePath(locale)} className="shrink-0">
+          <Link href={localePath(locale)} className="press-text shrink-0">
             <Wordmark className="hdr-wordmark h-7 w-auto" />
           </Link>
 
@@ -117,7 +117,7 @@ export function SiteHeader({
                 href={item.href}
                 aria-current={item.current}
                 data-current={item.current ? "" : undefined}
-                className="stencil relative flex items-center whitespace-nowrap text-cloud transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:bg-amber after:opacity-0 hover:text-snow focus-visible:-outline-offset-4 data-current:text-snow data-current:after:opacity-100"
+                className="press-text stencil relative flex items-center whitespace-nowrap text-cloud after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:bg-amber after:opacity-0 hover:text-snow focus-visible:-outline-offset-4 data-current:text-snow data-current:after:opacity-100"
               >
                 {item.label}
               </Link>
@@ -131,7 +131,7 @@ export function SiteHeader({
               <Link
                 href={quoteHref}
                 aria-current={onQuotePage ? "page" : undefined}
-                className="stencil whitespace-nowrap rounded-sm bg-amber px-4 py-2.5 text-ink transition-colors hover:bg-amber-hot"
+                className="press stencil whitespace-nowrap rounded-sm bg-amber px-4 py-2.5 text-ink hover:bg-amber-hot"
               >
                 {nav.quote}
               </Link>
@@ -152,7 +152,7 @@ export function SiteHeader({
             <button
               ref={toggleRef}
               type="button"
-              className="flex h-11 w-11 items-center justify-center text-snow"
+              className="press flex h-11 w-11 items-center justify-center text-snow"
               aria-expanded={open}
               aria-controls="mobile-nav"
               aria-label={open ? nav.closeMenu : nav.openMenu}
@@ -185,7 +185,7 @@ export function SiteHeader({
             href={item.href}
             aria-current={item.current}
             data-current={item.current ? "" : undefined}
-            className="stencil flex items-center gap-3 border-b border-line py-4 text-fog before:hidden before:h-1.5 before:w-1.5 before:shrink-0 before:bg-amber data-current:text-snow data-current:before:block"
+            className="press-text stencil flex items-center gap-3 border-b border-line py-4 text-fog before:hidden before:h-1.5 before:w-1.5 before:shrink-0 before:bg-amber data-current:text-snow data-current:before:block"
           >
             {item.label}
           </Link>
@@ -196,7 +196,7 @@ export function SiteHeader({
         <Link
           href={quoteHref}
           aria-current={onQuotePage ? "page" : undefined}
-          className="stencil mt-5 block rounded-sm bg-amber px-4 py-3.5 text-center text-ink"
+          className="press stencil mt-5 block rounded-sm bg-amber px-4 py-3.5 text-center text-ink"
         >
           {nav.quote}
         </Link>
@@ -228,7 +228,7 @@ function LocaleSwitcher({
           onClick={() => {
             document.cookie = `locale=${l};path=/;max-age=31536000;samesite=lax`;
           }}
-          className={`px-2.5 py-1.5 font-mono text-[0.65rem] uppercase tracking-[0.1em] transition-colors ${
+          className={`press px-2.5 py-1.5 font-mono text-[0.65rem] uppercase tracking-[0.1em] ${
             l === locale
               ? "bg-amber text-ink"
               : "bg-surface text-fog hover:text-snow"

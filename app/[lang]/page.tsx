@@ -119,13 +119,13 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
               <Link
                 href={localePath(locale, "/robots")}
-                className="stencil rounded-sm bg-amber px-7 py-4 text-ink transition-colors hover:bg-amber-hot"
+                className="press stencil rounded-sm bg-amber px-7 py-4 text-ink hover:bg-amber-hot"
               >
                 {t("HOME.hero.cta_primary")}
               </Link>
               <Link
                 href={localePath(locale, "/quote")}
-                className="stencil rounded-sm border border-snow/40 px-7 py-4 text-snow transition-colors hover:border-snow hover:bg-snow/10"
+                className="press stencil rounded-sm border border-snow/40 px-7 py-4 text-snow hover:border-snow hover:bg-snow/10"
               >
                 {t("HOME.hero.cta_secondary")}
               </Link>
@@ -196,7 +196,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             </div>
             <Link
               href={localePath(locale, "/robots")}
-              className="stencil text-amber hover:text-amber-hot"
+              className="press-text stencil text-amber hover:text-amber-hot"
             >
               {t("HOME.fleet.compare_link")}
             </Link>
@@ -248,7 +248,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             </p>
             <Link
               href={localePath(locale, "/reference")}
-              className="stencil mt-4 inline-block text-amber hover:text-amber-hot"
+              className="press-text stencil mt-4 inline-block text-amber hover:text-amber-hot"
             >
               {t("HOME.testimonials.link")}
             </Link>

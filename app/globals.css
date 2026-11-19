@@ -189,6 +189,57 @@ body {
   }
 }
 
+/* ── Press feedback ──────────────────────────────────────────────────────
+   Everything pressable answers on pointer-down, not on release, then eases
+   back when let go: fast in (60ms), slower out (160ms). Buttons and tabs
+   give a little (0.97), cards less (0.985), text links dim. The browser's
+   grey tap flash is replaced, not stacked. Reduced motion keeps a darkening
+   and drops the scale. Hover stays as it was: Tailwind's hover: already
+   only applies where the pointer can hover. */
+.press,
+.press-card {
+  -webkit-tap-highlight-color: transparent;
+  transition-property: transform, color, background-color, border-color, opacity, filter;
+  transition-duration: 160ms;
+  transition-timing-function: var(--ease-strong);
+}
+.press:active {
+  transform: scale(0.97);
+  transition-duration: 60ms;
+}
+.press-card:active {
+  transform: scale(0.985);
+  transition-duration: 60ms;
+}
+.press-text {
+  -webkit-tap-highlight-color: transparent;
+  transition-property: color, opacity;
+  transition-duration: 160ms;
+  transition-timing-function: var(--ease-strong);
+}
+.press-text:active {
+  opacity: 0.6;
+  transition-duration: 0s;
+}
+/* a button that is busy (the quote form while sending) doesn't give */
+.press[aria-disabled="true"]:active {
+  transform: none;
+}
+/* The phone header's quote button keeps its own fold transitions; it only
+   borrows the press. */
+.hdr-cta:active {
+  transform: scale(0.97);
+  transition: transform 60ms var(--ease-strong);
+}
+@media (prefers-reduced-motion: reduce) {
+  .press:active,
+  .press-card:active,
+  .hdr-cta:active {
+    transform: none;
+    filter: brightness(0.88);
+  }
+}
+
 /* Hero: a very slow dolly toward the aisle's vanishing point, so the still
    reads as a held shot. Origin sits on the vanishing point, not the centre. */
 @keyframes hero-dolly {

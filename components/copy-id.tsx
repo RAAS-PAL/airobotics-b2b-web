@@ -53,7 +53,7 @@ export function CopyId({
       type="button"
       onClick={copy}
       aria-label={ariaLabel}
-      className="group flex w-full items-center justify-between gap-4 border border-line bg-raise px-4 py-3 text-left transition-colors hover:border-amber focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber"
+      className="press-card group flex w-full items-center justify-between gap-4 border border-line bg-raise px-4 py-3 text-left hover:border-amber focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber"
     >
       <span className="font-mono text-lg text-snow">{value}</span>
       <span

@@ -282,7 +282,7 @@ export function QuoteForm({
       <button
         type="submit"
         aria-disabled={pending || undefined}
-        className="stencil w-full rounded-sm bg-amber px-7 py-4 text-ink transition-colors hover:bg-amber-hot aria-[disabled=true]:cursor-wait aria-[disabled=true]:opacity-60 sm:w-auto"
+        className="press stencil w-full rounded-sm bg-amber px-7 py-4 text-ink hover:bg-amber-hot aria-[disabled=true]:cursor-wait aria-[disabled=true]:opacity-60 sm:w-auto"
       >
         {pending ? strings.submitPending : strings.submit}
       </button>
