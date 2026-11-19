@@ -37,6 +37,9 @@
   --font-mono: var(--font-plex-mono), var(--font-thai), ui-monospace, monospace;
 
   --tracking-badge: 0.14em;
+
+  /* motion: a strong ease-out for UI that enters, leaves or responds */
+  --ease-strong: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 body {
@@ -101,6 +104,89 @@ body {
     var(--color-amber) 0 8px,
     var(--color-ink) 8px 16px
   );
+}
+
+/* ── Sticky header: the one translucent surface ──────────────────────────
+   Content scrolls under a blurred dark material instead of an opaque strip.
+   At a 78% tint the nav's cloud text stays above 6:1 even over the light
+   paper sections, where the material reads as frosted dark glass. */
+.header-material {
+  background-color: color-mix(in oklab, var(--color-base) 78%, transparent);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+}
+/* A scroll edge, not a hard 1px line: a short shade below the header, shown
+   only once the page has scrolled and content is actually passing under. */
+.header-material::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 100%;
+  height: 1.25rem;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgb(0 0 0 / 0.28), transparent);
+  opacity: 0;
+  transition: opacity 200ms var(--ease-strong);
+}
+.header-material[data-scrolled]::after {
+  opacity: 1;
+}
+@media (prefers-reduced-transparency: reduce) {
+  .header-material {
+    background-color: var(--color-base);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@media (prefers-contrast: more) {
+  .header-material {
+    background-color: var(--color-base);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border-bottom: 1px solid var(--color-line);
+  }
+}
+
+/* Phone header, scrolled past half a screen: the wordmark folds to its A mark
+   (the first 32px of the lockup) and the quote button takes the freed space.
+   The hero's own quote button has left the screen by then, so the two never
+   show at once. From 640px there is room for both, so nothing folds. */
+.hdr-wordmark {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 250ms var(--ease-strong);
+}
+.hdr-cta {
+  transition:
+    opacity 200ms var(--ease-strong),
+    transform 250ms var(--ease-strong),
+    visibility 0s linear 250ms;
+}
+@media (max-width: 39.99rem) {
+  .hdr-cta {
+    opacity: 0;
+    transform: translateX(0.5rem);
+    visibility: hidden;
+  }
+  [data-compact] .hdr-wordmark {
+    clip-path: inset(0 calc(100% - 2rem) 0 0);
+  }
+  [data-compact] .hdr-cta {
+    opacity: 1;
+    transform: none;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hdr-wordmark {
+    transition: none;
+  }
+  .hdr-cta {
+    transform: none;
+    transition:
+      opacity 150ms linear,
+      visibility 0s linear 150ms;
+  }
 }
 
 /* Hero: a very slow dolly toward the aisle's vanishing point, so the still
@@ -198,10 +284,20 @@ body {
   background-size: 44px 44px;
 }
 
-/* Focus visibility on both grounds */
-:focus-visible {
-  outline: 2px solid var(--color-amber);
-  outline-offset: 3px;
+/* Focus visibility on both grounds. In the base layer so a component can
+   still adjust it (the header's full-height links draw it inside). */
+@layer base {
+  /* Amber before focus too: `transition-colors` also animates outline-color,
+     which made the ring fade in from the text colour over 150ms. */
+  *,
+  ::before,
+  ::after {
+    outline-color: var(--color-amber);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-amber);
+    outline-offset: 3px;
+  }
 }
 
 /* Scroll-reveal (JS adds .in-view). Motion is opt-out via media query. */

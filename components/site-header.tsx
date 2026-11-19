@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Wordmark } from "@/components/logo";
 import { MobileMenu } from "@/components/mobile-menu";
 import { localePath, locales, localeNames, type Locale } from "@/lib/i18n/config";
@@ -43,62 +43,130 @@ export function SiteHeader({
   const open = openOn === pathname;
   const close = useCallback(() => setOpenOn(null), []);
 
+  /* `scrolled` shows the soft edge under the header once content passes
+     beneath it. `compact` folds the phone header to make room for the quote
+     button once the page's first section, which holds the hero's own quote
+     button, has gone under the header (at most one screen down), so the two
+     buttons never show together. Read once per frame at most. */
+  const [scrolled, setScrolled] = useState(false);
+  const [compact, setCompact] = useState(false);
+  useEffect(() => {
+    let frame = 0;
+    const read = () => {
+      frame = 0;
+      const y = window.scrollY;
+      const first = document.querySelector("main")?.firstElementChild;
+      const firstEnd = first
+        ? first.getBoundingClientRect().bottom + y - 64
+        : window.innerHeight * 0.5;
+      setScrolled(y > 4);
+      setCompact(y > Math.min(firstEnd, window.innerHeight));
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(read);
+    };
+    schedule();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  const quoteHref = localePath(locale, "/quote");
+  const onQuotePage = pathname === quoteHref;
+
+  /* "page" for the page itself, "true" for a page inside its section (a robot
+     page sits under The fleet). The in-page #why link is never current. */
   const links = [
     { href: localePath(locale, "/robots"), label: nav.fleet },
     { href: `${localePath(locale)}#why`, label: nav.why },
     { href: localePath(locale, "/reference"), label: nav.reference },
     { href: localePath(locale, "/contact"), label: nav.contact },
-  ];
+  ].map((item) => {
+    const current: "page" | "true" | undefined =
+      pathname === item.href
+        ? "page"
+        : pathname.startsWith(`${item.href}/`)
+          ? "true"
+          : undefined;
+    return { ...item, current };
+  });
 
   return (
     <>
       <header
         ref={headerRef}
-        className="sticky top-0 z-50 border-b border-line bg-base/90 backdrop-blur-md"
+        data-scrolled={scrolled || undefined}
+        data-compact={compact || undefined}
+        className="header-material sticky top-0 z-50"
       >
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
+        <div className="relative mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
           <Link href={localePath(locale)} className="shrink-0">
-            <Wordmark />
+            <Wordmark className="hdr-wordmark h-7 w-auto" />
           </Link>
 
-          <nav className="hidden items-center gap-7 md:flex" aria-label="Main">
+          {/* Links run the header's full height: the current page's amber
+              bar sits on its bottom edge, and the click target is 64px tall. */}
+          <nav className="hidden h-16 items-stretch gap-7 lg:flex" aria-label="Main">
             {links.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="stencil text-fog transition-colors hover:text-snow"
+                aria-current={item.current}
+                data-current={item.current ? "" : undefined}
+                className="stencil relative flex items-center whitespace-nowrap text-cloud transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:bg-amber after:opacity-0 hover:text-snow focus-visible:-outline-offset-4 data-current:text-snow data-current:after:opacity-100"
               >
                 {item.label}
               </Link>
             ))}
 
-            <LocaleSwitcher locale={locale} pathname={pathname} />
+            <div className="flex items-center">
+              <LocaleSwitcher locale={locale} pathname={pathname} />
+            </div>
 
-            <Link
-              href={localePath(locale, "/quote")}
-              className="stencil rounded-sm bg-amber px-4 py-2.5 text-ink transition-colors hover:bg-amber-hot"
-            >
-              {nav.quote}
-            </Link>
+            <div className="flex items-center">
+              <Link
+                href={quoteHref}
+                aria-current={onQuotePage ? "page" : undefined}
+                className="stencil whitespace-nowrap rounded-sm bg-amber px-4 py-2.5 text-ink transition-colors hover:bg-amber-hot"
+              >
+                {nav.quote}
+              </Link>
+            </div>
           </nav>
 
-          <button
-            ref={toggleRef}
-            type="button"
-            className="flex h-11 w-11 items-center justify-center text-snow md:hidden"
-            aria-expanded={open}
-            aria-controls="mobile-nav"
-            aria-label={open ? nav.closeMenu : nav.openMenu}
-            onClick={() => setOpenOn(open ? null : pathname)}
-          >
-            <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2">
-              {open ? (
-                <path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" />
-              ) : (
-                <path d="M4 7h16M4 12h16M4 17h16" strokeLinecap="round" />
-              )}
-            </svg>
-          </button>
+          <div className="flex items-center gap-1 lg:hidden">
+            {/* Below 640px this waits for the header to fold (see .hdr-cta);
+                on the quote page itself it would only point back here. */}
+            {!onQuotePage && (
+              <Link
+                href={quoteHref}
+                className="hdr-cta stencil flex h-10 items-center whitespace-nowrap rounded-sm bg-amber px-3.5 text-ink hover:bg-amber-hot max-sm:absolute max-sm:top-3 max-sm:right-[4.25rem]"
+              >
+                {nav.quote}
+              </Link>
+            )}
+            <button
+              ref={toggleRef}
+              type="button"
+              className="flex h-11 w-11 items-center justify-center text-snow"
+              aria-expanded={open}
+              aria-controls="mobile-nav"
+              aria-label={open ? nav.closeMenu : nav.openMenu}
+              onClick={() => setOpenOn(open ? null : pathname)}
+            >
+              <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2">
+                {open ? (
+                  <path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" />
+                ) : (
+                  <path d="M4 7h16M4 12h16M4 17h16" strokeLinecap="round" />
+                )}
+              </svg>
+            </button>
+          </div>
         </div>
       </header>
 
@@ -110,11 +178,14 @@ export function SiteHeader({
         headerRef={headerRef}
         toggleRef={toggleRef}
       >
+        {/* the current page leads with the amber square of the eyebrows */}
         {links.map((item) => (
           <Link
             key={item.href}
             href={item.href}
-            className="stencil block border-b border-line py-4 text-fog"
+            aria-current={item.current}
+            data-current={item.current ? "" : undefined}
+            className="stencil flex items-center gap-3 border-b border-line py-4 text-fog before:hidden before:h-1.5 before:w-1.5 before:shrink-0 before:bg-amber data-current:text-snow data-current:before:block"
           >
             {item.label}
           </Link>
@@ -123,7 +194,8 @@ export function SiteHeader({
           <LocaleSwitcher locale={locale} pathname={pathname} />
         </div>
         <Link
-          href={localePath(locale, "/quote")}
+          href={quoteHref}
+          aria-current={onQuotePage ? "page" : undefined}
           className="stencil mt-5 block rounded-sm bg-amber px-4 py-3.5 text-center text-ink"
         >
           {nav.quote}

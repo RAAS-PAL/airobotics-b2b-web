@@ -23,9 +23,10 @@ const FADE = {
   duration: 0.15,
   ease: [0.23, 1, 0.32, 1] as [number, number, number, number],
 };
-/* Where the desktop nav takes over. Keep in step with `md:hidden` below and
-   in site-header.tsx. */
-const DESKTOP_QUERY = "(min-width: 48rem)";
+/* Where the desktop nav takes over: 1024px, because English labels wrapped
+   and overflowed the header below that. Keep in step with `lg:hidden` below
+   and with `lg:` in site-header.tsx. */
+const DESKTOP_QUERY = "(min-width: 64rem)";
 /* Movement before a press counts as a drag, so a tap on a link stays a tap. */
 const DRAG_SLOP = 10;
 
@@ -286,7 +287,7 @@ export function MobileMenu({
     <div
       ref={rootRef}
       inert={!open}
-      className="invisible fixed inset-x-0 top-16 bottom-0 z-40 overflow-hidden md:hidden"
+      className="invisible fixed inset-x-0 top-16 bottom-0 z-40 overflow-hidden lg:hidden"
     >
       {/* Dims the page. A tap anywhere outside the sheet closes the menu. */}
       <motion.div
