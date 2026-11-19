@@ -144,7 +144,7 @@ export default async function ContactDetailsPage({
                     href={contact.line.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="press-text stencil text-amber hover:text-amber-hot"
+                    className="press-text hit-lg stencil text-amber hover:text-amber-hot"
                   >
                     {t("CONTACTPAGE.line_open")} →
                   </a>

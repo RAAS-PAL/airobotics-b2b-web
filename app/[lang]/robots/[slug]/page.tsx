@@ -108,7 +108,7 @@ export default async function RobotPage({
         <div className="relative z-10 mx-auto flex min-h-[80svh] max-w-6xl flex-col justify-center px-5 py-20">
           <div className="max-w-xl">
             <nav aria-label="Breadcrumb" className="stencil text-fog">
-              <Link href={localePath(locale, "/robots")} className="press-text hover:text-snow">
+              <Link href={localePath(locale, "/robots")} className="press-text hit-lg hover:text-snow">
                 {t("ROBOTDETAIL.breadcrumb")}
               </Link>
               <span aria-hidden="true"> / </span>
@@ -326,7 +326,7 @@ export default async function RobotPage({
               </h2>
               <Link
                 href={localePath(locale, "/robots")}
-                className="press-text stencil text-amber hover:text-amber-hot"
+                className="press-text hit-lg stencil text-amber hover:text-amber-hot"
               >
                 {t("ROBOTDETAIL.crosssell_link")}
               </Link>

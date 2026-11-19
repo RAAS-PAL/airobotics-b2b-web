@@ -11,7 +11,7 @@ export function Eyebrow({
   return (
     <p
       className={`stencil flex items-center gap-2.5 ${
-        tone === "dark" ? "text-amber" : "text-amber-deep"
+        tone === "dark" ? "text-amber" : "text-amber-ink"
       }`}
     >
       <span className="inline-block h-2 w-2 bg-current" aria-hidden="true" />

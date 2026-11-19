@@ -29,7 +29,7 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
               <li key={r.slug}>
                 <Link
                   href={localePath(locale, `/robots/${r.slug}`)}
-                  className="press-text text-fog hover:text-snow"
+                  className="press-text hit text-fog hover:text-snow"
                 >
                   {r.model} — {r.kind}
                 </Link>
@@ -44,22 +44,22 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
           </h2>
           <ul className="space-y-2.5 text-sm">
             <li>
-              <Link href={localePath(locale, "/robots")} className="press-text text-fog hover:text-snow">
+              <Link href={localePath(locale, "/robots")} className="press-text hit text-fog hover:text-snow">
                 {t("FOOTER.link_compare")}
               </Link>
             </li>
             <li>
-              <Link href={`${localePath(locale)}#why`} className="press-text text-fog hover:text-snow">
+              <Link href={`${localePath(locale)}#why`} className="press-text hit text-fog hover:text-snow">
                 {t("FOOTER.link_why")}
               </Link>
             </li>
             <li>
-              <Link href={localePath(locale, "/reference")} className="press-text text-fog hover:text-snow">
+              <Link href={localePath(locale, "/reference")} className="press-text hit text-fog hover:text-snow">
                 {t("FOOTER.link_reference")}
               </Link>
             </li>
             <li>
-              <Link href={localePath(locale, "/quote")} className="press-text text-fog hover:text-snow">
+              <Link href={localePath(locale, "/quote")} className="press-text hit text-fog hover:text-snow">
                 {t("FOOTER.link_quote")}
               </Link>
             </li>

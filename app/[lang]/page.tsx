@@ -196,7 +196,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             </div>
             <Link
               href={localePath(locale, "/robots")}
-              className="press-text stencil text-amber hover:text-amber-hot"
+              className="press-text hit-lg stencil text-amber hover:text-amber-hot"
             >
               {t("HOME.fleet.compare_link")}
             </Link>
@@ -248,7 +248,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             </p>
             <Link
               href={localePath(locale, "/reference")}
-              className="press-text stencil mt-4 inline-block text-amber hover:text-amber-hot"
+              className="press-text hit-lg stencil mt-4 inline-block text-amber hover:text-amber-hot"
             >
               {t("HOME.testimonials.link")}
             </Link>

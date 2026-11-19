@@ -228,7 +228,7 @@ function LocaleSwitcher({
           onClick={() => {
             document.cookie = `locale=${l};path=/;max-age=31536000;samesite=lax`;
           }}
-          className={`press tag px-2.5 py-1.5 ${
+          className={`press hit-y tag px-2.5 py-1.5 ${
             l === locale
               ? "bg-amber text-ink"
               : "bg-surface text-fog hover:text-snow"

@@ -14,6 +14,9 @@
   --color-amber: #ff9a1f;
   --color-amber-hot: #ffb84d;
   --color-amber-deep: #c46f00;
+  /* small amber text on the light sections: 5.3:1 on paper, 4.9:1 on
+     paper-dim (amber-deep was 3.6:1 there; it stays for fills and rules) */
+  --color-amber-ink: #a05500;
 
   /* light sections */
   --color-paper: #fafaf8;
@@ -287,28 +290,6 @@ body {
   }
 }
 
-/* Hero: a very slow dolly toward the aisle's vanishing point, so the still
-   reads as a held shot. Origin sits on the vanishing point, not the centre. */
-@keyframes hero-dolly {
-  from {
-    transform: scale(1.04);
-  }
-  to {
-    transform: scale(1.13);
-  }
-}
-.hero-dolly {
-  transform-origin: 50% 45%;
-  animation: hero-dolly 34s ease-in-out infinite alternate;
-  will-change: transform;
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero-dolly {
-    animation: none;
-    transform: scale(1.04);
-  }
-}
-
 /* Hero fleet: machines arrive out of the dark, then light spills from
    under each chassis onto the wet floor. Each unit gets its own delay so the
    glows never breathe in sync.
@@ -398,29 +379,49 @@ body {
   }
 }
 
-/* Scroll-reveal (JS adds .in-view). Motion is opt-out via media query. */
-.reveal {
+/* Scroll reveal (components/reveal.tsx). Visible unless the script has
+   marked a block as still below the fold; it then rises 8px in 300ms when
+   it comes up from the bottom edge, and appears at once if it lands
+   mid-screen ("shown" has no rule on purpose). */
+.reveal[data-reveal="pending"] {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translateY(8px);
+}
+.reveal[data-reveal="in"] {
   transition:
-    opacity 0.6s cubic-bezier(0.2, 0.6, 0.2, 1),
-    transform 0.6s cubic-bezier(0.2, 0.6, 0.2, 1);
+    opacity 300ms var(--ease-strong) var(--reveal-delay, 0ms),
+    transform 300ms var(--ease-strong) var(--reveal-delay, 0ms);
 }
-.reveal.in-view {
-  opacity: 1;
-  transform: none;
-}
-@media (prefers-reduced-motion: reduce) {
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
+
+/* Smooth in-page jumps, only for visitors who haven't asked for less motion.
+   (The reduced-motion opt-out used to be overridden by a later rule.) */
+@media (prefers-reduced-motion: no-preference) {
   html {
-    scroll-behavior: auto;
+    scroll-behavior: smooth;
   }
 }
 
-html {
-  scroll-behavior: smooth;
+/* Larger tap areas with no visual change: an invisible extension around a
+   small link. .hit for links in tight lists (it stays inside a 10px gap),
+   .hit-lg for links standing alone, .hit-y for segments that sit edge to
+   edge (vertical only, so neighbours never overlap). */
+.hit,
+.hit-lg,
+.hit-y {
+  position: relative;
+}
+.hit::after,
+.hit-lg::after,
+.hit-y::after {
+  content: "";
+  position: absolute;
+}
+.hit::after {
+  inset: -5px -4px;
+}
+.hit-lg::after {
+  inset: -12px -8px;
+}
+.hit-y::after {
+  inset: -8px 0;
 }
