@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect } from "react";
+import { useActionState, useEffect, useRef } from "react";
 import { submitQuote, type QuoteFormState } from "./actions";
 import { track } from "@/components/analytics";
 
@@ -23,8 +23,13 @@ type RobotOption = { slug: string; model: string; kind: string };
 
 const initialState: QuoteFormState = { status: "idle" };
 
+/* A field that failed validation keeps its red border while focused: focus
+   is moved to it after a failed submit, and amber there would hide which
+   field is wrong at exactly the moment the visitor looks at it.
+   16px below `sm`: iOS zooms the page into any field set smaller.
+   Placeholders in full fog (6.3:1 on surface); fog/60 was 3.2:1. */
 const inputCls =
-  "w-full rounded-sm border border-line bg-surface px-4 py-3 text-sm text-snow placeholder:text-fog/60 focus:border-amber";
+  "w-full rounded-sm border border-line bg-surface px-4 py-3 text-base text-snow placeholder:text-fog focus:border-amber aria-[invalid=true]:border-danger aria-[invalid=true]:focus:border-danger sm:text-sm";
 
 function Field({
   label,
@@ -40,7 +45,9 @@ function Field({
   children: React.ReactNode;
 }) {
   return (
-    <div>
+    // scroll margins keep the label clear of the sticky header when a failed
+    // submit scrolls this field into view
+    <div data-field className="scroll-mt-24 scroll-mb-8">
       <label htmlFor={name} className="stencil mb-2 block text-fog">
         {label}
         {required && (
@@ -51,7 +58,7 @@ function Field({
       </label>
       {children}
       {error && (
-        <p id={`${name}-error`} className="mt-2 text-xs text-danger" role="alert">
+        <p id={`${name}-error`} className="mt-2 text-sm text-danger" role="alert">
           {error}
         </p>
       )}
@@ -69,6 +76,30 @@ export function QuoteForm({
   strings: QuoteFormStrings;
 }) {
   const [state, action, pending] = useActionState(submitQuote, initialState);
+  const formRef = useRef<HTMLFormElement>(null);
+
+  /* After a failed submit, take the visitor to what needs fixing: the first
+   * wrong field, or the message saying the request couldn't be sent. On a
+   * phone the errors otherwise land above the screen while the button just
+   * tapped stays in view, so nothing seems to happen. Focus is moved without
+   * its own scroll so this one can honour the field's scroll margins.
+   * The jump is instant, as native validation's is: Chrome's smooth scroll
+   * took ~450ms with a slow start, all of it spent before the visitor could
+   * see the problem. */
+  useEffect(() => {
+    if (state.status !== "error") return;
+    const form = formRef.current;
+    if (!form) return;
+    const target = state.invalid?.length
+      ? form.elements.namedItem(state.invalid[0])
+      : form.querySelector("[data-form-failure]");
+    if (!(target instanceof HTMLElement)) return;
+    target.focus({ preventScroll: true });
+    (target.closest<HTMLElement>("[data-field]") ?? target).scrollIntoView({
+      block: "nearest",
+      behavior: "instant",
+    });
+  }, [state]);
 
   /* The conversion that matters most. generate_lead is GA4's own recommended
    * name, so it can be marked as a key event and imported into Google Ads as
@@ -104,9 +135,23 @@ export function QuoteForm({
       : state.failure === "unexpected"
         ? strings.errorUnexpected
         : undefined;
+  // what the visitor typed before a failed submit; empty on first render
+  const v = state.values;
 
   return (
-    <form action={action} noValidate className="space-y-6">
+    <form
+      // a new key per failed attempt remounts the fields with `v`
+      key={state.attempt ?? 0}
+      ref={formRef}
+      action={action}
+      noValidate
+      onSubmit={(e) => {
+        // The button stays focusable while sending (aria-disabled, because
+        // `disabled` would drop focus to the page), so guard a second send.
+        if (pending) e.preventDefault();
+      }}
+      className="space-y-6"
+    >
       {/* Honeypot — hidden from people, tempting to bots */}
       <div className="absolute -left-[9999px]" aria-hidden="true">
         <label htmlFor="website">Leave this field empty</label>{/* honeypot: never shown, never translated */}
@@ -121,6 +166,7 @@ export function QuoteForm({
             type="text"
             required
             autoComplete="name"
+            defaultValue={v?.name}
             placeholder={strings.namePlaceholder}
             className={inputCls}
             aria-invalid={!!errors.name}
@@ -133,6 +179,7 @@ export function QuoteForm({
             name="company"
             type="text"
             autoComplete="organization"
+            defaultValue={v?.company}
             placeholder={strings.companyPlaceholder}
             className={inputCls}
           />
@@ -144,6 +191,7 @@ export function QuoteForm({
             type="email"
             required
             autoComplete="email"
+            defaultValue={v?.email}
             placeholder={strings.emailPlaceholder}
             className={inputCls}
             aria-invalid={!!errors.email}
@@ -157,6 +205,7 @@ export function QuoteForm({
             type="tel"
             required
             autoComplete="tel"
+            defaultValue={v?.phone}
             placeholder={strings.phonePlaceholder}
             className={inputCls}
             aria-invalid={!!errors.phone}
@@ -171,6 +220,7 @@ export function QuoteForm({
           name="address"
           type="text"
           autoComplete="street-address"
+          defaultValue={v?.address}
           placeholder={strings.addressPlaceholder}
           className={inputCls}
         />
@@ -181,7 +231,7 @@ export function QuoteForm({
           <select
             id="robot"
             name="robot"
-            defaultValue={preselect ?? ""}
+            defaultValue={v?.robot ?? preselect ?? ""}
             className={inputCls}
           >
             <option value="">{strings.robotDefault}</option>
@@ -197,6 +247,7 @@ export function QuoteForm({
             id="facility"
             name="facility"
             type="text"
+            defaultValue={v?.facility}
             placeholder={strings.facilityPlaceholder}
             className={inputCls}
           />
@@ -208,21 +259,30 @@ export function QuoteForm({
           id="message"
           name="message"
           rows={4}
+          defaultValue={v?.message}
           placeholder={strings.messagePlaceholder}
           className={inputCls}
         />
       </Field>
 
+      {/* On the page ground, not the surface panel: danger red reaches
+          4.70:1 against base but only 4.21:1 against surface. Focusable so a
+          failed send can move focus here. */}
       {failure && (
-        <p className="border border-danger/50 bg-surface p-4 text-sm text-danger" role="alert">
+        <p
+          data-form-failure
+          tabIndex={-1}
+          role="alert"
+          className="scroll-mt-24 scroll-mb-8 border border-danger/50 p-4 text-sm text-danger"
+        >
           {failure}
         </p>
       )}
 
       <button
         type="submit"
-        disabled={pending}
-        className="stencil w-full rounded-sm bg-amber px-7 py-4 text-ink transition-colors hover:bg-amber-hot disabled:cursor-wait disabled:opacity-60 sm:w-auto"
+        aria-disabled={pending || undefined}
+        className="stencil w-full rounded-sm bg-amber px-7 py-4 text-ink transition-colors hover:bg-amber-hot aria-[disabled=true]:cursor-wait aria-[disabled=true]:opacity-60 sm:w-auto"
       >
         {pending ? strings.submitPending : strings.submit}
       </button>
