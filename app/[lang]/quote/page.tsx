@@ -107,8 +107,8 @@ export default async function ContactPage({
               errorEmail: t("CONTACT.form.error_email"),
               errorPhone: t("CONTACT.form.error_phone"),
               /* The fallback when a request can't be sent, so it must be an
-                 inbox that receives mail. airoboticsth.com has none; the
-                 address comes from lib/contact.ts, the one the site lists. */
+                 inbox that receives mail: the sales address in
+                 lib/contact.ts, the one the site lists. */
               errorDelivery: t("CONTACT.form.error_generic", { email: contact.email }),
               errorUnexpected: t("CONTACT.form.error_unexpected", { email: contact.email }),
             }}

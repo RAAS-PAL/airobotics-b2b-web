@@ -9,7 +9,10 @@ export const contact = {
     /** E.164 for the tel: link — a Bangkok landline, national 0 dropped */
     dial: "+6625765566",
   },
-  email: "sales@raaspal.com",
+  /** AI Robotics' own sales inbox (from 2026-11-19; was the shared RaasPal
+   *  address). Shown on the contact page, used in the quote form's failure
+   *  messages and in the Organization structured data. */
+  email: "sales@airoboticsth.com",
   line: {
     id: "@raaspal",
     qr: "/contact_lineQR.png",
