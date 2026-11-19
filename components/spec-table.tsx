@@ -20,7 +20,9 @@ export function SpecTable({
 
   return (
     <div>
-      <div className="mb-8 flex items-center justify-between gap-4">
+      {/* wraps: "Full specifications" plus the unit toggle came to 398px and
+          pushed every English robot page sideways on a phone */}
+      <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
         <h2 className="display text-2xl text-snow sm:text-3xl">
           {strings.heading}
         </h2>

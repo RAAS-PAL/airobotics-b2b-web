@@ -182,20 +182,33 @@ export default async function FleetPage({
             </h2>
           </Reveal>
 
-          <div className="mt-10 overflow-x-auto">
-            <table className="w-full min-w-[1150px] border-collapse text-sm">
+          {/* Fits the column from lg (it was 1150px wide in 1112px, so the V3
+              was cut off even at 1440). Below that it scrolls, with the row
+              labels pinned, columns snapping one at a time after the labels,
+              and an edge fade that says there is more until the end. */}
+          <div className="table-fade relative mt-10">
+            <div className="table-scroll snap-x snap-mandatory overflow-x-auto scroll-pl-[7.5rem] lg:scroll-pl-0">
+            <table className="w-full min-w-[61.5rem] table-fixed border-collapse text-sm lg:min-w-0">
+              <colgroup>
+                <col className="w-[7.5rem] lg:w-36" />
+                {robots.map((r) => (
+                  <col key={r.slug} />
+                ))}
+              </colgroup>
               <thead>
                 <tr>
-                  <th className="sr-only">{t("FLEET.table.row_job")}</th>
+                  <th className="sticky left-0 z-10 bg-base shadow-[inset_-1px_0_0_var(--color-line)] lg:static lg:shadow-none">
+                    <span className="sr-only">{t("FLEET.table.row_job")}</span>
+                  </th>
                   {robots.map((r) => (
                     <th
                       key={r.slug}
                       scope="col"
-                      className="border-b-2 border-amber px-4 pb-4 text-left"
+                      className="snap-start border-b-2 border-amber px-4 pb-4 text-left"
                     >
                       <Link
                         href={localePath(locale, `/robots/${r.slug}`)}
-                        className="press-text display text-lg text-snow hover:text-amber"
+                        className="press-text hit display text-lg text-snow hover:text-amber"
                       >
                         {r.model}
                       </Link>
@@ -211,7 +224,7 @@ export default async function FleetPage({
                   <tr key={row.label} className="border-b border-line">
                     <th
                       scope="row"
-                      className="stencil py-4 pr-4 text-left align-top text-fog"
+                      className="stencil sticky left-0 z-10 bg-base py-4 pr-4 text-left align-top text-fog shadow-[inset_-1px_0_0_var(--color-line)] lg:static lg:shadow-none"
                     >
                       {row.label}
                     </th>
@@ -226,14 +239,17 @@ export default async function FleetPage({
                   </tr>
                 ))}
                 <tr>
-                  <th className="sr-only" scope="row">
-                    {t("FLEET.table.cta")}
+                  <th
+                    className="sticky left-0 z-10 bg-base lg:static"
+                    scope="row"
+                  >
+                    <span className="sr-only">{t("FLEET.table.cta")}</span>
                   </th>
                   {robots.map((r) => (
                     <td key={r.slug} className="px-4 py-5 align-top">
                       <Link
                         href={localePath(locale, `/quote?robot=${r.slug}`)}
-                        className="press-text stencil text-amber hover:text-amber-hot"
+                        className="press-text hit-lg stencil text-amber hover:text-amber-hot"
                       >
                         {t("FLEET.table.cta")}
                       </Link>
@@ -242,6 +258,7 @@ export default async function FleetPage({
                 </tr>
               </tbody>
             </table>
+            </div>
           </div>
         </div>
       </section>

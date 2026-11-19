@@ -470,6 +470,38 @@ body {
   }
 }
 
+/* Comparison table below lg: an edge fade says there are more machines to
+   the right, and fades away as the last column scrolls in. Scroll-driven;
+   where that isn't supported the fade simply doesn't show. */
+.table-fade {
+  timeline-scope: --cmp;
+}
+.table-scroll {
+  scroll-timeline: --cmp x;
+}
+.table-fade::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  right: 0;
+  width: 3rem;
+  pointer-events: none;
+  background: linear-gradient(to left, var(--color-base), transparent);
+  animation: table-fade linear both;
+  animation-timeline: --cmp;
+  animation-range: 85% 100%;
+}
+@keyframes table-fade {
+  to {
+    opacity: 0;
+  }
+}
+@media (min-width: 64rem) {
+  .table-fade::after {
+    display: none;
+  }
+}
+
 /* Larger tap areas with no visual change: an invisible extension around a
    small link. .hit for links in tight lists (it stays inside a 10px gap),
    .hit-lg for links standing alone, .hit-y for segments that sit edge to

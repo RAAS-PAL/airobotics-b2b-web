@@ -15,6 +15,25 @@ import { Eyebrow, StatTile } from "@/components/ui";
 import { QuoteBand } from "@/components/quote-band";
 import { BreadcrumbJsonLd } from "@/components/breadcrumb-json-ld";
 
+import l3Front from "@/public/robots/fleet/l3.webp";
+import l4Front from "@/public/robots/fleet/l4.webp";
+import l50Front from "@/public/robots/fleet/l50.webp";
+import sp50Front from "@/public/robots/fleet/sp50.webp";
+import s5Front from "@/public/robots/fleet/s5.webp";
+import v3Front from "@/public/robots/fleet/v3.webp";
+
+/* Front-facing trimmed cutouts (the home selector's), shown beside the model
+   name on phones, where the hero photo sits behind the text and the desktop
+   cutout is hidden: a phone's first screen used to show no robot at all. */
+const phoneFront: Record<string, typeof l3Front> = {
+  l3: l3Front,
+  l4: l4Front,
+  l50: l50Front,
+  sp50: sp50Front,
+  s5: s5Front,
+  v3: v3Front,
+};
+
 export function generateStaticParams() {
   return locales.flatMap((lang) =>
     sourceRobots.map((r) => ({ lang, slug: r.slug }))
@@ -123,12 +142,23 @@ export default async function RobotPage({
             {/* "L3" alone told search engines nothing; the type line under it
                 puts the words buyers search for in the h1 without shrinking
                 the model name. */}
-            <h1 className="mt-6">
-              <span className="display block text-5xl text-snow sm:text-6xl">
-                {robot.model}
-              </span>
-              <span className="stencil mt-3 block text-fog">{robot.kind}</span>
-            </h1>
+            <div className="mt-6 flex items-end justify-between gap-4">
+              <h1>
+                <span className="display block text-5xl text-snow sm:text-6xl">
+                  {robot.model}
+                </span>
+                <span className="stencil mt-3 block text-fog">{robot.kind}</span>
+              </h1>
+              {phoneFront[robot.slug] && (
+                <Image
+                  src={phoneFront[robot.slug]}
+                  alt=""
+                  aria-hidden="true"
+                  className="h-auto w-[32%] max-w-[9rem] shrink-0 drop-shadow-2xl sm:hidden"
+                  sizes="9rem"
+                />
+              )}
+            </div>
             <p className="display mt-3 text-2xl text-amber sm:text-3xl">
               {robot.tagline}
             </p>
