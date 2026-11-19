@@ -43,7 +43,7 @@ export function StatTile({
           {stat.unit}
         </span>
       </p>
-      <p className={`mt-1 text-xs uppercase tracking-[0.08em] ${dark ? "text-fog" : "text-ink-soft"}`}>
+      <p className={`caps mt-1 text-xs ${dark ? "text-fog" : "text-ink-soft"}`}>
         {stat.label}
       </p>
     </div>

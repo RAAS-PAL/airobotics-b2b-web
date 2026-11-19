@@ -35,7 +35,7 @@ export function RobotCard({
         ) : (
           <div className="flex flex-col items-center gap-3 text-fog">
             <LogoMark className="h-10 w-10 opacity-25" />
-            <span className="font-mono text-xs uppercase tracking-[0.14em]">
+            <span className="tag">
               {strings.photoPlaceholder}
             </span>
           </div>
@@ -55,19 +55,19 @@ export function RobotCard({
           {robot.highlights.map((h) => (
             <li key={h} className="flex gap-2.5 text-sm leading-snug text-fog">
               <span
-                className="mt-1.5 h-1 w-1 shrink-0 bg-amber"
+                className="mt-[calc(0.5lh-2px)] h-1 w-1 shrink-0 bg-amber"
                 aria-hidden="true"
               />
               {h}
             </li>
           ))}
         </ul>
-        <div className="mt-auto flex items-center justify-between border-t border-line pt-4">
-          <span className="font-mono text-sm text-snow">
+        <div className="mt-auto flex items-center justify-between gap-4 border-t border-line pt-4">
+          <span className="min-w-0 font-mono text-sm text-snow">
             {lead.value}
             <span className="ml-1 text-xs text-fog">{lead.unit} {lead.label}</span>
           </span>
-          <span className="stencil text-amber transition-transform duration-300 group-hover:translate-x-1">
+          <span className="stencil shrink-0 whitespace-nowrap text-amber transition-transform duration-300 group-hover:translate-x-1">
             {strings.view}
           </span>
         </div>

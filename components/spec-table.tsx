@@ -36,7 +36,7 @@ export function SpecTable({
               type="button"
               aria-pressed={units === u}
               onClick={() => setUnits(u)}
-              className={`press px-4 py-2.5 uppercase tracking-[0.1em] ${
+              className={`press caps px-4 py-2.5 ${
                 units === u
                   ? "bg-amber text-ink"
                   : "text-fog hover:text-snow"

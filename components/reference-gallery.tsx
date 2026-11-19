@@ -27,7 +27,7 @@ export function ReferenceGallery({ strings }: { strings: GalleryStrings }) {
             {strings.heading}
           </h2>
           <div className="mt-8 border border-dashed border-line p-10 text-center">
-            <p className="font-mono text-xs uppercase tracking-[0.14em] text-fog">
+            <p className="tag text-fog">
               {strings.emptyLabel}
             </p>
             <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-fog">
@@ -59,7 +59,7 @@ export function ReferenceGallery({ strings }: { strings: GalleryStrings }) {
               />
 
               {item.caption && (
-                <figcaption className="border-t border-line px-4 py-3 font-mono text-[0.65rem] uppercase tracking-[0.12em] text-fog">
+                <figcaption className="border-t border-line px-4 py-3 tag text-fog">
                   {item.caption}
                 </figcaption>
               )}

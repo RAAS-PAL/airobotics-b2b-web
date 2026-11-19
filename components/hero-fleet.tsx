@@ -122,7 +122,7 @@ export function HeroFleet({
                 fleet.length
               )}`}
             >
-              <span className="block font-mono text-[0.6rem] uppercase tracking-[0.14em] text-fog">
+              <span className="tag block text-fog">
                 {robot.kind}
               </span>
               <span className="display mt-1 block text-2xl text-snow">
@@ -138,7 +138,7 @@ export function HeroFleet({
                     key={stat.label}
                     className="flex items-baseline justify-between gap-3 py-1"
                   >
-                    <span className="text-[0.7rem] text-fog">{stat.label}</span>
+                    <span className="text-xs text-fog">{stat.label}</span>
                     <span className="font-mono text-xs tabular-nums text-snow">
                       {stat.value}
                       <span className="ml-0.5 text-fog">{stat.unit}</span>
@@ -147,7 +147,7 @@ export function HeroFleet({
                 ))}
               </span>
 
-              <span className="mt-3 block border-t border-line pt-3 font-mono text-[0.65rem] uppercase tracking-[0.14em] text-amber">
+              <span className="mt-3 block border-t border-line pt-3 tag text-amber">
                 {viewTemplate.replace("{model}", robot.model)}
               </span>
             </span>

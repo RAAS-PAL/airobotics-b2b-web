@@ -183,7 +183,7 @@ export default async function RobotPage({
                     <ul className="mt-6 space-y-2.5">
                       {feature.bullets.map((b) => (
                         <li key={b} className="flex gap-3 text-sm text-cloud">
-                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 bg-amber" aria-hidden="true" />
+                          <span className="mt-[calc(0.5lh-3px)] h-1.5 w-1.5 shrink-0 bg-amber" aria-hidden="true" />
                           {b}
                         </li>
                       ))}
@@ -242,7 +242,7 @@ export default async function RobotPage({
                         <ul className="mt-6 space-y-2.5">
                           {feature.bullets.map((b) => (
                             <li key={b} className="flex gap-3 text-sm text-ink">
-                              <span className="mt-1.5 h-1.5 w-1.5 shrink-0 bg-amber-deep" aria-hidden="true" />
+                              <span className="mt-[calc(0.5lh-3px)] h-1.5 w-1.5 shrink-0 bg-amber-deep" aria-hidden="true" />
                               {b}
                             </li>
                           ))}

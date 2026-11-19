@@ -56,28 +56,75 @@ body {
 
 /* Display type: IBM Plex Sans in caps at semibold. Plex has no width axis,
    so presence comes from size and case rather than a stretched face — the
-   125%/800 setting this replaces is what read as motorsport, not the face. */
+   125%/800 setting this replaces is what read as motorsport, not the face.
+   Tracking and leading follow the size, one formula for every display size:
+   caps read too far apart as they grow and too tight when small, so
+   tracking runs from -0.01em at 60px to +0.036em at 14px; leading from 1.0
+   at 60px (caps have no descenders) to 1.33 at 14px. */
 .display {
   font-family: var(--font-display);
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.005em;
-  line-height: 1.08;
+  letter-spacing: calc(0.84px - 0.024em);
+  line-height: calc(0.9em + 6px);
   text-wrap: balance;
 }
 
-/* Thai has no letter case, so text-transform buys nothing, while the tight
-   leading and negative tracking clip ascenders, tone marks and vowel signs
-   that sit above and below the baseline. Relax both for Thai only. */
+/* Thai has no letter case, and its tone marks and vowel signs sit above and
+   below the line: no tracking, and more leading than Latin at every size,
+   from 1.35 at 60px to 1.6 at 14px. */
 :root[lang="th"] .display {
   text-transform: none;
   letter-spacing: 0;
-  line-height: 1.45;
+  line-height: calc(1.27em + 4.6px);
 }
 :root[lang="th"] .stencil {
   text-transform: none;
-  letter-spacing: 0.03em;
+  letter-spacing: 0;
   line-height: 1.6;
+}
+
+/* Thai body copy: more leading at every size, where Tailwind's defaults are
+   set for Latin (1.33 to 1.56). Done through the theme's own variables so
+   every text-* and leading-* utility picks it up; leading-none stays 1 for
+   the numeric readouts. */
+:root[lang="th"] {
+  line-height: 1.7;
+  --text-xs--line-height: 1.6;
+  --text-sm--line-height: 1.65;
+  --text-base--line-height: 1.7;
+  --text-lg--line-height: 1.7;
+  --text-xl--line-height: 1.6;
+  --leading-tight: 1.45;
+  --leading-snug: 1.55;
+  --leading-normal: 1.65;
+  --leading-relaxed: 1.75;
+}
+
+/* Small mono labels: chips, readouts, codes. One size and tracking instead
+   of five hand-picked ones (8.8 to 11.2px). Thai: a 12px floor, no tracking,
+   no case. */
+.tag {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+:root[lang="th"] .tag {
+  font-size: 0.75rem;
+  line-height: 1.55;
+  letter-spacing: 0;
+  text-transform: none;
+}
+/* Small sans labels set in caps: stat labels, the unit toggle. */
+.caps {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+:root[lang="th"] .caps {
+  text-transform: none;
+  letter-spacing: 0;
 }
 
 /* Stencil eyebrow — floor-marking label */

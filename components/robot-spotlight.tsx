@@ -131,14 +131,14 @@ export function RobotSpotlight({
                 }`}
               >
                 <span
-                  className={`block text-[0.7rem] font-semibold leading-tight ${
+                  className={`block text-xs font-semibold leading-tight ${
                     i === active ? "text-ink" : "text-snow"
                   }`}
                 >
                   {r.bestFor}
                 </span>
                 <span
-                  className={`mt-1 block font-mono text-[0.65rem] uppercase tracking-[0.1em] ${
+                  className={`tag mt-1 block ${
                     i === active ? "text-ink/70" : "text-fog"
                   }`}
                 >
@@ -172,7 +172,7 @@ export function RobotSpotlight({
                 {robot.environments.map((env) => (
                   <li
                     key={env}
-                    className="border border-line px-2.5 py-1 font-mono text-[0.65rem] uppercase tracking-[0.1em] text-cloud"
+                    className="border border-line px-2.5 py-1 tag text-cloud"
                   >
                     {env}
                   </li>
@@ -321,7 +321,7 @@ export function RobotSpotlight({
                     </span>
                   </span>
                 </span>
-                <span className="mt-1 block font-mono text-[0.6rem] uppercase tracking-[0.14em] text-fog">
+                <span className="tag mt-1 block text-fog">
                   {r.label}
                 </span>
               </motion.div>
@@ -332,7 +332,7 @@ export function RobotSpotlight({
           <dl className="mt-4 grid grid-cols-3 gap-px border border-line bg-line sm:hidden">
             {readouts.map((r) => (
               <div key={r.label} className="bg-surface p-3">
-                <dt className="font-mono text-[0.55rem] uppercase tracking-[0.12em] text-fog">
+                <dt className="tag text-fog">
                   {r.label}
                 </dt>
                 <dd className="mt-1 font-mono text-sm font-semibold tabular-nums text-snow">
