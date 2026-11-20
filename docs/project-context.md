@@ -12,7 +12,7 @@ consumer. The site's single job is to **produce qualified quote requests**.
 
 Domain not yet registered. Site name is "AI Robotics" throughout.
 
-### The fleet — 6 machines
+### The fleet — 8 machines
 
 | Model | Kind | Signature fact | Origin |
 |---|---|---|---|
@@ -22,8 +22,15 @@ Domain not yet registered. Site name is "AI Robotics" throughout.
 | **SP50** | AI spot cleaner | Patrols for scattered mess; 18 L dust bag | Cenobots |
 | **S5** | Industrial sweeper | Dry debris; TeamClean fleet mode | Cenobots |
 | **V3** | Vacuum sweeper | Sweeps + vacuums hard floors and carpet; H13 HEPA | Cenobots |
+| **APX20** | Autonomous pallet truck | 2,000 kg; switches to manual by its handle | AiTEN (APx20) |
+| **AR15** | Autonomous reach truck | 1,500 kg; 450 mm reach into racking | AiTEN |
 
 The **C5** (Agibot) stays in `lib/robots.ts` with `hidden: true` — not currently sold.
+
+The APX20 and AR15 (added 2026-11-20) are pallet-handling machines, not cleaners: their own
+catalogue group (`pallet`, "Move pallets"), renders only (no site photography), and they are left
+out of the `/robots` comparison table, whose rows are about cleaning. Source figures and the two
+values still to confirm are in `../resources/plan/airobotics-apx20-ar15-source-notes.md`.
 
 All machines are branded and sold **as AI Robotics**. Manufacturer names belong in these
 docs, not in customer-facing copy.

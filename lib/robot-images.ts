@@ -11,6 +11,8 @@ import c5Cutout from "@/public/robots/fleet/c5.webp";
 import sp50Cutout from "@/public/robots/fleet/sp50.webp";
 import s5Cutout from "@/public/robots/fleet/s5.webp";
 import v3Cutout from "@/public/robots/fleet/v3.webp";
+import apx20Cutout from "@/public/robots/fleet/apx20.webp";
+import ar15Cutout from "@/public/robots/fleet/ar15.webp";
 
 import l3Hero from "@/public/robots/l3/l3-hero-wide.png";
 import l3Product from "@/public/robots/l3/l3-product.png";
@@ -60,6 +62,11 @@ import v3Hero from "@/public/robots/v3/v3-hero-corridor.png";
 import v3Product from "@/public/robots/v3/v3-product.png";
 import v3Pickup from "@/public/robots/v3/v3-lobby-debris.png";
 import v3Dock from "@/public/robots/v3/v3-dock.png";
+
+import apx20Side from "@/public/robots/apx20/apx20-side.webp";
+import apx20Top from "@/public/robots/apx20/apx20-top.webp";
+import ar15Rear from "@/public/robots/ar15/ar15-rear.webp";
+import ar15Top from "@/public/robots/ar15/ar15-top.webp";
 
 export type RobotImages = {
   /** wide banner behind the product-page hero */
@@ -296,6 +303,45 @@ export const robotImages: Record<string, RobotImages> = {
       dock: {
         src: v3Dock,
         alt: "V3 backed into its charging dock against a corridor wall",
+      },
+    },
+  },
+  /* The two pallet machines have renders only, no site photography yet: the
+     three-quarter render stands in the page hero, and the other views carry
+     the feature sections. */
+  apx20: {
+    heroForeground: {
+      src: apx20Cutout,
+      alt: "APX20 autonomous pallet truck, three-quarter front view",
+    },
+    product: apx20Cutout,
+    front: apx20Cutout,
+    features: {
+      handle: {
+        src: apx20Side,
+        alt: "APX20 from the side, showing the steering handle, the mast and the forks",
+      },
+      forks: {
+        src: apx20Top,
+        alt: "APX20 from above, showing its two forks",
+      },
+    },
+  },
+  ar15: {
+    heroForeground: {
+      src: ar15Cutout,
+      alt: "AR15 autonomous reach truck, three-quarter front view",
+    },
+    product: ar15Cutout,
+    front: ar15Cutout,
+    features: {
+      mast: {
+        src: ar15Rear,
+        alt: "AR15 from behind, showing the lifting mast and the forks",
+      },
+      forks: {
+        src: ar15Top,
+        alt: "AR15 from above, showing its two forks",
       },
     },
   },

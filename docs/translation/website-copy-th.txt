@@ -616,8 +616,8 @@ EN: Not quite the fit?
 TH: ยังไม่แน่ใจว่ารุ่นนี้เหมาะหรือไม่?
 
 [ROBOTDETAIL.crosssell_link]
-EN: Compare all six →
-TH: เปรียบเทียบทั้ง 6 รุ่น →
+EN: Compare all models →
+TH: เปรียบเทียบทุกรุ่น →
 
 [ROBOTDETAIL.card_view]
 EN: View →
@@ -3242,8 +3242,8 @@ EN: Search the robot catalogue
 TH: ค้นหาในแคตตาล็อกหุ่นยนต์
 
 [CATALOGUE.search_placeholder]
-EN: Search a model or cleaning job, e.g. L50 or carpet
-TH: ค้นหารุ่นหรือประเภทงาน เช่น L50 หรือ พรม
+EN: Search a model or job, e.g. L50 or pallet
+TH: ค้นหารุ่นหรือประเภทงาน เช่น L50 หรือ พาเลท
 
 [CATALOGUE.search_button]
 EN: Search
@@ -3274,12 +3274,12 @@ EN: Language
 TH: ภาษา
 
 [CATALOGUE.rail_label]
-EN: Browse by cleaning job
-TH: เลือกตามประเภทงานทำความสะอาด
+EN: Browse by job
+TH: เลือกตามประเภทงาน
 
 [CATALOGUE.rail_heading]
-EN: Cleaning jobs
-TH: ประเภทงานทำความสะอาด
+EN: Jobs
+TH: ประเภทงาน
 
 [CATALOGUE.cat_all]
 EN: All robots
@@ -3358,8 +3358,8 @@ EN: Explore vacuums
 TH: ดูหุ่นยนต์ดูดฝุ่น
 
 [CATALOGUE.list_heading]
-EN: Find a robot by cleaning job
-TH: เลือกหุ่นยนต์ตามประเภทงานทำความสะอาด
+EN: Find a robot by job
+TH: เลือกหุ่นยนต์ตามประเภทงาน
 
 [CATALOGUE.compare_selected]
 EN: Compare selected
@@ -3398,8 +3398,8 @@ EN: Compare {model}
 TH: เปรียบเทียบ {model}
 
 [CATALOGUE.empty_text]
-EN: No robots match your search. Try a model name or cleaning job.
-TH: ไม่พบหุ่นยนต์ที่ตรงกับคำค้นหา ลองค้นหาด้วยชื่อรุ่นหรือประเภทงานทำความสะอาด
+EN: No robots match your search. Try a model name or a job.
+TH: ไม่พบหุ่นยนต์ที่ตรงกับคำค้นหา ลองค้นหาด้วยชื่อรุ่นหรือประเภทงาน
 
 [CATALOGUE.empty_reset]
 EN: Show all robots
@@ -3434,7 +3434,7 @@ EN: Buying criteria
 TH: เกณฑ์การเลือก
 
 [CATALOGUE.cmp_row_kind]
-EN: Cleaning machine
+EN: Type of machine
 TH: ประเภทเครื่อง
 
 [CATALOGUE.cmp_row_fit]
@@ -3540,3 +3540,504 @@ TH: พรม ล็อบบี้ และพื้นแห้งหลา�
 [ROBOT.v3.summary]
 EN: Vacuum and sweep dry debris across carpet and hard surfaces.
 TH: ดูดฝุ่นและกวาดเศษขยะแห้ง ได้ทั้งบนพรมและพื้นแข็ง
+
+================================================================
+15. APX20 AND AR15 (added 2026-11-20)
+================================================================
+The two pallet-handling machines. Thai is a first draft by the developer.
+
+[ROBOT.apx20.kind]
+EN: Autonomous pallet truck
+TH: รถลากพาเลทอัตโนมัติ
+
+[ROBOT.apx20.tagline]
+EN: Two tonnes. No driver.
+TH: บรรทุก 2 ตัน ไม่ต้องมีคนขับ
+
+[ROBOT.apx20.pitch]
+EN: Autonomous pallet truck that carries 2,000 kg from point to point, and hands back to a person at the press of a button.
+TH: รถลากพาเลทอัตโนมัติ ขนย้ายสินค้าหนัก 2,000 kg ระหว่างจุดต่อจุด และสลับให้พนักงานควบคุมเองได้ด้วยการกดปุ่มเดียว
+
+[ROBOT.apx20.highlight1]
+EN: Carries 2,000 kg pallets
+TH: ขนพาเลทหนักได้ถึง 2,000 kg
+
+[ROBOT.apx20.highlight2]
+EN: Switches to manual in one press
+TH: สลับเป็นโหมดควบคุมด้วยมือได้ในปุ่มเดียว
+
+[ROBOT.apx20.highlight3]
+EN: Two-hour automatic charging
+TH: ชาร์จอัตโนมัติภายใน 2 ชั่วโมง
+
+[ROBOT.apx20.bestfor]
+EN: Pallet transport
+TH: ขนย้ายพาเลท
+
+[ROBOT.apx20.fit]
+EN: Factories, warehouses and 3PL floors
+TH: โรงงาน คลังสินค้า และศูนย์กระจายสินค้า 3PL
+
+[ROBOT.apx20.summary]
+EN: Carry pallets up to 2,000 kg between fixed points without a driver.
+TH: ขนย้ายพาเลทหนักได้ถึง 2,000 kg ระหว่างจุดที่กำหนด โดยไม่ต้องมีคนขับ
+
+[ROBOT.apx20.pickif]
+EN: You move loaded pallets along the same routes all day, dock to line or line to storage, and want that run made without a driver, while keeping a handle on the truck for the odd job by hand.
+TH: คุณต้องขนพาเลทสินค้าในเส้นทางเดิมซ้ำ ๆ ตลอดทั้งวัน เช่น จากจุดรับสินค้าไปสายการผลิต หรือจากสายการผลิตไปคลัง และต้องการให้งานนี้เดินได้เองโดยไม่ต้องมีคนขับ แต่ยังควบคุมรถด้วยมือได้เมื่อมีงานเฉพาะกิจ
+
+[ROBOT.apx20.intro]
+EN: The APX20 is a pallet truck that drives itself. It maps the building with laser SLAM, plans its route, and carries a 2,000 kg pallet from one point to the next, alone or as one of a fleet. When a job falls outside the plan, one button hands the truck to a person, who steers it by the handle like any other.
+TH: APX20 คือรถลากพาเลทที่ขับเคลื่อนได้เอง สร้างแผนที่อาคารด้วย Laser SLAM วางแผนเส้นทาง และขนพาเลทหนัก 2,000 kg จากจุดหนึ่งไปอีกจุดหนึ่ง ทั้งแบบทำงานเดี่ยวหรือทำงานร่วมกันเป็นกลุ่ม เมื่อมีงานนอกแผน เพียงกดปุ่มเดียวก็ส่งต่อให้พนักงานบังคับรถด้วยด้ามจับได้เหมือนรถลากพาเลททั่วไป
+
+[ROBOT.apx20.stat1_label]
+EN: rated load
+TH: น้ำหนักบรรทุก
+
+[ROBOT.apx20.stat2_label]
+EN: top speed, unloaded
+TH: ความเร็วสูงสุดขณะไม่บรรทุก
+
+[ROBOT.apx20.stat3_label]
+EN: turning radius
+TH: รัศมีวงเลี้ยว
+
+[ROBOT.apx20.stat4_label]
+EN: automatic charge
+TH: ชาร์จอัตโนมัติ
+
+[ROBOT.apx20.f1.eyebrow]
+EN: Dual mode
+TH: สองโหมด
+
+[ROBOT.apx20.f1.title]
+EN: Automatic, until you take the handle
+TH: ทำงานอัตโนมัติ จนกว่าคุณจะจับด้ามบังคับ
+
+[ROBOT.apx20.f1.body]
+EN: It runs its routes alone or as part of a fleet. For a one-off job, press a button and steer it by the handle like an ordinary pallet truck, then hand it back.
+TH: รถทำงานตามเส้นทางได้เองทั้งแบบเดี่ยวและแบบกลุ่ม เมื่อมีงานเฉพาะกิจ เพียงกดปุ่มแล้วบังคับด้วยด้ามจับเหมือนรถลากพาเลททั่วไป จากนั้นส่งกลับสู่โหมดอัตโนมัติ
+
+[ROBOT.apx20.f1.bullet1]
+EN: Manual, single-truck and fleet modes
+TH: โหมดควบคุมด้วยมือ โหมดทำงานเดี่ยว และโหมดทำงานเป็นกลุ่ม
+
+[ROBOT.apx20.f1.bullet2]
+EN: One button to switch
+TH: สลับโหมดด้วยปุ่มเดียว
+
+[ROBOT.apx20.f2.eyebrow]
+EN: Navigation
+TH: การนำทาง
+
+[ROBOT.apx20.f2.title]
+EN: Finds its way through real aisles
+TH: นำทางได้ในทางเดินจริงของโรงงาน
+
+[ROBOT.apx20.f2.body]
+EN: Laser SLAM navigation plans the path, including L-shaped and S-curve aisles. LiDAR watches all the way round, slowing the truck and then stopping it as something comes close.
+TH: ระบบนำทาง Laser SLAM วางแผนเส้นทางได้แม้ในทางเดินรูปตัว L และทางโค้งรูปตัว S พร้อม LiDAR ตรวจจับรอบทิศทาง ชะลอความเร็วและหยุดรถเมื่อมีสิ่งกีดขวางเข้าใกล้
+
+[ROBOT.apx20.f3.eyebrow]
+EN: Charging
+TH: การชาร์จ
+
+[ROBOT.apx20.f3.title]
+EN: Two hours on charge, up to six at work
+TH: ชาร์จ 2 ชั่วโมง ทำงานได้นานถึง 6 ชั่วโมง
+
+[ROBOT.apx20.f3.body]
+EN: The truck takes itself to the charger. A two-hour charge gives up to six hours of running, so it can cover every shift.
+TH: รถกลับไปชาร์จได้เอง การชาร์จ 2 ชั่วโมงให้เวลาทำงานนานถึง 6 ชั่วโมง จึงรองรับการทำงานได้ทุกกะ
+
+[ROBOT.apx20.f4.eyebrow]
+EN: Fleet
+TH: การจัดการกลุ่มรถ
+
+[ROBOT.apx20.f4.title]
+EN: One system sends every truck
+TH: ระบบเดียวสั่งงานรถทุกคัน
+
+[ROBOT.apx20.f4.body]
+EN: A dispatch system schedules several trucks at once and shows where each one is. The truck recognises the pallet in front of it before it lifts.
+TH: ระบบสั่งงานจัดตารางให้รถหลายคันพร้อมกัน และแสดงตำแหน่งของรถแต่ละคัน ตัวรถจดจำพาเลทที่อยู่ตรงหน้าได้ก่อนยก
+
+[ROBOT.apx20.f5.eyebrow]
+EN: Forks
+TH: งา
+
+[ROBOT.apx20.f5.title]
+EN: Forks sized to your pallets
+TH: ปรับขนาดงาให้เข้ากับพาเลทของคุณ
+
+[ROBOT.apx20.f5.body]
+EN: The fork size is adjustable and the body is modular, so the truck is set up for the pallets you already use.
+TH: ปรับขนาดงาได้ และตัวรถเป็นแบบโมดูลาร์ จึงตั้งค่าให้เข้ากับพาเลทที่คุณใช้อยู่ได้
+
+[ROBOT.apx20.specgroup1_title]
+EN: Performance
+TH: สมรรถนะ
+
+[ROBOT.apx20.spec_ratedload]
+EN: Rated load
+TH: น้ำหนักบรรทุก
+
+[ROBOT.apx20.spec_liftingheight]
+EN: Lifting height
+TH: ความสูงในการยก
+
+[ROBOT.apx20.spec_travelspeedunloaded]
+EN: Travel speed, unloaded
+TH: ความเร็วขณะไม่บรรทุก
+
+[ROBOT.apx20.spec_travelspeedloaded]
+EN: Travel speed, loaded
+TH: ความเร็วขณะบรรทุก
+
+[ROBOT.apx20.specgroup2_title]
+EN: Dimensions
+TH: ขนาด
+
+[ROBOT.apx20.spec_length]
+EN: Length
+TH: ความยาว
+
+[ROBOT.apx20.spec_width]
+EN: Width
+TH: ความกว้าง
+
+[ROBOT.apx20.spec_height]
+EN: Height
+TH: ความสูง
+
+[ROBOT.apx20.spec_turningradius]
+EN: Turning radius
+TH: รัศมีวงเลี้ยว
+
+[ROBOT.apx20.spec_rightanglestackingaisle]
+EN: Right-angle stacking aisle
+TH: ความกว้างทางเดินสำหรับเลี้ยวมุมฉาก
+
+[ROBOT.apx20.spec_weight]
+EN: Weight
+TH: น้ำหนักตัวรถ
+
+[ROBOT.apx20.spec_weight_value]
+EN: —
+TH: —
+
+[ROBOT.apx20.specgroup3_title]
+EN: Power
+TH: พลังงาน
+
+[ROBOT.apx20.spec_battery]
+EN: Battery
+TH: แบตเตอรี่
+
+[ROBOT.apx20.spec_automaticchargingtime]
+EN: Automatic charging time
+TH: เวลาชาร์จอัตโนมัติ
+
+[ROBOT.apx20.spec_maximumruntime]
+EN: Maximum runtime
+TH: เวลาทำงานสูงสุด
+
+[ROBOT.apx20.specgroup4_title]
+EN: Navigation and safety
+TH: การนำทางและความปลอดภัย
+
+[ROBOT.apx20.spec_navigation]
+EN: Navigation
+TH: การนำทาง
+
+[ROBOT.apx20.spec_navigation_value]
+EN: Laser SLAM
+TH: Laser SLAM
+
+[ROBOT.apx20.spec_obstacledetection]
+EN: Obstacle detection
+TH: การตรวจจับสิ่งกีดขวาง
+
+[ROBOT.apx20.spec_positioningaccuracy]
+EN: Positioning accuracy
+TH: ความแม่นยำในการระบุตำแหน่ง
+
+[ROBOT.apx20.spec_positioningaccuracy_value]
+EN: —
+TH: —
+
+[ROBOT.apx20.env1]
+EN: Manufacturing
+TH: โรงงานอุตสาหกรรม
+
+[ROBOT.apx20.env2]
+EN: 3PL warehouses
+TH: คลังสินค้า 3PL
+
+[ROBOT.apx20.env3]
+EN: Automotive
+TH: ยานยนต์
+
+[ROBOT.apx20.env4]
+EN: Food & pharmaceuticals
+TH: อาหารและยา
+
+[ROBOT.apx20.env5]
+EN: FMCG
+TH: สินค้าอุปโภคบริโภค
+
+[ROBOT.ar15.kind]
+EN: Autonomous reach truck
+TH: รถยก Reach Truck อัตโนมัติ
+
+[ROBOT.ar15.tagline]
+EN: Into the racking. No driver.
+TH: ยกขึ้นชั้นวาง ไม่ต้องมีคนขับ
+
+[ROBOT.ar15.pitch]
+EN: Autonomous reach truck that lifts 1,500 kg pallets into racking and works with the warehouse system you already run.
+TH: รถยก Reach Truck อัตโนมัติ ยกพาเลทหนัก 1,500 kg ขึ้นชั้นวาง และทำงานร่วมกับระบบคลังสินค้าที่คุณใช้อยู่ได้
+
+[ROBOT.ar15.highlight1]
+EN: Lifts 1,500 kg pallets
+TH: ยกพาเลทหนักได้ถึง 1,500 kg
+
+[ROBOT.ar15.highlight2]
+EN: 450 mm reach into the rack
+TH: ยื่นงาเข้าชั้นวางได้ 450 mm
+
+[ROBOT.ar15.highlight3]
+EN: Up to 10 hours per charge
+TH: ทำงานได้นานถึง 10 ชั่วโมงต่อการชาร์จ
+
+[ROBOT.ar15.bestfor]
+EN: Racking & stacking
+TH: จัดเก็บขึ้นชั้นวาง
+
+[ROBOT.ar15.fit]
+EN: Racked warehouses and narrow aisles
+TH: คลังสินค้าแบบชั้นวางและทางเดินแคบ
+
+[ROBOT.ar15.summary]
+EN: Lift and place pallets up to 1,500 kg in racking without a driver.
+TH: ยกและจัดวางพาเลทหนักได้ถึง 1,500 kg บนชั้นวาง โดยไม่ต้องมีคนขับ
+
+[ROBOT.ar15.pickif]
+EN: Your pallets live in racking, so carrying them along the floor is only half the job: you need a truck that reaches into the rack, lifts and places, shift after shift.
+TH: พาเลทของคุณจัดเก็บบนชั้นวาง การขนย้ายตามพื้นจึงเป็นเพียงครึ่งหนึ่งของงาน คุณต้องการรถที่ยื่นงาเข้าชั้นวาง ยก และจัดวางได้ต่อเนื่องทุกกะ
+
+[ROBOT.ar15.intro]
+EN: The AR15 is a reach truck that drives itself. A compact body and a 450 mm reach module let it place pallets into racking, and laser SLAM navigation takes it there and back without a driver. It lifts 1,500 kg, and it connects to a warehouse management system without changing how the warehouse already works.
+TH: AR15 คือรถยก Reach Truck ที่ขับเคลื่อนได้เอง ตัวรถกะทัดรัดพร้อมชุดยื่นงา 450 mm ช่วยจัดวางพาเลทเข้าชั้นวาง และระบบนำทาง Laser SLAM พารถไปกลับได้เองโดยไม่ต้องมีคนขับ ยกน้ำหนักได้ 1,500 kg และเชื่อมต่อกับระบบจัดการคลังสินค้า (WMS) ได้โดยไม่ต้องเปลี่ยนกระบวนการทำงานเดิม
+
+[ROBOT.ar15.stat1_label]
+EN: rated load
+TH: น้ำหนักบรรทุก
+
+[ROBOT.ar15.stat2_label]
+EN: lifting height
+TH: ความสูงในการยก
+
+[ROBOT.ar15.stat3_label]
+EN: top speed, unloaded
+TH: ความเร็วสูงสุดขณะไม่บรรทุก
+
+[ROBOT.ar15.stat4_label]
+EN: maximum runtime
+TH: เวลาทำงานสูงสุด
+
+[ROBOT.ar15.f1.eyebrow]
+EN: Reach
+TH: การยื่นงา
+
+[ROBOT.ar15.f1.title]
+EN: Reaches into the rack
+TH: ยื่นงาเข้าถึงชั้นวาง
+
+[ROBOT.ar15.f1.body]
+EN: A 450 mm reach module carries the forks into the rack, and the truck recognises both the pallet and the storage location before it places the load.
+TH: ชุดยื่นงา 450 mm พางาเข้าไปในชั้นวาง และตัวรถจดจำทั้งพาเลทและตำแหน่งจัดเก็บก่อนวางสินค้า
+
+[ROBOT.ar15.f1.bullet1]
+EN: 450 mm reach module
+TH: ชุดยื่นงา 450 mm
+
+[ROBOT.ar15.f1.bullet2]
+EN: Pallet and storage-location recognition
+TH: จดจำพาเลทและตำแหน่งจัดเก็บ
+
+[ROBOT.ar15.f2.eyebrow]
+EN: Navigation
+TH: การนำทาง
+
+[ROBOT.ar15.f2.title]
+EN: Drives the aisle on its own
+TH: วิ่งในทางเดินได้ด้วยตัวเอง
+
+[ROBOT.ar15.f2.body]
+EN: Laser SLAM navigation plans the route and LiDAR watches all the way round, slowing the truck and then stopping it as something comes close.
+TH: ระบบนำทาง Laser SLAM วางแผนเส้นทาง พร้อม LiDAR ตรวจจับรอบทิศทาง ชะลอความเร็วและหยุดรถเมื่อมีสิ่งกีดขวางเข้าใกล้
+
+[ROBOT.ar15.f3.eyebrow]
+EN: Charging
+TH: การชาร์จ
+
+[ROBOT.ar15.f3.title]
+EN: Two hours on charge, up to ten at work
+TH: ชาร์จ 2 ชั่วโมง ทำงานได้นานถึง 10 ชั่วโมง
+
+[ROBOT.ar15.f3.body]
+EN: The truck takes itself to the charger. A two-hour charge gives up to ten hours of running, so it can cover every shift.
+TH: รถกลับไปชาร์จได้เอง การชาร์จ 2 ชั่วโมงให้เวลาทำงานนานถึง 10 ชั่วโมง จึงรองรับการทำงานได้ทุกกะ
+
+[ROBOT.ar15.f4.eyebrow]
+EN: Systems
+TH: การเชื่อมต่อระบบ
+
+[ROBOT.ar15.f4.title]
+EN: Fits the warehouse you already run
+TH: เข้ากับคลังสินค้าที่คุณใช้อยู่
+
+[ROBOT.ar15.f4.body]
+EN: It connects to a warehouse management system without changing your processes or your building, and a dispatch system schedules several trucks at once.
+TH: เชื่อมต่อกับระบบจัดการคลังสินค้า (WMS) ได้โดยไม่ต้องเปลี่ยนกระบวนการหรือโครงสร้างอาคาร และมีระบบสั่งงานที่จัดตารางให้รถหลายคันพร้อมกัน
+
+[ROBOT.ar15.f5.eyebrow]
+EN: Forks
+TH: งา
+
+[ROBOT.ar15.f5.title]
+EN: Forks sized to your pallets
+TH: ปรับขนาดงาให้เข้ากับพาเลทของคุณ
+
+[ROBOT.ar15.f5.body]
+EN: The fork size is adjustable to the pallets you already use.
+TH: ปรับขนาดงาให้เข้ากับพาเลทที่คุณใช้อยู่ได้
+
+[ROBOT.ar15.specgroup1_title]
+EN: Performance
+TH: สมรรถนะ
+
+[ROBOT.ar15.spec_ratedload]
+EN: Rated load
+TH: น้ำหนักบรรทุก
+
+[ROBOT.ar15.spec_loadcentre]
+EN: Load centre
+TH: ศูนย์กลางน้ำหนักบรรทุก
+
+[ROBOT.ar15.spec_liftingheight]
+EN: Lifting height
+TH: ความสูงในการยก
+
+[ROBOT.ar15.spec_reach]
+EN: Reach
+TH: ระยะยื่นงา
+
+[ROBOT.ar15.spec_travelspeedunloaded]
+EN: Travel speed, unloaded
+TH: ความเร็วขณะไม่บรรทุก
+
+[ROBOT.ar15.spec_travelspeedloaded]
+EN: Travel speed, loaded
+TH: ความเร็วขณะบรรทุก
+
+[ROBOT.ar15.specgroup2_title]
+EN: Dimensions
+TH: ขนาด
+
+[ROBOT.ar15.spec_length]
+EN: Length
+TH: ความยาว
+
+[ROBOT.ar15.spec_width]
+EN: Width
+TH: ความกว้าง
+
+[ROBOT.ar15.spec_height]
+EN: Height
+TH: ความสูง
+
+[ROBOT.ar15.spec_turningradius]
+EN: Turning radius
+TH: รัศมีวงเลี้ยว
+
+[ROBOT.ar15.spec_rightanglestackingaisle]
+EN: Right-angle stacking aisle
+TH: ความกว้างทางเดินสำหรับเลี้ยวมุมฉาก
+
+[ROBOT.ar15.spec_weight]
+EN: Weight
+TH: น้ำหนักตัวรถ
+
+[ROBOT.ar15.spec_weight_value]
+EN: —
+TH: —
+
+[ROBOT.ar15.specgroup3_title]
+EN: Power
+TH: พลังงาน
+
+[ROBOT.ar15.spec_battery]
+EN: Battery
+TH: แบตเตอรี่
+
+[ROBOT.ar15.spec_automaticchargingtime]
+EN: Automatic charging time
+TH: เวลาชาร์จอัตโนมัติ
+
+[ROBOT.ar15.spec_maximumruntime]
+EN: Maximum runtime
+TH: เวลาทำงานสูงสุด
+
+[ROBOT.ar15.specgroup4_title]
+EN: Navigation and safety
+TH: การนำทางและความปลอดภัย
+
+[ROBOT.ar15.spec_navigation]
+EN: Navigation
+TH: การนำทาง
+
+[ROBOT.ar15.spec_navigation_value]
+EN: Laser SLAM
+TH: Laser SLAM
+
+[ROBOT.ar15.spec_obstacledetection]
+EN: Obstacle detection
+TH: การตรวจจับสิ่งกีดขวาง
+
+[ROBOT.ar15.spec_positioningaccuracy]
+EN: Positioning accuracy
+TH: ความแม่นยำในการระบุตำแหน่ง
+
+[ROBOT.ar15.spec_positioningaccuracy_value]
+EN: —
+TH: —
+
+[ROBOT.ar15.env1]
+EN: E-commerce & retail
+TH: อีคอมเมิร์ซและค้าปลีก
+
+[ROBOT.ar15.env2]
+EN: 3PL warehouses
+TH: คลังสินค้า 3PL
+
+[ROBOT.ar15.env3]
+EN: Manufacturing
+TH: โรงงานอุตสาหกรรม
+
+[ROBOT.ar15.env4]
+EN: Automotive
+TH: ยานยนต์
+
+[ROBOT.ar15.env5]
+EN: Food & pharmaceuticals
+TH: อาหารและยา
+
+[CATALOGUE.cat_pallet]
+EN: Move pallets
+TH: ขนย้ายพาเลท
+
+[CATALOGUE.hero2_cta]
+EN: See the forklifts
+TH: ดูรถโฟล์คลิฟท์

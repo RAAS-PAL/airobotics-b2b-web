@@ -141,6 +141,10 @@ export default async function FleetPage({
   const robots = byCategory(localizeRobots(dict, locale));
   const labels = categoryLabels(t);
   const compareRows = buildCompareRows(t, localeUnits[locale]);
+  /* The table's rows are about cleaning (m²/h, tank size), so it lists the
+     cleaning machines. The pallet machines have their cards above and their
+     own spec tables; a column of dashes would tell a buyer nothing. */
+  const tableRobots = robots.filter((r) => r.category !== "pallet");
   const card = cardStrings(t);
 
   return (
@@ -190,7 +194,7 @@ export default async function FleetPage({
             <table className="w-full min-w-[61.5rem] table-fixed border-collapse text-sm lg:min-w-0">
               <colgroup>
                 <col className="w-[7.5rem] lg:w-36" />
-                {robots.map((r) => (
+                {tableRobots.map((r) => (
                   <col key={r.slug} />
                 ))}
               </colgroup>
@@ -199,7 +203,7 @@ export default async function FleetPage({
                   <th className="sticky left-0 z-10 bg-base shadow-[inset_-1px_0_0_var(--color-line)] lg:static lg:shadow-none">
                     <span className="sr-only">{t("FLEET.table.row_job")}</span>
                   </th>
-                  {robots.map((r) => (
+                  {tableRobots.map((r) => (
                     <th
                       key={r.slug}
                       scope="col"
@@ -227,7 +231,7 @@ export default async function FleetPage({
                     >
                       {row.label}
                     </th>
-                    {robots.map((r) => (
+                    {tableRobots.map((r) => (
                       <td
                         key={r.slug}
                         className="px-4 py-4 align-top font-mono text-xs text-cloud"
@@ -244,7 +248,7 @@ export default async function FleetPage({
                   >
                     <span className="sr-only">{t("FLEET.table.cta")}</span>
                   </th>
-                  {robots.map((r) => (
+                  {tableRobots.map((r) => (
                     <td key={r.slug} className="px-4 py-5 align-top">
                       <Link
                         href={localePath(locale, `/quote?robot=${r.slug}`)}

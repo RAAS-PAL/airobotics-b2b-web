@@ -274,7 +274,12 @@ export default async function RobotPage({
         <div className="mx-auto max-w-6xl px-5 py-16 sm:py-20">
           <SpecTable
             groups={robot.specGroups}
-            showUnitToggle={localeUnits[locale] === "imperial"}
+            // no toggle where there is nothing to switch to: the Thai site is
+            // metric only, and some machines publish no imperial figures
+            showUnitToggle={
+              localeUnits[locale] === "imperial" &&
+              robot.specGroups.some((g) => g.specs.some((s) => s.imperial))
+            }
             strings={{
               heading: t("ROBOTDETAIL.specs_heading"),
               metric: t("ROBOTDETAIL.units_metric"),

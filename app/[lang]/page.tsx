@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { robotCategories } from "@/lib/robots";
 import { robotImages } from "@/lib/robot-images";
@@ -20,7 +19,7 @@ import { ReferenceVideos, type ReferenceVideo } from "@/components/catalogue/ref
 import { HeroSlides } from "@/components/catalogue/hero-slides";
 import type { CatalogueCategory } from "@/components/catalogue/context";
 import { QuoteBand } from "@/components/quote-band";
-import { ArrowDownIcon, ArrowRightIcon, Arrowed } from "@/components/icons";
+import { ArrowDownIcon, Arrowed } from "@/components/icons";
 import { OrganizationJsonLd } from "@/components/organization-json-ld";
 import { getDictionary, translator } from "@/lib/i18n/dictionary";
 import { localizeRobots } from "@/lib/i18n/localize-robots";
@@ -139,20 +138,14 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
                   alt: t("ALT.home_hero_pallet"),
                   sizes: "(min-width: 1101px) 760px, 100vw",
                   photoClassName: "c-hero-photo-pallet",
-                  /* The APX20 and AR15 are not in the catalogue yet, so
-                     this slide sends the visitor to the quote form. Point
-                     it at the list once they are. */
                   copy: (
                     <>
                       <p className="c-hero-title">{t("CATALOGUE.hero2_title")}</p>
                       <p className="c-hero-body">{t("CATALOGUE.hero2_body")}</p>
-                      <Link
-                        href={localePath(locale, "/quote")}
-                        className="press btn btn-primary"
-                      >
-                        {t("NAV.quote_cta")}
-                        <ArrowRightIcon />
-                      </Link>
+                      <CategoryLink category="pallet" className="press btn btn-primary">
+                        {t("CATALOGUE.hero2_cta")}
+                        <ArrowDownIcon />
+                      </CategoryLink>
                     </>
                   ),
                 },

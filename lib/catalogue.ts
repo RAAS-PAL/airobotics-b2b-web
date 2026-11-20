@@ -13,6 +13,7 @@ export function categoryLabels(t: T): Record<RobotCategory, string> {
     scrub: t("CATALOGUE.cat_scrub"),
     sweep: t("CATALOGUE.cat_sweep"),
     vacuum: t("CATALOGUE.cat_vacuum"),
+    pallet: t("CATALOGUE.cat_pallet"),
   };
 }
 

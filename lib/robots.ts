@@ -27,7 +27,7 @@ export type HeroStat = {
 /** The cleaning job a machine does: what the home-page catalogue files it
  *  under and filters by. The order here is the order the catalogue lists
  *  the jobs in. */
-export const robotCategories = ["scrub", "sweep", "vacuum"] as const;
+export const robotCategories = ["scrub", "sweep", "vacuum", "pallet"] as const;
 export type RobotCategory = (typeof robotCategories)[number];
 
 export type Robot = {
@@ -877,6 +877,226 @@ export const robots: Robot[] = [
     ],
     environments: ["Hotels", "Office buildings", "Shopping malls", "Airports"],
     compare: ["s5", "sp50"],
+  },
+  /* ── Pallet handling ────────────────────────────────────────────────────
+     Not cleaning machines: automated guided forklifts. Figures are the
+     manufacturer's own (product pages read 2026-11-20). Two to confirm with
+     the supplier before launch: the APX20 lifting height (the page prints
+     "200 m" in one place and 200 mm in another) and the AR15 lifting height
+     (3,000 mm in the spec table; another block on the page pairs the same
+     numbers with different labels). Weight and positioning accuracy are not
+     published, so they stay "—". */
+  {
+    slug: "apx20",
+    model: "APX20",
+    kind: "Autonomous pallet truck",
+    tagline: "Two tonnes. No driver.",
+    pitch:
+      "Autonomous pallet truck that carries 2,000 kg from point to point, and hands back to a person at the press of a button.",
+    highlights: [
+      "Carries 2,000 kg pallets",
+      "Switches to manual in one press",
+      "Two-hour automatic charging",
+    ],
+    bestFor: "Pallet transport",
+    category: "pallet",
+    fit: "Factories, warehouses and 3PL floors",
+    summary:
+      "Carry pallets up to 2,000 kg between fixed points without a driver.",
+    searchTerms:
+      "autonomous forklift agv agf amr pallet jack truck transport warehouse factory logistics material handling",
+    pickIf:
+      "You move loaded pallets along the same routes all day, dock to line or line to storage, and want that run made without a driver, while keeping a handle on the truck for the odd job by hand.",
+    intro:
+      "The APX20 is a pallet truck that drives itself. It maps the building with laser SLAM, plans its route, and carries a 2,000 kg pallet from one point to the next, alone or as one of a fleet. When a job falls outside the plan, one button hands the truck to a person, who steers it by the handle like any other.",
+    heroStats: [
+      { value: "2,000", unit: "kg", label: "rated load" },
+      { value: "1.5", unit: "m/s", label: "top speed, unloaded" },
+      { value: "1,315", unit: "mm", label: "turning radius" },
+      { value: "2", unit: "h", label: "automatic charge" },
+    ],
+    features: [
+      {
+        eyebrow: "Dual mode",
+        title: "Automatic, until you take the handle",
+        body:
+          "It runs its routes alone or as part of a fleet. For a one-off job, press a button and steer it by the handle like an ordinary pallet truck, then hand it back.",
+        bullets: ["Manual, single-truck and fleet modes", "One button to switch"],
+        imageKey: "handle",
+      },
+      {
+        eyebrow: "Navigation",
+        title: "Finds its way through real aisles",
+        body:
+          "Laser SLAM navigation plans the path, including L-shaped and S-curve aisles. LiDAR watches all the way round, slowing the truck and then stopping it as something comes close.",
+      },
+      {
+        eyebrow: "Charging",
+        title: "Two hours on charge, up to six at work",
+        body:
+          "The truck takes itself to the charger. A two-hour charge gives up to six hours of running, so it can cover every shift.",
+      },
+      {
+        eyebrow: "Fleet",
+        title: "One system sends every truck",
+        body:
+          "A dispatch system schedules several trucks at once and shows where each one is. The truck recognises the pallet in front of it before it lifts.",
+      },
+      {
+        eyebrow: "Forks",
+        title: "Forks sized to your pallets",
+        body:
+          "The fork size is adjustable and the body is modular, so the truck is set up for the pallets you already use.",
+        imageKey: "forks",
+      },
+    ],
+    specGroups: [
+      {
+        title: "Performance",
+        specs: [
+          { label: "Rated load", metric: "2,000 kg" },
+          { label: "Lifting height", metric: "200 mm" },
+          { label: "Travel speed, unloaded", metric: "1.5 m/s" },
+          { label: "Travel speed, loaded", metric: "1.0 m/s" },
+        ],
+      },
+      {
+        title: "Dimensions",
+        specs: [
+          { label: "Length", metric: "1,630 mm" },
+          { label: "Width", metric: "830 mm" },
+          { label: "Height", metric: "2,030 mm" },
+          { label: "Turning radius", metric: "1,315 mm" },
+          { label: "Right-angle stacking aisle", metric: "2,130 mm" },
+          { label: "Weight", metric: "—" },
+        ],
+      },
+      {
+        title: "Power",
+        specs: [
+          { label: "Battery", metric: "24 V / 100 Ah" },
+          { label: "Automatic charging time", metric: "2 h" },
+          { label: "Maximum runtime", metric: "6 h" },
+        ],
+      },
+      {
+        title: "Navigation and safety",
+        specs: [
+          { label: "Navigation", metric: "Laser SLAM" },
+          { label: "Obstacle detection", metric: "360° LiDAR" },
+          { label: "Positioning accuracy", metric: "—" },
+        ],
+      },
+    ],
+    environments: ["Manufacturing", "3PL warehouses", "Automotive", "Food & pharmaceuticals", "FMCG"],
+    compare: ["ar15"],
+  },
+  {
+    slug: "ar15",
+    model: "AR15",
+    kind: "Autonomous reach truck",
+    tagline: "Into the racking. No driver.",
+    pitch:
+      "Autonomous reach truck that lifts 1,500 kg pallets into racking and works with the warehouse system you already run.",
+    highlights: [
+      "Lifts 1,500 kg pallets",
+      "450 mm reach into the rack",
+      "Up to 10 hours per charge",
+    ],
+    bestFor: "Racking & stacking",
+    category: "pallet",
+    fit: "Racked warehouses and narrow aisles",
+    summary:
+      "Lift and place pallets up to 1,500 kg in racking without a driver.",
+    searchTerms:
+      "autonomous forklift agv agf amr reach truck stacker pallet racking warehouse logistics material handling",
+    pickIf:
+      "Your pallets live in racking, so carrying them along the floor is only half the job: you need a truck that reaches into the rack, lifts and places, shift after shift.",
+    intro:
+      "The AR15 is a reach truck that drives itself. A compact body and a 450 mm reach module let it place pallets into racking, and laser SLAM navigation takes it there and back without a driver. It lifts 1,500 kg, and it connects to a warehouse management system without changing how the warehouse already works.",
+    heroStats: [
+      { value: "1,500", unit: "kg", label: "rated load" },
+      { value: "3,000", unit: "mm", label: "lifting height" },
+      { value: "2.0", unit: "m/s", label: "top speed, unloaded" },
+      { value: "10", unit: "h", label: "maximum runtime" },
+    ],
+    features: [
+      {
+        eyebrow: "Reach",
+        title: "Reaches into the rack",
+        body:
+          "A 450 mm reach module carries the forks into the rack, and the truck recognises both the pallet and the storage location before it places the load.",
+        bullets: ["450 mm reach module", "Pallet and storage-location recognition"],
+        imageKey: "mast",
+      },
+      {
+        eyebrow: "Navigation",
+        title: "Drives the aisle on its own",
+        body:
+          "Laser SLAM navigation plans the route and LiDAR watches all the way round, slowing the truck and then stopping it as something comes close.",
+      },
+      {
+        eyebrow: "Charging",
+        title: "Two hours on charge, up to ten at work",
+        body:
+          "The truck takes itself to the charger. A two-hour charge gives up to ten hours of running, so it can cover every shift.",
+      },
+      {
+        eyebrow: "Systems",
+        title: "Fits the warehouse you already run",
+        body:
+          "It connects to a warehouse management system without changing your processes or your building, and a dispatch system schedules several trucks at once.",
+      },
+      {
+        eyebrow: "Forks",
+        title: "Forks sized to your pallets",
+        body:
+          "The fork size is adjustable to the pallets you already use.",
+        imageKey: "forks",
+      },
+    ],
+    specGroups: [
+      {
+        title: "Performance",
+        specs: [
+          { label: "Rated load", metric: "1,500 kg" },
+          { label: "Load centre", metric: "600 mm" },
+          { label: "Lifting height", metric: "3,000 mm" },
+          { label: "Reach", metric: "450 mm" },
+          { label: "Travel speed, unloaded", metric: "2.0 m/s" },
+          { label: "Travel speed, loaded", metric: "1.5 m/s" },
+        ],
+      },
+      {
+        title: "Dimensions",
+        specs: [
+          { label: "Length", metric: "2,150 mm" },
+          { label: "Width", metric: "1,110 mm" },
+          { label: "Height", metric: "2,050 mm" },
+          { label: "Turning radius", metric: "1,330 mm" },
+          { label: "Right-angle stacking aisle", metric: "2,550 mm" },
+          { label: "Weight", metric: "—" },
+        ],
+      },
+      {
+        title: "Power",
+        specs: [
+          { label: "Battery", metric: "24 V / 210 Ah" },
+          { label: "Automatic charging time", metric: "2 h" },
+          { label: "Maximum runtime", metric: "10 h" },
+        ],
+      },
+      {
+        title: "Navigation and safety",
+        specs: [
+          { label: "Navigation", metric: "Laser SLAM" },
+          { label: "Obstacle detection", metric: "360° LiDAR" },
+          { label: "Positioning accuracy", metric: "—" },
+        ],
+      },
+    ],
+    environments: ["E-commerce & retail", "3PL warehouses", "Manufacturing", "Automotive", "Food & pharmaceuticals"],
+    compare: ["apx20"],
   },
 ];
 
