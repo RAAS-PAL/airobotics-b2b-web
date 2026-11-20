@@ -3290,6 +3290,22 @@ TH:
 EN: Browse all {count} robots
 TH:
 
+[ALT.home_hero_pallet]
+EN: The AI Robotics APX20 pallet truck carrying a wrapped pallet down a distribution-centre aisle at night, with the AR15 pallet stacker behind it
+TH:
+
+[CATALOGUE.hero_pause]
+EN: Pause the photos
+TH:
+
+[CATALOGUE.hero_play]
+EN: Play the photos
+TH:
+
+[CATALOGUE.hero_show]
+EN: Show photo {n} of {total}
+TH:
+
 [CATALOGUE.spot_label]
 EN: Popular cleaning jobs
 TH:

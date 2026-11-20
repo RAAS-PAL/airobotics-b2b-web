@@ -16,6 +16,7 @@ import {
 import { Catalogue, type CatalogueRobot } from "@/components/catalogue/catalogue";
 import { CategoryLink, CategoryRail } from "@/components/catalogue/category-controls";
 import { ReferenceVideos, type ReferenceVideo } from "@/components/catalogue/reference-videos";
+import { HeroPhotos } from "@/components/catalogue/hero-photos";
 import type { CatalogueCategory } from "@/components/catalogue/context";
 import { QuoteBand } from "@/components/quote-band";
 import { ArrowDownIcon, Arrowed } from "@/components/icons";
@@ -25,6 +26,7 @@ import { localizeRobots } from "@/lib/i18n/localize-robots";
 import { localizeReferences } from "@/lib/i18n/localize-references";
 import { isLocale, localePath, type Locale } from "@/lib/i18n/config";
 import heroAisle from "@/public/robots/shared/home-hero-fleet-aisle.webp";
+import heroPallet from "@/public/robots/shared/home-hero-pallet-aisle.webp";
 
 export async function generateMetadata({
   params,
@@ -108,14 +110,28 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           />
 
           <section className="c-hero" aria-labelledby="hero-title">
-            <Image
-              src={heroAisle}
-              alt={t("ALT.home_hero")}
-              fill
-              preload
-              quality={92}
-              sizes="(min-width: 1101px) 900px, 100vw"
-              className="c-hero-photo"
+            {/* Two photos take turns: the cleaning fleet, then the pallet
+                machines. The first is the one the server sends and the one a
+                visitor who asked for less motion keeps. */}
+            <HeroPhotos
+              photos={[
+                {
+                  src: heroAisle,
+                  alt: t("ALT.home_hero"),
+                  sizes: "(min-width: 1101px) 900px, 100vw",
+                },
+                {
+                  src: heroPallet,
+                  alt: t("ALT.home_hero_pallet"),
+                  sizes: "(min-width: 1101px) 760px, 100vw",
+                  className: "c-hero-photo-pallet",
+                },
+              ]}
+              strings={{
+                pause: t("CATALOGUE.hero_pause"),
+                play: t("CATALOGUE.hero_play"),
+                show: t("CATALOGUE.hero_show"),
+              }}
             />
             <div>
               <h1 id="hero-title">{t("CATALOGUE.hero_h1")}</h1>

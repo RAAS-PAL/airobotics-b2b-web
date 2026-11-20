@@ -78,6 +78,22 @@ export function PlayIcon({ className, size = 16 }: IconProps) {
   );
 }
 
+export function PauseIcon({ className, size = 16 }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      width={size}
+      height={size}
+      fill="currentColor"
+      aria-hidden="true"
+      className={className}
+    >
+      <rect x="3.5" y="2.5" width="3" height="11" rx="0.6" />
+      <rect x="9.5" y="2.5" width="3" height="11" rx="0.6" />
+    </svg>
+  );
+}
+
 export function GridIcon({ className, size = 14 }: IconProps) {
   return (
     <svg

@@ -3313,6 +3313,22 @@ TH: เลือกเครื่องที่เหมาะกับพื�
 EN: Browse all {count} robots
 TH: ดูหุ่นยนต์ทั้ง {count} รุ่น
 
+[ALT.home_hero_pallet]
+EN: The AI Robotics APX20 pallet truck carrying a wrapped pallet down a distribution-centre aisle at night, with the AR15 pallet stacker behind it
+TH: รถลากพาเลทอัตโนมัติ APX20 ของ AI Robotics กำลังขนพาเลทสินค้าในทางเดินของศูนย์กระจายสินค้าช่วงกลางคืน โดยมีรถยกซ้อนพาเลท AR15 อยู่ด้านหลัง
+
+[CATALOGUE.hero_pause]
+EN: Pause the photos
+TH: หยุดการสลับภาพ
+
+[CATALOGUE.hero_play]
+EN: Play the photos
+TH: เล่นการสลับภาพ
+
+[CATALOGUE.hero_show]
+EN: Show photo {n} of {total}
+TH: แสดงภาพที่ {n} จาก {total}
+
 [CATALOGUE.spot_label]
 EN: Popular cleaning jobs
 TH: ประเภทงานยอดนิยม

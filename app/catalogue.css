@@ -321,10 +321,88 @@
   border-radius: var(--radius-sm);
   background: var(--color-mast);
 }
+/* The hero's photos are stacked and cross-fade (components/catalogue/
+   hero-photos.tsx). Slow, because it is the room's light changing, not an
+   event; instant under reduced motion. */
 .c-hero-photo {
+  position: absolute;
+  inset: 0;
   z-index: -2;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   object-position: center 54%;
+  opacity: 0;
+  transition: opacity 900ms ease;
+}
+.c-hero-photo[data-active] {
+  opacity: 1;
+}
+/* The pallet-truck photo has its machine left of centre, where the headline
+   sits. So it fills only the right 72% of the hero and fades in from its
+   left edge; that part of the hero is under the dark end of the scrim
+   anyway. On phones (below) it fills the hero, framed on the truck. */
+.c-hero-photo-pallet {
+  left: 28%;
+  width: 72%;
+  object-position: 50% 50%;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%);
+  mask-image: linear-gradient(90deg, transparent, #000 22%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .c-hero-photo {
+    transition: none;
+  }
+}
+
+/* Which photo is showing, and a pause for the rotation. Small and in the
+   corner: they are for the visitor who wants them, not part of the pitch. */
+.c-hero-controls {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  padding: 0 4px;
+  border-radius: var(--radius-sm);
+  background: rgb(23 26 32 / 0.8);
+}
+.c-hero-controls button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  color: var(--color-snow);
+  cursor: pointer;
+}
+/* a 44px-tall tap area around a 28px mark */
+.c-hero-controls button::after {
+  content: "";
+  position: absolute;
+  inset: -8px 0;
+}
+.c-hero-dot::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-control);
+}
+.c-hero-dot[aria-current]::before {
+  background: var(--color-amber);
+}
+@media (hover: hover) {
+  .c-hero-dot:not([aria-current]):hover::before {
+    background: var(--color-snow);
+  }
+}
+/* nothing rotates under reduced motion, so there is nothing to pause */
+@media (prefers-reduced-motion: reduce) {
+  .c-hero-pause {
+    display: none !important;
+  }
 }
 /* the copy sits on the dark end of the photo; the robots stay in the clear */
 .c-hero::before {
@@ -1094,8 +1172,24 @@
   }
 }
 
+/* Tablet widths: the hero is narrower and its paragraph runs wider, so the
+   pallet photo starts further right to keep the mast clear of the text. */
+@media (max-width: 1100px) {
+  .c-hero-photo-pallet {
+    left: 36%;
+    width: 64%;
+    object-position: 46% 50%;
+  }
+}
 /* Phone-width counterparts of the refinements above. */
 @media (max-width: 700px) {
+  .c-hero-photo-pallet {
+    left: 0;
+    width: 100%;
+    object-position: 16% 50%;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
   .c-hero-body {
     font-size: 1rem;
   }
