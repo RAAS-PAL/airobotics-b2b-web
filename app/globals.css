@@ -1,18 +1,27 @@
 @import "tailwindcss";
+@import "./catalogue.css" layer(components);
 
 /* ── AI Robotics design tokens ─────────────────────────────────────────
-   Industrial Graphite + Safety Amber. Amber is the machine's beacon:
-   reserved for action and key data. Red is for errors only. */
+   The catalogue palette (owner's design, 2026-11-20): slate panels on a
+   near-black ground, one orange accent. Orange is for action and the
+   current choice. Red is for errors only. The names are the ones the pages
+   already used, so every page took the new values at once. */
 @theme {
-  /* surfaces */
-  --color-base: #12141a;
-  --color-surface: #1c1f26;
-  --color-raise: #232733;
-  --color-line: #2c313c;
+  /* surfaces, darkest to lightest */
+  --color-mast: #171a20; /* utility strip, masthead, video ground */
+  --color-base: #191c22; /* page ground */
+  --color-surface: #242932; /* panels and cards */
+  --color-raise: #343c4b; /* navigation bar, hover on a panel */
+  --color-slate: #414a5c; /* image wells */
+  --color-studio: #586478; /* the light behind a robot in its well */
+  --color-studio-hot: #647085;
+  --color-line: #46505f; /* dividers and panel borders */
+  --color-control: #6a7688; /* borders of things you can press or type in */
+  --color-selected: #392f25; /* the chosen filter: orange-tinted ground */
 
   /* accent */
-  --color-amber: #ff9a1f;
-  --color-amber-hot: #ffb84d;
+  --color-amber: #f89925;
+  --color-amber-hot: #ffaf51;
   --color-amber-deep: #c46f00;
   /* small amber text on the light sections: 5.3:1 on paper, 4.9:1 on
      paper-dim (amber-deep was 3.6:1 there; it stays for fills and rules) */
@@ -24,10 +33,10 @@
   --color-cloud: #e4e6ea;
 
   /* text */
-  --color-ink: #0a0b0e;
+  --color-ink: #171a20; /* on orange */
   --color-ink-soft: #4c515b;
-  --color-fog: #9aa1ac;
-  --color-snow: #f4f5f7;
+  --color-fog: #b7bfcc; /* secondary text: 7.9:1 on a panel */
+  --color-snow: #f4f6f9;
 
   /* status */
   --color-danger: #e5484d;
@@ -41,8 +50,20 @@
 
   --tracking-badge: 0.14em;
 
+  /* One corner for everything: 5px, crisp. And one page width: max-w-6xl
+     is the 1340px column of the design plus the 20px side padding the pages
+     add, so page content lines up with the header's .c-wrap. */
+  --radius-sm: 5px;
+  --container-6xl: 86.25rem;
+
   /* motion: a strong ease-out for UI that enters, leaves or responds */
   --ease-strong: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* The site is dark only, so the browser's own controls (tick boxes, the
+   select menu, scrollbars) should be too. */
+:root {
+  color-scheme: dark;
 }
 
 body {
@@ -57,19 +78,13 @@ body {
   color: var(--color-ink);
 }
 
-/* Display type: IBM Plex Sans in caps at semibold. Plex has no width axis,
-   so presence comes from size and case rather than a stretched face — the
-   125%/800 setting this replaces is what read as motorsport, not the face.
-   Tracking and leading follow the size, one formula for every display size:
-   caps read too far apart as they grow and too tight when small, so
-   tracking runs from -0.01em at 60px to +0.036em at 14px; leading from 1.0
-   at 60px (caps have no descenders) to 1.33 at 14px. */
+/* Display type: IBM Plex Sans bold in sentence case, set tight, as the
+   catalogue design draws its headings. (It was caps at semibold.) */
 .display {
   font-family: var(--font-display);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: calc(0.84px - 0.024em);
-  line-height: calc(0.9em + 6px);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.14;
   text-wrap: balance;
 }
 
@@ -156,89 +171,6 @@ body {
   );
 }
 
-/* ── Sticky header: the one translucent surface ──────────────────────────
-   Content scrolls under a blurred dark material instead of an opaque strip.
-   At a 78% tint the nav's cloud text stays above 6:1 even over the light
-   paper sections, where the material reads as frosted dark glass. */
-.header-material {
-  background-color: color-mix(in oklab, var(--color-base) 78%, transparent);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
-  backdrop-filter: blur(20px) saturate(160%);
-}
-/* A scroll edge, not a hard 1px line: a short shade below the header, shown
-   only once the page has scrolled and content is actually passing under. */
-.header-material::after {
-  content: "";
-  position: absolute;
-  inset-inline: 0;
-  top: 100%;
-  height: 1.25rem;
-  pointer-events: none;
-  background: linear-gradient(to bottom, rgb(0 0 0 / 0.28), transparent);
-  opacity: 0;
-  transition: opacity 200ms var(--ease-strong);
-}
-.header-material[data-scrolled]::after {
-  opacity: 1;
-}
-@media (prefers-reduced-transparency: reduce) {
-  .header-material {
-    background-color: var(--color-base);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-}
-@media (prefers-contrast: more) {
-  .header-material {
-    background-color: var(--color-base);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-    border-bottom: 1px solid var(--color-line);
-  }
-}
-
-/* Phone header, scrolled past half a screen: the wordmark folds to its A mark
-   (the first 32px of the lockup) and the quote button takes the freed space.
-   The hero's own quote button has left the screen by then, so the two never
-   show at once. From 640px there is room for both, so nothing folds. */
-.hdr-wordmark {
-  clip-path: inset(0 0 0 0);
-  transition: clip-path 250ms var(--ease-strong);
-}
-.hdr-cta {
-  transition:
-    opacity 200ms var(--ease-strong),
-    transform 250ms var(--ease-strong),
-    visibility 0s linear 250ms;
-}
-@media (max-width: 39.99rem) {
-  .hdr-cta {
-    opacity: 0;
-    transform: translateX(0.5rem);
-    visibility: hidden;
-  }
-  [data-compact] .hdr-wordmark {
-    clip-path: inset(0 calc(100% - 2rem) 0 0);
-  }
-  [data-compact] .hdr-cta {
-    opacity: 1;
-    transform: none;
-    visibility: visible;
-    transition-delay: 0s;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .hdr-wordmark {
-    transition: none;
-  }
-  .hdr-cta {
-    transform: none;
-    transition:
-      opacity 150ms linear,
-      visibility 0s linear 150ms;
-  }
-}
-
 /* ── Press feedback ──────────────────────────────────────────────────────
    Everything pressable answers on pointer-down, not on release, then eases
    back when let go: fast in (60ms), slower out (160ms). Buttons and tabs
@@ -275,16 +207,9 @@ body {
 .press[aria-disabled="true"]:active {
   transform: none;
 }
-/* The phone header's quote button keeps its own fold transitions; it only
-   borrows the press. */
-.hdr-cta:active {
-  transform: scale(0.97);
-  transition: transform 60ms var(--ease-strong);
-}
 @media (prefers-reduced-motion: reduce) {
   .press:active,
-  .press-card:active,
-  .hdr-cta:active {
+  .press-card:active {
     transform: none;
     filter: brightness(0.88);
   }

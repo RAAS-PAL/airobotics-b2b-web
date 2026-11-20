@@ -4,6 +4,7 @@ import { IBM_Plex_Sans, IBM_Plex_Mono, IBM_Plex_Sans_Thai } from "next/font/goog
 import "../globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { CatalogueProvider } from "@/components/catalogue/context";
 import { Analytics } from "@/components/analytics";
 import { SITE_URL } from "@/lib/site";
 import { shareCard } from "@/lib/page-metadata";
@@ -87,19 +88,31 @@ export default async function RootLayout({
       className={`${plexSans.variable} ${plexMono.variable} ${plexThai.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <SiteHeader
-          locale={locale}
-          nav={{
-            fleet: t("NAV.fleet"),
-            why: t("NAV.why"),
-            reference: t("NAV.reference"),
-            contact: t("NAV.contact"),
-            quote: t("NAV.quote_cta"),
-            openMenu: t("NAV.menu_open"),
-            closeMenu: t("NAV.menu_close"),
-          }}
-        />
-        <main className="flex-1">{children}</main>
+        {/* The header's search box and the home page's list share what the
+            catalogue is showing, so the provider sits above both. */}
+        <CatalogueProvider>
+          <SiteHeader
+            locale={locale}
+            strings={{
+              strap: t("CATALOGUE.strap"),
+              skipCatalogue: t("CATALOGUE.skip"),
+              skipContent: t("CATALOGUE.skip_content"),
+              searchLabel: t("CATALOGUE.search_label"),
+              searchPlaceholder: t("CATALOGUE.search_placeholder"),
+              searchButton: t("CATALOGUE.search_button"),
+              navLabel: t("CATALOGUE.nav_label"),
+              browse: t("CATALOGUE.nav_browse"),
+              compare: t("CATALOGUE.nav_compare"),
+              action: t("CATALOGUE.nav_action"),
+              sales: t("CATALOGUE.nav_sales"),
+              quote: t("NAV.quote_cta"),
+              languageLabel: t("CATALOGUE.language_label"),
+            }}
+          />
+          <main id="main" className="flex-1">
+            {children}
+          </main>
+        </CatalogueProvider>
         <SiteFooter locale={locale} />
         <Analytics />
       </body>

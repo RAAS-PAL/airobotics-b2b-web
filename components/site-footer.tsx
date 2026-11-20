@@ -8,29 +8,24 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
   const dict = await getDictionary(locale);
   const t = translator(dict);
   const robots = localizeRobots(dict, locale);
+  const link = "press-text hit text-fog hover:text-snow";
 
   return (
-    <footer className="border-t border-line bg-base">
-      <div className="hazard-thin" aria-hidden="true" />
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:grid-cols-2 lg:grid-cols-4">
+    <footer className="c-footer bg-mast">
+      <div className="c-wrap grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-4">
         <div className="space-y-4">
-          <Wordmark className="h-8 w-auto" />
-          <p className="max-w-xs text-sm leading-relaxed text-fog">
-            {t("FOOTER.tagline")}
-          </p>
+          <Wordmark className="h-7 w-auto" />
+          <p className="max-w-xs leading-relaxed">{t("FOOTER.tagline")}</p>
         </div>
 
         <div>
-          <h2 className="stencil mb-4 text-amber">
+          <h2 className="c-eyebrow mb-4 text-amber">
             {t("FOOTER.col_fleet_heading")}
           </h2>
-          <ul className="space-y-2.5 text-sm">
+          <ul className="space-y-2.5">
             {robots.map((r) => (
               <li key={r.slug}>
-                <Link
-                  href={localePath(locale, `/robots/${r.slug}`)}
-                  className="press-text hit text-fog hover:text-snow"
-                >
+                <Link href={localePath(locale, `/robots/${r.slug}`)} className={link}>
                   {r.model} — {r.kind}
                 </Link>
               </li>
@@ -39,27 +34,27 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
         </div>
 
         <div>
-          <h2 className="stencil mb-4 text-amber">
+          <h2 className="c-eyebrow mb-4 text-amber">
             {t("FOOTER.col_company_heading")}
           </h2>
-          <ul className="space-y-2.5 text-sm">
+          <ul className="space-y-2.5">
             <li>
-              <Link href={localePath(locale, "/robots")} className="press-text hit text-fog hover:text-snow">
+              <Link href={localePath(locale, "/robots")} className={link}>
                 {t("FOOTER.link_compare")}
               </Link>
             </li>
             <li>
-              <Link href={`${localePath(locale)}#why`} className="press-text hit text-fog hover:text-snow">
-                {t("FOOTER.link_why")}
-              </Link>
-            </li>
-            <li>
-              <Link href={localePath(locale, "/reference")} className="press-text hit text-fog hover:text-snow">
+              <Link href={localePath(locale, "/reference")} className={link}>
                 {t("FOOTER.link_reference")}
               </Link>
             </li>
             <li>
-              <Link href={localePath(locale, "/quote")} className="press-text hit text-fog hover:text-snow">
+              <Link href={localePath(locale, "/contact")} className={link}>
+                {t("NAV.contact")}
+              </Link>
+            </li>
+            <li>
+              <Link href={localePath(locale, "/quote")} className={link}>
                 {t("FOOTER.link_quote")}
               </Link>
             </li>
@@ -67,22 +62,20 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
         </div>
 
         <div>
-          <h2 className="stencil mb-4 text-amber">
+          <h2 className="c-eyebrow mb-4 text-amber">
             {t("FOOTER.col_contact_heading")}
           </h2>
-          <p className="text-sm leading-relaxed text-fog">
-            {t("FOOTER.contact_body")}
-          </p>
+          <p className="leading-relaxed">{t("FOOTER.contact_body")}</p>
           <Link
             href={localePath(locale, "/quote")}
-            className="press stencil mt-5 inline-block rounded-sm border border-amber px-4 py-2.5 text-amber hover:bg-amber hover:text-ink"
+            className="press btn btn-secondary mt-5"
           >
             {t("FOOTER.contact_cta")}
           </Link>
         </div>
       </div>
       <div className="border-t border-line">
-        <p className="mx-auto max-w-6xl px-5 py-5 font-mono text-xs text-fog">
+        <p className="c-wrap py-5 text-xs">
           {t("FOOTER.copyright", { year: String(new Date().getFullYear()) })}
         </p>
       </div>

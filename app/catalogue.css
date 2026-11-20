@@ -1,0 +1,912 @@
+/* ── The catalogue design (2026-11-20) ───────────────────────────────────
+   Ported from the owner's preview, design-exploration/
+   ai-robotics-catalogue-preview.html: a product catalogue, not a brochure.
+   A utility strip, a masthead with search, a navigation bar, then panels on
+   a slate ground with one orange accent. Colours come from the tokens in
+   globals.css. Imported into the components layer, so a Tailwind utility on
+   the same element still wins. */
+
+.c-wrap {
+  width: min(83.75rem, 100% - 2.5rem);
+  margin-inline: auto;
+}
+.c-ui {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+:root[lang="th"] .c-ui {
+  line-height: 1.7;
+}
+
+.c-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+/* Thai has no capitals and its marks need room: no tracking, a 12px floor. */
+:root[lang="th"] .c-eyebrow {
+  font-size: 0.75rem;
+  line-height: 1.55;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* ── Buttons ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 9px 16px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.btn-primary {
+  background: var(--color-amber);
+  color: var(--color-ink);
+}
+.btn-primary:hover {
+  background: var(--color-amber-hot);
+}
+.btn-secondary {
+  background: var(--color-surface);
+  border-color: var(--color-control);
+  color: var(--color-snow);
+}
+.btn-secondary:hover {
+  background: var(--color-raise);
+  border-color: var(--color-amber);
+}
+.btn[aria-disabled="true"] {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+/* ── Skip link ── */
+.c-skip {
+  position: absolute;
+  top: 0;
+  left: 12px;
+  z-index: 60;
+  padding: 8px;
+  background: var(--color-surface);
+  color: var(--color-snow);
+  transform: translateY(-120%);
+}
+.c-skip:focus {
+  transform: none;
+}
+
+/* ── Utility strip ── */
+.c-utility {
+  background: var(--color-mast);
+  border-bottom: 1px solid var(--color-surface);
+  color: var(--color-fog);
+}
+.c-utility > .c-wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-block: 8px;
+}
+.c-lang {
+  display: flex;
+  gap: 16px;
+}
+.c-lang a {
+  position: relative;
+  color: var(--color-fog);
+  text-decoration: none;
+}
+/* a taller tap area than the strip's own text line */
+.c-lang a::after {
+  content: "";
+  position: absolute;
+  inset: -12px -8px;
+}
+.c-lang a:hover {
+  color: var(--color-snow);
+}
+.c-lang a[aria-current] {
+  color: var(--color-amber);
+}
+
+/* ── Masthead ── */
+.c-header {
+  background: var(--color-mast);
+}
+.c-masthead {
+  display: grid;
+  grid-template-columns: minmax(155px, 222px) minmax(170px, 1fr) auto;
+  align-items: center;
+  gap: clamp(16px, 3vw, 42px);
+  min-height: 86px;
+  padding-block: 14px;
+}
+.c-brand {
+  display: block;
+}
+.c-brand img {
+  width: 200px;
+  height: auto;
+}
+.c-search {
+  display: flex;
+  min-width: 0;
+  min-height: 46px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-control);
+  border-radius: var(--radius-sm);
+}
+.c-search:focus-within {
+  border-color: var(--color-amber);
+}
+.c-search input {
+  min-width: 0;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 11px 14px;
+  font-size: 0.9375rem;
+  color: var(--color-snow);
+}
+.c-search input::placeholder {
+  color: var(--color-fog);
+  opacity: 1;
+}
+/* the wrapper shows focus for the field, so the field needs no ring of its own */
+.c-search input:focus-visible {
+  outline: none;
+}
+.c-search button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 9px 16px;
+  border-radius: 0 3px 3px 0;
+  background: var(--color-slate);
+  color: var(--color-snow);
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.c-search button:hover {
+  background: var(--color-raise);
+}
+
+/* ── Navigation bar ── */
+.c-nav {
+  background: var(--color-raise);
+  color: var(--color-snow);
+}
+.c-nav > .c-wrap {
+  display: flex;
+  align-items: stretch;
+}
+.c-nav a {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 46px;
+  padding: 7px clamp(10px, 2vw, 23px);
+  font-weight: 600;
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+.c-nav a:hover {
+  background: var(--color-surface);
+}
+.c-nav a:focus-visible {
+  outline-offset: -3px;
+}
+/* the page you are on: a quiet inset bar, so the orange block stays the
+   one loud thing in the row */
+.c-nav a[aria-current] {
+  background: var(--color-surface);
+  box-shadow: inset 0 -2px var(--color-amber);
+}
+.c-nav a.c-nav-browse {
+  width: 218px;
+  background: var(--color-amber);
+  color: var(--color-ink);
+  font-weight: 700;
+}
+.c-nav a.c-nav-browse:hover {
+  background: var(--color-amber-hot);
+}
+.c-nav a.c-nav-browse:focus-visible {
+  outline-color: var(--color-snow);
+}
+
+/* ── Home: discovery row ── */
+.c-home {
+  padding-top: 22px;
+}
+.c-discovery {
+  display: grid;
+  grid-template-columns: 218px minmax(0, 1fr) minmax(160px, 222px);
+  gap: 14px;
+}
+.c-rail {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+}
+.c-rail .c-eyebrow {
+  padding: 15px 13px;
+  border-bottom: 1px solid var(--color-line);
+  color: var(--color-amber);
+}
+.c-rail button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 52px;
+  padding: 10px 13px;
+  border-bottom: 1px solid var(--color-line);
+  text-align: left;
+  font-weight: 600;
+  cursor: pointer;
+}
+.c-rail button:hover {
+  background: var(--color-raise);
+}
+.c-rail button:focus-visible {
+  outline-offset: -3px;
+}
+.c-rail button[aria-pressed="true"] {
+  background: var(--color-selected);
+  box-shadow: inset 2px 0 var(--color-amber);
+  color: var(--color-amber);
+}
+.c-rail small {
+  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-fog);
+}
+.c-rail a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: auto;
+  padding: 10px 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.c-rail a:hover {
+  color: var(--color-amber);
+}
+
+.c-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: 314px;
+  overflow: hidden;
+  padding: 28px clamp(20px, 3.1vw, 45px);
+  border-radius: var(--radius-sm);
+  background: var(--color-mast);
+}
+.c-hero-photo {
+  z-index: -2;
+  object-fit: cover;
+  object-position: center 54%;
+}
+/* the copy sits on the dark end of the photo; the robots stay in the clear */
+.c-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    90deg,
+    rgb(20 24 32 / 0.99) 0%,
+    rgb(20 24 32 / 0.88) 27%,
+    rgb(20 24 32 / 0.35) 64%,
+    rgb(20 24 32 / 0.05) 100%
+  );
+}
+.c-hero .c-eyebrow {
+  color: var(--color-amber);
+}
+.c-hero h1 {
+  max-width: 11.7ch;
+  margin-top: 10px;
+  font-size: clamp(34px, 4vw, 58px);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.047em;
+  text-wrap: balance;
+}
+:root[lang="th"] .c-hero h1 {
+  max-width: 13em;
+  font-size: clamp(28px, 3.2vw, 44px);
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+.c-hero-body {
+  max-width: 29ch;
+  margin: 14px 0 17px;
+}
+:root[lang="th"] .c-hero-body {
+  max-width: 24em;
+}
+
+.c-feature-stack {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 12px;
+  min-width: 0;
+}
+.c-spotlight {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(42px, 72px);
+  align-items: center;
+  gap: 7px;
+  padding: 12px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  text-align: left;
+  text-decoration: none;
+}
+.c-spotlight:hover {
+  background: var(--color-raise);
+  border-color: var(--color-amber);
+}
+.c-spotlight p {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+:root[lang="th"] .c-spotlight p {
+  line-height: 1.5;
+}
+.c-spotlight .c-eyebrow {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--color-amber);
+}
+.c-spotlight img {
+  width: 100%;
+  height: 96px;
+  object-fit: contain;
+  background: radial-gradient(ellipse, var(--color-studio), var(--color-surface) 73%);
+}
+
+/* ── Sections ── */
+.c-section {
+  margin-top: 37px;
+}
+#catalogue,
+#comparison,
+#reference-videos {
+  scroll-margin-top: 20px;
+}
+.c-section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.c-h2 {
+  font-size: clamp(26px, 3.4vw, 38px);
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+:root[lang="th"] .c-h2 {
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+.c-section-heading .c-eyebrow {
+  margin-bottom: 5px;
+  color: var(--color-amber);
+}
+.c-sub {
+  color: var(--color-fog);
+}
+
+.c-filters {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--color-line);
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+}
+.c-filters button {
+  min-height: 40px;
+  border: 1px solid var(--color-control);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  padding: 6px 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.c-filters button:hover {
+  background: var(--color-raise);
+}
+.c-filters button[aria-pressed="true"] {
+  background: var(--color-selected);
+  border-color: var(--color-amber);
+  color: var(--color-amber);
+}
+.c-count {
+  margin-left: auto;
+  align-self: center;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-fog);
+}
+
+/* ── Product cards: every card the same frame, every robot the same height ── */
+.c-products {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.c-product {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+}
+.c-product-image {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 196px;
+  padding: 22px 12px 10px;
+  background:
+    radial-gradient(ellipse at 50% 42%, var(--color-studio), transparent 73%),
+    var(--color-slate);
+  border-bottom: 1px solid var(--color-line);
+}
+.c-product-image img {
+  width: auto;
+  height: 174px;
+  max-width: 90%;
+  object-fit: contain;
+  filter: drop-shadow(4px 9px 7px #12141a66);
+}
+.c-product-image:hover {
+  --color-studio: var(--color-studio-hot);
+}
+.c-product-image:focus-visible {
+  outline-offset: -4px;
+}
+.c-model-tag {
+  position: absolute;
+  z-index: 1;
+  left: 9px;
+  top: 9px;
+  padding: 3px 7px;
+  border: 1px solid var(--color-control);
+  background: var(--color-surface);
+  color: var(--color-snow);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+:root[lang="th"] .c-model-tag {
+  font-size: 0.75rem;
+}
+.c-product-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+  padding: 14px;
+}
+.c-product h3 {
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.c-product h3 a {
+  text-decoration: none;
+}
+.c-product h3 a:hover {
+  text-decoration: underline;
+}
+.c-kind {
+  font-weight: 600;
+}
+.c-fit,
+.c-description {
+  font-size: 0.8125rem;
+  color: var(--color-fog);
+}
+.c-fit span {
+  color: var(--color-snow);
+  font-weight: 700;
+}
+.c-product-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  flex-wrap: wrap;
+  padding-top: 8px;
+  margin-top: auto;
+}
+.c-model-link,
+.c-compare-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  font-weight: 600;
+}
+.c-model-link {
+  color: var(--color-amber);
+  text-decoration: none;
+}
+.c-model-link:hover {
+  text-decoration: underline;
+}
+.c-compare-check {
+  cursor: pointer;
+  font-size: 0.8125rem;
+}
+.c-compare-check input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--color-amber);
+}
+.c-compare-check:has(input:disabled) {
+  cursor: default;
+  color: var(--color-fog);
+}
+
+.c-panel {
+  padding: 17px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+}
+.c-empty .btn {
+  margin-top: 9px;
+}
+
+/* ── Comparison ── */
+.c-compare table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.c-compare th,
+.c-compare td {
+  text-align: left;
+  padding: 10px 6px;
+  vertical-align: top;
+  border-bottom: 1px solid var(--color-line);
+  overflow-wrap: anywhere;
+}
+.c-compare thead th:first-child {
+  width: 28%;
+}
+.c-compare thead th {
+  font-weight: 700;
+  color: var(--color-snow);
+}
+.c-compare tr:last-child th,
+.c-compare tr:last-child td {
+  border: 0;
+}
+.c-compare th[scope="row"] {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-fog);
+}
+.c-compare a {
+  font-weight: 600;
+}
+.c-compare-note {
+  color: var(--color-fog);
+}
+.c-compare-clear {
+  margin-bottom: 9px;
+  padding: 6px 0;
+  font-size: 0.8125rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* ── Reference videos ── */
+.c-references {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.c-reference {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+}
+.c-video-poster {
+  position: relative;
+  display: grid;
+  width: 100%;
+  place-items: center;
+  padding: 0;
+  background: var(--color-mast);
+  color: var(--color-snow);
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  cursor: pointer;
+}
+.c-video-poster img {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  border-radius: inherit;
+}
+.c-play {
+  grid-area: 1 / 1;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--color-amber);
+  color: var(--color-ink);
+  font-size: 17px;
+}
+.c-video-poster:hover .c-play {
+  background: var(--color-amber-hot);
+}
+.c-reference-copy {
+  padding: 13px;
+}
+.c-reference h3 {
+  font-size: 17px;
+  font-weight: 700;
+}
+.c-reference .c-eyebrow,
+.c-reference p {
+  font-size: 0.75rem;
+  color: var(--color-fog);
+}
+
+.c-dialog {
+  width: 100%;
+  max-width: min(810px, calc(100% - 24px));
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--color-control);
+  border-radius: var(--radius-sm);
+  background: var(--color-mast);
+  color: var(--color-snow);
+}
+.c-dialog::backdrop {
+  background: #10141bbd;
+}
+.c-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 15px;
+}
+.c-dialog-header h3 {
+  font-weight: 700;
+}
+.c-dialog-header button {
+  min-width: 42px;
+  min-height: 42px;
+  border: 1px solid var(--color-control);
+  color: var(--color-snow);
+  font-size: 19px;
+  cursor: pointer;
+}
+.c-dialog video {
+  display: block;
+  width: 100%;
+  height: min(67svh, 68vw);
+  background: var(--color-mast);
+}
+
+/* ── Quote band ── */
+.c-quote-band {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 25px;
+  background: var(--color-raise);
+  color: var(--color-snow);
+  border-left: 5px solid var(--color-amber);
+  border-radius: var(--radius-sm);
+}
+.c-quote-band p {
+  margin-top: 7px;
+  max-width: 44rem;
+  color: var(--color-fog);
+}
+
+/* ── Footer ── */
+.c-footer {
+  margin-top: 29px;
+  border-top: 1px solid var(--color-line);
+  color: var(--color-fog);
+  font-size: 0.8125rem;
+}
+
+@media (max-width: 1100px) {
+  .c-discovery {
+    grid-template-columns: 190px minmax(0, 1fr);
+  }
+  .c-nav a.c-nav-browse {
+    width: 190px;
+  }
+  .c-feature-stack {
+    grid-column: 1 / -1;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+  }
+}
+
+@media (max-width: 700px) {
+  .c-utility > .c-wrap {
+    padding-block: 7px;
+  }
+  .c-utility .c-eyebrow {
+    font-size: 0.625rem;
+    letter-spacing: 0.04em;
+  }
+  :root[lang="th"] .c-utility .c-eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0;
+  }
+  .c-masthead {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+  }
+  .c-brand img {
+    width: min(172px, 100%);
+  }
+  .c-search {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  /* 16px: iOS zooms the page into any field set smaller */
+  .c-search input {
+    font-size: 1rem;
+  }
+  .c-masthead .btn {
+    padding-inline: 10px;
+    font-size: 0.8125rem;
+  }
+  .c-nav > .c-wrap {
+    flex-wrap: wrap;
+    width: 100%;
+    padding-inline: 7px;
+  }
+  .c-nav a {
+    min-height: 44px;
+    padding-inline: 10px;
+    font-size: 0.8125rem;
+  }
+  .c-nav a.c-nav-browse {
+    width: auto;
+  }
+  .c-home {
+    padding-top: 14px;
+  }
+  .c-discovery {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .c-hero {
+    grid-row: 1;
+    min-height: 295px;
+  }
+  .c-hero h1 {
+    font-size: clamp(31px, 7.4vw, 44px);
+  }
+  :root[lang="th"] .c-hero h1 {
+    font-size: clamp(26px, 6.6vw, 38px);
+  }
+  .c-rail {
+    display: none;
+  }
+  .c-feature-stack {
+    grid-column: auto;
+  }
+  .c-spotlight {
+    padding: 8px;
+    grid-template-columns: minmax(0, 1fr) minmax(24px, 43px);
+  }
+  .c-spotlight img {
+    height: 66px;
+  }
+  .c-spotlight p {
+    font-size: 0.75rem;
+  }
+  .c-section {
+    margin-top: 28px;
+  }
+  .c-products,
+  .c-references {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+  .c-product-image {
+    min-height: 147px;
+    padding-top: 30px;
+  }
+  .c-product-image img {
+    height: 115px;
+  }
+  .c-product-copy {
+    padding: 9px;
+  }
+  .c-model-tag {
+    font-size: 0.625rem;
+    left: 5px;
+    top: 5px;
+  }
+  :root[lang="th"] .c-model-tag {
+    font-size: 0.6875rem;
+  }
+  .c-product-actions {
+    column-gap: 12px;
+    padding-top: 5px;
+  }
+  .c-quote-band {
+    padding: 16px;
+  }
+  .c-count {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 365px) {
+  .c-nav a {
+    padding-inline: 8px;
+  }
+  .c-references {
+    grid-template-columns: 1fr;
+  }
+  .c-fit,
+  .c-description {
+    font-size: 0.75rem;
+  }
+  .c-model-link {
+    font-size: 0.8125rem;
+  }
+}
