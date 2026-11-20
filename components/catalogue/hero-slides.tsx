@@ -4,37 +4,46 @@ import Image, { type StaticImageData } from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { PauseIcon, PlayIcon } from "@/components/icons";
 
-export type HeroPhoto = {
-  src: StaticImageData;
+export type HeroSlide = {
+  photo: StaticImageData;
   alt: string;
   sizes: string;
   /** extra framing for this photo (see .c-hero-photo-* in catalogue.css) */
-  className?: string;
+  photoClassName?: string;
+  /** the words that go with this photo: heading, paragraph and button */
+  copy: React.ReactNode;
 };
 
-export type HeroPhotoStrings = {
+export type HeroSlideStrings = {
   pause: string;
   play: string;
   /** "Show photo {n} of {total}" */
   show: string;
 };
 
-/** How long each photo stays before the next fades in. */
+/** How long each slide stays before the next fades in. */
 const HOLD_MS = 7000;
 
-/** The hero's photos, one cross-fading into the next.
+/** The hero's slides: a photo and the words that belong to it, one
+ *  cross-fading into the next. The words change with the photo, so a picture
+ *  of pallet machines is never captioned as cleaning robots.
  *
  *  It never moves on its own for a visitor who asked for less motion, while
  *  the pointer is over the hero or focus is inside it, while the tab is in
  *  the background, or once the hero has scrolled out of view. The dots pick a
- *  photo by hand (and stop the rotation: the visitor has taken over); the
- *  button pauses and resumes it. */
-export function HeroPhotos({
-  photos,
+ *  slide by hand (and stop the rotation: the visitor has taken over); the
+ *  button pauses and resumes it.
+ *
+ *  Every slide's words are in the page from the start, stacked in one grid
+ *  cell, so the hero is as tall as its tallest slide and nothing below it
+ *  moves. The slides that are not showing are inert: out of the tab order
+ *  and hidden from screen readers. */
+export function HeroSlides({
+  slides,
   strings,
 }: {
-  photos: HeroPhoto[];
-  strings: HeroPhotoStrings;
+  slides: HeroSlide[];
+  strings: HeroSlideStrings;
 }) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -69,46 +78,59 @@ export function HeroPhotos({
     };
   }, []);
 
-  /* `index` is a dependency on purpose: a photo picked by hand, or one that
+  /* `index` is a dependency on purpose: a slide picked by hand, or one that
      just arrived, always gets its full time. */
   useEffect(() => {
-    if (paused || held || photos.length < 2) return;
+    if (paused || held || slides.length < 2) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timer = window.setInterval(() => {
       if (document.hidden || !onScreenRef.current) return;
-      setIndex((current) => (current + 1) % photos.length);
+      setIndex((current) => (current + 1) % slides.length);
     }, HOLD_MS);
     return () => window.clearInterval(timer);
-  }, [paused, held, photos.length, index]);
+  }, [paused, held, slides.length, index]);
 
   return (
     <>
-      {photos.map((photo, i) => (
+      {slides.map((slide, i) => (
         <Image
-          key={photo.src.src}
-          src={photo.src}
-          alt={photo.alt}
+          key={slide.photo.src}
+          src={slide.photo}
+          alt={slide.alt}
           aria-hidden={i === index ? undefined : true}
           data-active={i === index ? "" : undefined}
           // the first photo is the page's largest paint; the rest can wait
           preload={i === 0}
           fetchPriority={i === 0 ? undefined : "low"}
           quality={92}
-          sizes={photo.sizes}
-          className={`c-hero-photo ${photo.className ?? ""}`}
+          sizes={slide.sizes}
+          className={`c-hero-photo ${slide.photoClassName ?? ""}`}
         />
       ))}
 
-      {photos.length > 1 && (
+      <div className="c-hero-copy">
+        {slides.map((slide, i) => (
+          <div
+            key={slide.photo.src}
+            className="c-hero-slide"
+            data-active={i === index ? "" : undefined}
+            inert={i !== index}
+          >
+            {slide.copy}
+          </div>
+        ))}
+      </div>
+
+      {slides.length > 1 && (
         <div ref={controlsRef} className="c-hero-controls">
-          {photos.map((photo, i) => (
+          {slides.map((slide, i) => (
             <button
-              key={photo.src.src}
+              key={slide.photo.src}
               type="button"
               className="c-hero-dot"
               aria-label={strings.show
                 .replace("{n}", String(i + 1))
-                .replace("{total}", String(photos.length))}
+                .replace("{total}", String(slides.length))}
               aria-current={i === index ? "true" : undefined}
               onClick={() => {
                 setIndex(i);

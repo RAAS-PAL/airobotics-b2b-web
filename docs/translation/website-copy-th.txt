@@ -3314,8 +3314,8 @@ EN: Browse all {count} robots
 TH: ดูหุ่นยนต์ทั้ง {count} รุ่น
 
 [ALT.home_hero_pallet]
-EN: The AI Robotics APX20 pallet truck carrying a wrapped pallet down a distribution-centre aisle at night, with the AR15 pallet stacker behind it
-TH: รถลากพาเลทอัตโนมัติ APX20 ของ AI Robotics กำลังขนพาเลทสินค้าในทางเดินของศูนย์กระจายสินค้าช่วงกลางคืน โดยมีรถยกซ้อนพาเลท AR15 อยู่ด้านหลัง
+EN: The AI Robotics APX20 automated pallet truck carrying a wrapped pallet down a distribution-centre aisle at night, with the AR15 automated reach truck behind it
+TH: รถลากพาเลทอัตโนมัติ APX20 ของ AI Robotics กำลังขนพาเลทสินค้าในทางเดินของศูนย์กระจายสินค้าช่วงกลางคืน โดยมีรถยกแบบ Reach Truck อัตโนมัติ AR15 อยู่ด้านหลัง
 
 [CATALOGUE.hero_pause]
 EN: Pause the photos
@@ -3328,6 +3328,14 @@ TH: เล่นการสลับภาพ
 [CATALOGUE.hero_show]
 EN: Show photo {n} of {total}
 TH: แสดงภาพที่ {n} จาก {total}
+
+[CATALOGUE.hero2_title]
+EN: Autonomous forklifts
+TH: รถโฟล์คลิฟท์อัตโนมัติ
+
+[CATALOGUE.hero2_body]
+EN: Move pallets across your floor and into racking, with no driver on board.
+TH: ขนย้ายพาเลทในพื้นที่ของคุณและจัดเก็บขึ้นชั้นวาง โดยไม่ต้องมีคนขับ
 
 [CATALOGUE.spot_label]
 EN: Popular cleaning jobs

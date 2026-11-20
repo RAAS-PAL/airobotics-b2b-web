@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { robotCategories } from "@/lib/robots";
 import { robotImages } from "@/lib/robot-images";
@@ -16,10 +17,10 @@ import {
 import { Catalogue, type CatalogueRobot } from "@/components/catalogue/catalogue";
 import { CategoryLink, CategoryRail } from "@/components/catalogue/category-controls";
 import { ReferenceVideos, type ReferenceVideo } from "@/components/catalogue/reference-videos";
-import { HeroPhotos } from "@/components/catalogue/hero-photos";
+import { HeroSlides } from "@/components/catalogue/hero-slides";
 import type { CatalogueCategory } from "@/components/catalogue/context";
 import { QuoteBand } from "@/components/quote-band";
-import { ArrowDownIcon, Arrowed } from "@/components/icons";
+import { ArrowDownIcon, ArrowRightIcon, Arrowed } from "@/components/icons";
 import { OrganizationJsonLd } from "@/components/organization-json-ld";
 import { getDictionary, translator } from "@/lib/i18n/dictionary";
 import { localizeRobots } from "@/lib/i18n/localize-robots";
@@ -110,21 +111,50 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           />
 
           <section className="c-hero" aria-labelledby="hero-title">
-            {/* Two photos take turns: the cleaning fleet, then the pallet
-                machines. The first is the one the server sends and the one a
-                visitor who asked for less motion keeps. */}
-            <HeroPhotos
-              photos={[
+            {/* Two slides take turns, each a photo with its own words: the
+                cleaning fleet, then the pallet machines. The first is what
+                the server sends, what search engines read (it holds the
+                h1), and what a visitor who asked for less motion keeps. */}
+            <HeroSlides
+              slides={[
                 {
-                  src: heroAisle,
+                  photo: heroAisle,
                   alt: t("ALT.home_hero"),
                   sizes: "(min-width: 1101px) 900px, 100vw",
+                  copy: (
+                    <>
+                      <h1 id="hero-title">{t("CATALOGUE.hero_h1")}</h1>
+                      <p className="c-hero-body">{t("CATALOGUE.hero_body")}</p>
+                      <CategoryLink category="all" className="press btn btn-primary">
+                        {t("CATALOGUE.hero_cta", {
+                          count: countWord(robots.length, locale),
+                        })}
+                        <ArrowDownIcon />
+                      </CategoryLink>
+                    </>
+                  ),
                 },
                 {
-                  src: heroPallet,
+                  photo: heroPallet,
                   alt: t("ALT.home_hero_pallet"),
                   sizes: "(min-width: 1101px) 760px, 100vw",
-                  className: "c-hero-photo-pallet",
+                  photoClassName: "c-hero-photo-pallet",
+                  /* The APX20 and AR15 are not in the catalogue yet, so
+                     this slide sends the visitor to the quote form. Point
+                     it at the list once they are. */
+                  copy: (
+                    <>
+                      <p className="c-hero-title">{t("CATALOGUE.hero2_title")}</p>
+                      <p className="c-hero-body">{t("CATALOGUE.hero2_body")}</p>
+                      <Link
+                        href={localePath(locale, "/quote")}
+                        className="press btn btn-primary"
+                      >
+                        {t("NAV.quote_cta")}
+                        <ArrowRightIcon />
+                      </Link>
+                    </>
+                  ),
                 },
               ]}
               strings={{
@@ -133,16 +163,6 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
                 show: t("CATALOGUE.hero_show"),
               }}
             />
-            <div>
-              <h1 id="hero-title">{t("CATALOGUE.hero_h1")}</h1>
-              <p className="c-hero-body">{t("CATALOGUE.hero_body")}</p>
-              <CategoryLink category="all" className="press btn btn-primary">
-                {t("CATALOGUE.hero_cta", {
-                  count: countWord(robots.length, locale),
-                })}
-                <ArrowDownIcon />
-              </CategoryLink>
-            </div>
           </section>
 
           <div
