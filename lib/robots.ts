@@ -24,6 +24,12 @@ export type HeroStat = {
   label: string;
 };
 
+/** The cleaning job a machine does: what the home-page catalogue files it
+ *  under and filters by. The order here is the order the catalogue lists
+ *  the jobs in. */
+export const robotCategories = ["scrub", "sweep", "vacuum"] as const;
+export type RobotCategory = (typeof robotCategories)[number];
+
 export type Robot = {
   slug: string;
   model: string;
@@ -37,6 +43,14 @@ export type Robot = {
   bestFor: string;
   /** why a visitor would land on this machine rather than another */
   pickIf: string;
+  /** which cleaning job the catalogue files this machine under */
+  category: RobotCategory;
+  /** catalogue card: the spaces it suits, shown after "Best for" */
+  fit: string;
+  /** catalogue card: one plain sentence on what it does */
+  summary: string;
+  /** extra words the catalogue search matches; never shown on the page */
+  searchTerms: string;
   intro: string;
   heroStats: HeroStat[];
   features: Feature[];
@@ -64,6 +78,12 @@ export const robots: Robot[] = [
       "Spots cables and loose mats",
     ],
     bestFor: "Tight spaces",
+    category: "scrub",
+    fit: "Clinics, corridors and tighter layouts",
+    summary:
+      "Scrub and dry hard floors where a larger machine won’t comfortably fit.",
+    searchTerms:
+      "autonomous wet hard floor narrow aisle office healthcare hospital compact",
     pickIf:
       "Your floors have narrow corridors, standard doorways or crowded aisles where a larger machine simply cannot fit — hospital wings, classrooms, small-format retail.",
     intro:
@@ -183,6 +203,12 @@ export const robots: Robot[] = [
       "Runs 24/7 with its workstation",
     ],
     bestFor: "Retail & hotels",
+    category: "scrub",
+    fit: "Retail aisles, hotels and busy facilities",
+    summary:
+      "Get closer to walls and fixtures in spaces that need a clean edge.",
+    searchTerms:
+      "autonomous wet hard floor wall shelf retail hotel hospitality",
     pickIf:
       "You clean occupied retail floors or hotel public areas during trading hours, and need the edges and skirting done properly, not just the middle.",
     intro:
@@ -296,6 +322,12 @@ export const robots: Robot[] = [
       "Sees 150 m down the aisle",
     ],
     bestFor: "Warehouses",
+    category: "scrub",
+    fit: "Warehouses and large open hard floors",
+    summary:
+      "Scrub and dry larger hard-floor areas with a high-capacity machine.",
+    searchTerms:
+      "autonomous wet warehouse factory distribution centre industrial large",
     pickIf:
       "You have large open floors where the machine spends more time going back for water than cleaning — distribution centres, big-box retail, industrial units.",
     intro:
@@ -391,6 +423,12 @@ export const robots: Robot[] = [
       "Up to 13 hours on one charge",
     ],
     bestFor: "Spot cleaning",
+    category: "vacuum",
+    fit: "Busy lobbies and public spaces",
+    summary:
+      "Detect debris and vacuum the areas that need attention.",
+    searchTerms:
+      "autonomous dry vacuum spot hotel retail terminal airport hospital",
     pickIf:
       "Your floors are broadly clean but constantly picking up scattered mess — dropped food, spills, litter — across an area far too large to keep scrubbing end to end.",
     intro:
@@ -516,6 +554,12 @@ export const robots: Robot[] = [
       "Self-cleans its tank in 4 min",
     ],
     bestFor: "All-in-one",
+    category: "scrub",
+    fit: "Malls, airports and factories",
+    summary:
+      "Sweep, scrub and dust mop in a single pass.",
+    searchTerms:
+      "autonomous wet sweep scrub mop mall airport factory",
     pickIf:
       "Your floors need sweeping, scrubbing and mopping, and running three separate machines over the same ground is not practical.",
     intro:
@@ -644,6 +688,12 @@ export const robots: Robot[] = [
       "Yields to forklifts and AGVs",
     ],
     bestFor: "Dry debris",
+    category: "sweep",
+    fit: "Factories and warehouse debris",
+    summary:
+      "Pick up dry debris in industrial spaces without wet scrubbing.",
+    searchTerms:
+      "autonomous dry warehouse factory dust industrial debris sweeping",
     pickIf:
       "Your mess is dry — dust, packaging film, offcuts, bottle caps — on floors where you do not want water at all.",
     intro:
@@ -734,6 +784,12 @@ export const robots: Robot[] = [
       "H13 HEPA filtration",
     ],
     bestFor: "Carpet & lobbies",
+    category: "vacuum",
+    fit: "Carpet, lobbies and mixed dry floors",
+    summary:
+      "Vacuum and sweep dry debris across carpet and hard surfaces.",
+    searchTerms:
+      "autonomous dry vacuum carpet office hotel sweep dust",
     pickIf:
       "Your floors mix carpet and hard surfaces — hotel lobbies, offices, corridors — and the mess is dry: dust, paper, tissues, spilled coffee beans.",
     intro:

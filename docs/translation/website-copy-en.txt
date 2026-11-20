@@ -3197,6 +3197,317 @@ TH:
 
 
 ================================================================
+14. HOME-PAGE CATALOGUE (added 2026-11-20)
+================================================================
+The catalogue design of the home page and the site header. The Thai
+here is a first draft by the developer, not the translator: review it.
+
+[CATALOGUE.strap]
+EN: Commercial cleaning robots · Thailand
+TH:
+
+[CATALOGUE.skip]
+EN: Skip to the robot catalogue
+TH:
+
+[CATALOGUE.skip_content]
+EN: Skip to content
+TH:
+
+[CATALOGUE.search_label]
+EN: Search the robot catalogue
+TH:
+
+[CATALOGUE.search_placeholder]
+EN: Search a model or cleaning job, e.g. L50 or carpet
+TH:
+
+[CATALOGUE.search_button]
+EN: Search
+TH:
+
+[CATALOGUE.nav_label]
+EN: Catalogue navigation
+TH:
+
+[CATALOGUE.nav_browse]
+EN: Browse robots
+TH:
+
+[CATALOGUE.nav_compare]
+EN: Compare
+TH:
+
+[CATALOGUE.nav_action]
+EN: In action
+TH:
+
+[CATALOGUE.nav_sales]
+EN: Talk to sales
+TH:
+
+[CATALOGUE.language_label]
+EN: Language
+TH:
+
+[CATALOGUE.rail_label]
+EN: Browse by cleaning job
+TH:
+
+[CATALOGUE.rail_heading]
+EN: Cleaning jobs
+TH:
+
+[CATALOGUE.cat_all]
+EN: All robots
+TH:
+
+[CATALOGUE.cat_scrub]
+EN: Scrub & dry
+TH:
+
+[CATALOGUE.cat_sweep]
+EN: Sweep debris
+TH:
+
+[CATALOGUE.cat_vacuum]
+EN: Vacuum & spot-clean
+TH:
+
+[CATALOGUE.rail_compare]
+EN: Compare the fleet →
+TH:
+
+[CATALOGUE.hero_eyebrow]
+EN: The cleaning robot catalogue
+TH:
+
+[CATALOGUE.hero_h1]
+EN: Commercial cleaning robots
+TH:
+
+[CATALOGUE.hero_body]
+EN: Find the right machine for your floors, from tight corridors to open warehouse aisles.
+TH:
+
+[CATALOGUE.hero_cta]
+EN: Browse all {count} robots
+TH:
+
+[CATALOGUE.spot_label]
+EN: Popular cleaning jobs
+TH:
+
+[CATALOGUE.spot_scrub_eyebrow]
+EN: Hard floors
+TH:
+
+[CATALOGUE.spot_scrub_text]
+EN: Explore scrubber-dryers →
+TH:
+
+[CATALOGUE.spot_vacuum_eyebrow]
+EN: Dry cleaning
+TH:
+
+[CATALOGUE.spot_vacuum_text]
+EN: Explore vacuums →
+TH:
+
+[CATALOGUE.list_eyebrow]
+EN: Explore the fleet
+TH:
+
+[CATALOGUE.list_heading]
+EN: Find a robot by cleaning job
+TH:
+
+[CATALOGUE.compare_selected]
+EN: Compare selected
+TH:
+
+[CATALOGUE.filters_label]
+EN: Filter robots
+TH:
+
+[CATALOGUE.count_one]
+EN: {count} model
+TH:
+
+[CATALOGUE.count_other]
+EN: {count} models
+TH:
+
+[CATALOGUE.card_best_for]
+EN: Best for
+TH:
+
+[CATALOGUE.card_view]
+EN: View model
+TH:
+
+[CATALOGUE.card_view_aria]
+EN: View {model} details
+TH:
+
+[CATALOGUE.card_compare]
+EN: Compare
+TH:
+
+[CATALOGUE.card_compare_aria]
+EN: Compare {model}
+TH:
+
+[CATALOGUE.empty_text]
+EN: No robots match your search. Try a model name or cleaning job.
+TH:
+
+[CATALOGUE.empty_reset]
+EN: Show all robots
+TH:
+
+[CATALOGUE.cmp_eyebrow]
+EN: Shortlist
+TH:
+
+[CATALOGUE.cmp_heading]
+EN: Compare two machines
+TH:
+
+[CATALOGUE.cmp_none]
+EN: Select up to two robots from the catalogue to compare their jobs and best-fit spaces.
+TH:
+
+[CATALOGUE.cmp_one]
+EN: One robot selected. Choose one more to compare.
+TH:
+
+[CATALOGUE.cmp_two]
+EN: Comparing {a} and {b}.
+TH:
+
+[CATALOGUE.cmp_clear]
+EN: Clear selection
+TH:
+
+[CATALOGUE.cmp_table_label]
+EN: Selected robot comparison
+TH:
+
+[CATALOGUE.cmp_col]
+EN: Buying criteria
+TH:
+
+[CATALOGUE.cmp_row_kind]
+EN: Cleaning machine
+TH:
+
+[CATALOGUE.cmp_row_fit]
+EN: Best fit
+TH:
+
+[CATALOGUE.cmp_row_what]
+EN: What it does
+TH:
+
+[CATALOGUE.vid_eyebrow]
+EN: Reference videos
+TH:
+
+[CATALOGUE.vid_heading]
+EN: See the robots in action
+TH:
+
+[CATALOGUE.vid_note]
+EN: Footage from customer sites in the United States.
+TH:
+
+[CATALOGUE.vid_location]
+EN: {location} · USA
+TH:
+
+[CATALOGUE.vid_watch_aria]
+EN: Watch {name} reference video
+TH:
+
+[CATALOGUE.vid_dialog_title]
+EN: Reference video
+TH:
+
+[CATALOGUE.vid_close]
+EN: Close reference video
+TH:
+
+[CATALOGUE.quote_heading]
+EN: Request a site-specific quote
+TH:
+
+[CATALOGUE.quote_body]
+EN: Tell the AI Robotics team about your floor, facility and the models you’re considering.
+TH:
+
+[CATALOGUE.quote_cta]
+EN: Open the quote form
+TH:
+
+[ROBOT.l3.fit]
+EN: Clinics, corridors and tighter layouts
+TH:
+
+[ROBOT.l3.summary]
+EN: Scrub and dry hard floors where a larger machine won’t comfortably fit.
+TH:
+
+[ROBOT.l4.fit]
+EN: Retail aisles, hotels and busy facilities
+TH:
+
+[ROBOT.l4.summary]
+EN: Get closer to walls and fixtures in spaces that need a clean edge.
+TH:
+
+[ROBOT.l50.fit]
+EN: Warehouses and large open hard floors
+TH:
+
+[ROBOT.l50.summary]
+EN: Scrub and dry larger hard-floor areas with a high-capacity machine.
+TH:
+
+[ROBOT.sp50.fit]
+EN: Busy lobbies and public spaces
+TH:
+
+[ROBOT.sp50.summary]
+EN: Detect debris and vacuum the areas that need attention.
+TH:
+
+[ROBOT.c5.fit]
+EN: Malls, airports and factories
+TH:
+
+[ROBOT.c5.summary]
+EN: Sweep, scrub and dust mop in a single pass.
+TH:
+
+[ROBOT.s5.fit]
+EN: Factories and warehouse debris
+TH:
+
+[ROBOT.s5.summary]
+EN: Pick up dry debris in industrial spaces without wet scrubbing.
+TH:
+
+[ROBOT.v3.fit]
+EN: Carpet, lobbies and mixed dry floors
+TH:
+
+[ROBOT.v3.summary]
+EN: Vacuum and sweep dry debris across carpet and hard surfaces.
+TH:
+
+
+================================================================
 END OF FILE — QUESTIONS FOR YOU BEFORE THIS GOES LIVE
 ================================================================
 

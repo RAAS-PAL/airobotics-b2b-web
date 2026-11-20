@@ -48,7 +48,8 @@ for (const r of robots) {
   const p = `ROBOT.${r.slug}`;
   expected.push(
     `${p}.kind`, `${p}.tagline`, `${p}.pitch`,
-    `${p}.bestfor`, `${p}.pickif`, `${p}.intro`
+    `${p}.bestfor`, `${p}.pickif`, `${p}.intro`,
+    `${p}.fit`, `${p}.summary`
   );
   r.highlights.forEach((_, i) => expected.push(`${p}.highlight${i + 1}`));
   r.heroStats.forEach((_, i) => expected.push(`${p}.stat${i + 1}_label`));

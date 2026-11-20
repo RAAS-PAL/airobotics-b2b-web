@@ -2,6 +2,16 @@ import type { StaticImageData } from "next/image";
 
 import homeHeroWarehouse from "@/public/robots/shared/home-hero-warehouse.webp";
 
+/* Front-facing cut-outs, trimmed to the machine (scripts/build-fleet-cutout.mjs):
+   the image edge is the machine's edge, so one height fits them all. */
+import l3Cutout from "@/public/robots/fleet/l3.webp";
+import l4Cutout from "@/public/robots/fleet/l4.webp";
+import l50Cutout from "@/public/robots/fleet/l50.webp";
+import c5Cutout from "@/public/robots/fleet/c5.webp";
+import sp50Cutout from "@/public/robots/fleet/sp50.webp";
+import s5Cutout from "@/public/robots/fleet/s5.webp";
+import v3Cutout from "@/public/robots/fleet/v3.webp";
+
 import l3Hero from "@/public/robots/l3/l3-hero-wide.png";
 import l3Product from "@/public/robots/l3/l3-product.png";
 import l3App from "@/public/robots/l3/l3-app-retail.png";
@@ -62,6 +72,9 @@ export type RobotImages = {
   heroForegroundClass?: string;
   /** transparent product cut-out for cards and lineup */
   product?: StaticImageData;
+  /** front-facing trimmed cut-out: catalogue cards, and beside the model
+   *  name on a phone's robot page */
+  front?: StaticImageData;
   /** keyed feature-section imagery */
   features: Record<string, { src: StaticImageData; alt: string }>;
   /** in-situ environment gallery for the "where it works" section */
@@ -72,6 +85,7 @@ export const robotImages: Record<string, RobotImages> = {
   l3: {
     hero: l3Hero,
     product: l3Product,
+    front: l3Cutout,
     features: {
       perception: {
         src: l3Perception,
@@ -109,6 +123,7 @@ export const robotImages: Record<string, RobotImages> = {
     heroForegroundClass:
       "pointer-events-none absolute bottom-7 right-4 z-0 hidden w-[30%] max-w-[16rem] sm:block lg:right-[max(1.5rem,calc(50%-36rem))] lg:max-w-xs",
     product: l4Product,
+    front: l4Cutout,
     features: {
       lidar: {
         src: l4Lidar,
@@ -143,6 +158,7 @@ export const robotImages: Record<string, RobotImages> = {
     heroForegroundClass:
       "pointer-events-none absolute -bottom-9 right-4 z-0 hidden w-[36%] max-w-sm sm:block lg:right-[max(1.5rem,calc(50%-36rem))] lg:max-w-[26rem]",
     product: l50Product,
+    front: l50Cutout,
     features: {
       console: {
         src: l50Console,
@@ -178,6 +194,7 @@ export const robotImages: Record<string, RobotImages> = {
     heroForegroundClass:
       "pointer-events-none absolute bottom-0 right-0 z-0 hidden w-[58%] max-w-2xl opacity-95 sm:block lg:right-4",
     product: c5Product,
+    front: c5Cutout,
     features: {
       workstation: {
         src: c5Workstation,
@@ -210,6 +227,7 @@ export const robotImages: Record<string, RobotImages> = {
       // the margin scales with the slot.
       "pointer-events-none absolute -bottom-12 right-4 z-0 hidden w-[38%] max-w-sm sm:block lg:right-[max(1.5rem,calc(50%-36rem))] lg:-bottom-14 lg:max-w-md",
     product: sp50Product,
+    front: sp50Cutout,
     features: {
       console: {
         src: sp50Console,
@@ -236,6 +254,7 @@ export const robotImages: Record<string, RobotImages> = {
     // Same three-quarter render on the cards: the S5 has no separate product
     // cut-out, and this one reads clearly at card size.
     product: s5HeroRobot,
+    front: s5Cutout,
     features: {
       teamclean: {
         src: s5TeamClean,
@@ -268,6 +287,7 @@ export const robotImages: Record<string, RobotImages> = {
     hero: v3Hero,
     heroClass: "object-[78%_center]",
     product: v3Product,
+    front: v3Cutout,
     features: {
       pickup: {
         src: v3Pickup,

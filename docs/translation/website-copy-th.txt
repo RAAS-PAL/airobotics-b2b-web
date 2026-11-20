@@ -3218,3 +3218,313 @@ TH: หน่วยวัด
 [SPOTLIGHT.tablist_label]
 EN: Choose the kind of space you clean
 TH: เลือกประเภทพื้นที่ที่คุณทำความสะอาด
+
+================================================================
+14. HOME-PAGE CATALOGUE (added 2026-11-20)
+================================================================
+The catalogue design of the home page and the site header. The Thai
+here is a first draft by the developer, not the translator: review it.
+
+[CATALOGUE.strap]
+EN: Commercial cleaning robots · Thailand
+TH: หุ่นยนต์ทำความสะอาดเชิงพาณิชย์ · ประเทศไทย
+
+[CATALOGUE.skip]
+EN: Skip to the robot catalogue
+TH: ข้ามไปยังแคตตาล็อกหุ่นยนต์
+
+[CATALOGUE.skip_content]
+EN: Skip to content
+TH: ข้ามไปยังเนื้อหา
+
+[CATALOGUE.search_label]
+EN: Search the robot catalogue
+TH: ค้นหาในแคตตาล็อกหุ่นยนต์
+
+[CATALOGUE.search_placeholder]
+EN: Search a model or cleaning job, e.g. L50 or carpet
+TH: ค้นหารุ่นหรือประเภทงาน เช่น L50 หรือ พรม
+
+[CATALOGUE.search_button]
+EN: Search
+TH: ค้นหา
+
+[CATALOGUE.nav_label]
+EN: Catalogue navigation
+TH: เมนูแคตตาล็อก
+
+[CATALOGUE.nav_browse]
+EN: Browse robots
+TH: ดูหุ่นยนต์ทั้งหมด
+
+[CATALOGUE.nav_compare]
+EN: Compare
+TH: เปรียบเทียบ
+
+[CATALOGUE.nav_action]
+EN: In action
+TH: ใช้งานจริง
+
+[CATALOGUE.nav_sales]
+EN: Talk to sales
+TH: ติดต่อฝ่ายขาย
+
+[CATALOGUE.language_label]
+EN: Language
+TH: ภาษา
+
+[CATALOGUE.rail_label]
+EN: Browse by cleaning job
+TH: เลือกตามประเภทงานทำความสะอาด
+
+[CATALOGUE.rail_heading]
+EN: Cleaning jobs
+TH: ประเภทงานทำความสะอาด
+
+[CATALOGUE.cat_all]
+EN: All robots
+TH: หุ่นยนต์ทั้งหมด
+
+[CATALOGUE.cat_scrub]
+EN: Scrub & dry
+TH: ขัดและซับแห้ง
+
+[CATALOGUE.cat_sweep]
+EN: Sweep debris
+TH: กวาดเศษขยะ
+
+[CATALOGUE.cat_vacuum]
+EN: Vacuum & spot-clean
+TH: ดูดฝุ่นและทำความสะอาดเฉพาะจุด
+
+[CATALOGUE.rail_compare]
+EN: Compare the fleet →
+TH: เปรียบเทียบทุกรุ่น →
+
+[CATALOGUE.hero_eyebrow]
+EN: The cleaning robot catalogue
+TH: แคตตาล็อกหุ่นยนต์ทำความสะอาด
+
+[CATALOGUE.hero_h1]
+EN: Commercial cleaning robots
+TH: หุ่นยนต์ทำความสะอาดเชิงพาณิชย์
+
+[CATALOGUE.hero_body]
+EN: Find the right machine for your floors, from tight corridors to open warehouse aisles.
+TH: เลือกเครื่องที่เหมาะกับพื้นของคุณ ตั้งแต่ทางเดินแคบไปจนถึงทางเดินโล่งในคลังสินค้า
+
+[CATALOGUE.hero_cta]
+EN: Browse all {count} robots
+TH: ดูหุ่นยนต์ทั้ง {count} รุ่น
+
+[CATALOGUE.spot_label]
+EN: Popular cleaning jobs
+TH: ประเภทงานยอดนิยม
+
+[CATALOGUE.spot_scrub_eyebrow]
+EN: Hard floors
+TH: พื้นแข็ง
+
+[CATALOGUE.spot_scrub_text]
+EN: Explore scrubber-dryers →
+TH: ดูหุ่นยนต์ขัดและซับแห้ง →
+
+[CATALOGUE.spot_vacuum_eyebrow]
+EN: Dry cleaning
+TH: ทำความสะอาดแบบแห้ง
+
+[CATALOGUE.spot_vacuum_text]
+EN: Explore vacuums →
+TH: ดูหุ่นยนต์ดูดฝุ่น →
+
+[CATALOGUE.list_eyebrow]
+EN: Explore the fleet
+TH: สำรวจกลุ่มหุ่นยนต์
+
+[CATALOGUE.list_heading]
+EN: Find a robot by cleaning job
+TH: เลือกหุ่นยนต์ตามประเภทงานทำความสะอาด
+
+[CATALOGUE.compare_selected]
+EN: Compare selected
+TH: เปรียบเทียบรุ่นที่เลือก
+
+[CATALOGUE.filters_label]
+EN: Filter robots
+TH: กรองหุ่นยนต์
+
+[CATALOGUE.count_one]
+EN: {count} model
+TH: {count} รุ่น
+
+[CATALOGUE.count_other]
+EN: {count} models
+TH: {count} รุ่น
+
+[CATALOGUE.card_best_for]
+EN: Best for
+TH: เหมาะสำหรับ
+
+[CATALOGUE.card_view]
+EN: View model
+TH: ดูรายละเอียดรุ่น
+
+[CATALOGUE.card_view_aria]
+EN: View {model} details
+TH: ดูรายละเอียด {model}
+
+[CATALOGUE.card_compare]
+EN: Compare
+TH: เปรียบเทียบ
+
+[CATALOGUE.card_compare_aria]
+EN: Compare {model}
+TH: เปรียบเทียบ {model}
+
+[CATALOGUE.empty_text]
+EN: No robots match your search. Try a model name or cleaning job.
+TH: ไม่พบหุ่นยนต์ที่ตรงกับคำค้นหา ลองค้นหาด้วยชื่อรุ่นหรือประเภทงานทำความสะอาด
+
+[CATALOGUE.empty_reset]
+EN: Show all robots
+TH: แสดงหุ่นยนต์ทั้งหมด
+
+[CATALOGUE.cmp_eyebrow]
+EN: Shortlist
+TH: รายการที่เลือก
+
+[CATALOGUE.cmp_heading]
+EN: Compare two machines
+TH: เปรียบเทียบ 2 รุ่น
+
+[CATALOGUE.cmp_none]
+EN: Select up to two robots from the catalogue to compare their jobs and best-fit spaces.
+TH: เลือกหุ่นยนต์จากแคตตาล็อกได้สูงสุด 2 รุ่น เพื่อเปรียบเทียบประเภทงานและพื้นที่ที่เหมาะสม
+
+[CATALOGUE.cmp_one]
+EN: One robot selected. Choose one more to compare.
+TH: เลือกแล้ว 1 รุ่น เลือกอีก 1 รุ่นเพื่อเปรียบเทียบ
+
+[CATALOGUE.cmp_two]
+EN: Comparing {a} and {b}.
+TH: กำลังเปรียบเทียบ {a} กับ {b}
+
+[CATALOGUE.cmp_clear]
+EN: Clear selection
+TH: ล้างรายการที่เลือก
+
+[CATALOGUE.cmp_table_label]
+EN: Selected robot comparison
+TH: ตารางเปรียบเทียบรุ่นที่เลือก
+
+[CATALOGUE.cmp_col]
+EN: Buying criteria
+TH: เกณฑ์การเลือก
+
+[CATALOGUE.cmp_row_kind]
+EN: Cleaning machine
+TH: ประเภทเครื่อง
+
+[CATALOGUE.cmp_row_fit]
+EN: Best fit
+TH: พื้นที่ที่เหมาะสม
+
+[CATALOGUE.cmp_row_what]
+EN: What it does
+TH: ทำอะไรได้
+
+[CATALOGUE.vid_eyebrow]
+EN: Reference videos
+TH: วิดีโออ้างอิง
+
+[CATALOGUE.vid_heading]
+EN: See the robots in action
+TH: ดูหุ่นยนต์ทำงานจริง
+
+[CATALOGUE.vid_note]
+EN: Footage from customer sites in the United States.
+TH: ภาพจากสถานที่ของลูกค้าในสหรัฐอเมริกา
+
+[CATALOGUE.vid_location]
+EN: {location} · USA
+TH: {location} · สหรัฐอเมริกา
+
+[CATALOGUE.vid_watch_aria]
+EN: Watch {name} reference video
+TH: ดูวิดีโออ้างอิงของ {name}
+
+[CATALOGUE.vid_dialog_title]
+EN: Reference video
+TH: วิดีโออ้างอิง
+
+[CATALOGUE.vid_close]
+EN: Close reference video
+TH: ปิดวิดีโออ้างอิง
+
+[CATALOGUE.quote_heading]
+EN: Request a site-specific quote
+TH: ขอใบเสนอราคาสำหรับพื้นที่ของคุณ
+
+[CATALOGUE.quote_body]
+EN: Tell the AI Robotics team about your floor, facility and the models you’re considering.
+TH: บอกทีม AI Robotics เกี่ยวกับพื้น อาคาร และรุ่นที่คุณสนใจ
+
+[CATALOGUE.quote_cta]
+EN: Open the quote form
+TH: เปิดแบบฟอร์มขอใบเสนอราคา
+
+[ROBOT.l3.fit]
+EN: Clinics, corridors and tighter layouts
+TH: คลินิก ทางเดิน และพื้นที่ที่มีผังแคบ
+
+[ROBOT.l3.summary]
+EN: Scrub and dry hard floors where a larger machine won’t comfortably fit.
+TH: ขัดและซับแห้งพื้นแข็ง ในพื้นที่ที่เครื่องขนาดใหญ่เข้าได้ไม่สะดวก
+
+[ROBOT.l4.fit]
+EN: Retail aisles, hotels and busy facilities
+TH: ทางเดินในร้านค้าปลีก โรงแรม และอาคารที่มีผู้ใช้งานหนาแน่น
+
+[ROBOT.l4.summary]
+EN: Get closer to walls and fixtures in spaces that need a clean edge.
+TH: ทำความสะอาดได้ชิดผนังและขอบชั้นวาง ในพื้นที่ที่ต้องสะอาดถึงขอบ
+
+[ROBOT.l50.fit]
+EN: Warehouses and large open hard floors
+TH: คลังสินค้าและพื้นแข็งโล่งขนาดใหญ่
+
+[ROBOT.l50.summary]
+EN: Scrub and dry larger hard-floor areas with a high-capacity machine.
+TH: ขัดและซับแห้งพื้นแข็งพื้นที่กว้าง ด้วยเครื่องความจุสูง
+
+[ROBOT.sp50.fit]
+EN: Busy lobbies and public spaces
+TH: ล็อบบี้และพื้นที่สาธารณะที่มีผู้คนพลุกพล่าน
+
+[ROBOT.sp50.summary]
+EN: Detect debris and vacuum the areas that need attention.
+TH: ตรวจจับเศษขยะ แล้วดูดฝุ่นเฉพาะจุดที่ต้องทำความสะอาด
+
+[ROBOT.c5.fit]
+EN: Malls, airports and factories
+TH: ศูนย์การค้า, สนามบิน, โรงงาน
+
+[ROBOT.c5.summary]
+EN: Sweep, scrub and dust mop in a single pass.
+TH: กวาด ขัด และถูได้ในเที่ยวเดียว
+
+[ROBOT.s5.fit]
+EN: Factories and warehouse debris
+TH: โรงงานและเศษขยะในคลังสินค้า
+
+[ROBOT.s5.summary]
+EN: Pick up dry debris in industrial spaces without wet scrubbing.
+TH: เก็บเศษขยะแห้งในพื้นที่อุตสาหกรรม โดยไม่ต้องขัดเปียก
+
+[ROBOT.v3.fit]
+EN: Carpet, lobbies and mixed dry floors
+TH: พรม ล็อบบี้ และพื้นแห้งหลายประเภท
+
+[ROBOT.v3.summary]
+EN: Vacuum and sweep dry debris across carpet and hard surfaces.
+TH: ดูดฝุ่นและกวาดเศษขยะแห้ง ได้ทั้งบนพรมและพื้นแข็ง

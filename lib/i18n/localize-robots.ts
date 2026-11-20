@@ -62,6 +62,8 @@ export function localizeRobots(dict: Dictionary, locale: Locale): Robot[] {
       pitch: pick("pitch", robot.pitch),
       bestFor: pick("bestfor", robot.bestFor),
       pickIf: pick("pickif", robot.pickIf),
+      fit: pick("fit", robot.fit),
+      summary: pick("summary", robot.summary),
       intro: pick("intro", robot.intro),
 
       highlights: robot.highlights.map((h, i) => pick(`highlight${i + 1}`, h)),
