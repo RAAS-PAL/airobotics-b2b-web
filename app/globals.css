@@ -64,6 +64,11 @@
    select menu, scrollbars) should be too. */
 :root {
   color-scheme: dark;
+  /* The parts the browser draws take the palette too: the text cursor, tick
+     boxes and scrollbars. */
+  caret-color: var(--color-amber);
+  accent-color: var(--color-amber);
+  scrollbar-color: var(--color-control) var(--color-mast);
 }
 
 body {
@@ -123,11 +128,9 @@ body {
    of five hand-picked ones (8.8 to 11.2px). Thai: a 12px floor, no tracking,
    no case. */
 .tag {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
+  font-weight: 500;
   line-height: 1.4;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
 }
 :root[lang="th"] .tag {
   font-size: 0.75rem;
@@ -135,23 +138,24 @@ body {
   letter-spacing: 0;
   text-transform: none;
 }
-/* Small sans labels set in caps: stat labels, the unit toggle. */
+/* Small sans labels: stat labels, the unit toggle. Sentence case now; the
+   class name is from when they were capitals. */
 .caps {
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-weight: 500;
 }
 :root[lang="th"] .caps {
   text-transform: none;
   letter-spacing: 0;
 }
 
-/* Stencil eyebrow — floor-marking label */
+/* Labels: form labels, table row heads, breadcrumbs, small links. The body
+   face at 13px semibold, in sentence case. (They were monospace capitals;
+   monospace now means a figure, and nothing is set in capitals.) The class
+   name is from the old look. */
 .stencil {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: var(--tracking-badge);
+  line-height: 1.4;
 }
 
 /* ── Signature: warehouse hazard striping ── */
@@ -370,6 +374,9 @@ body {
   :focus-visible {
     outline: 2px solid var(--color-amber);
     outline-offset: 3px;
+  }
+  a {
+    text-underline-offset: 3px;
   }
 }
 

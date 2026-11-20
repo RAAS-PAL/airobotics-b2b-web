@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Eyebrow } from "@/components/ui";
 import { getDictionary, translator } from "@/lib/i18n/dictionary";
 import { defaultLocale, localePath } from "@/lib/i18n/config";
 
@@ -10,8 +9,7 @@ export default async function NotFound() {
   return (
     <section className="flex min-h-[60svh] items-center bg-base">
       <div className="mx-auto max-w-6xl px-5 py-20">
-        <Eyebrow>{t("404.eyebrow")}</Eyebrow>
-        <h1 className="display mt-4 text-4xl text-snow sm:text-5xl">
+        <h1 className="display text-4xl text-snow sm:text-5xl">
           {t("404.heading")}
         </h1>
         <p className="mt-5 max-w-md leading-relaxed text-fog">

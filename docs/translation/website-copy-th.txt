@@ -3298,12 +3298,8 @@ EN: Vacuum & spot-clean
 TH: ดูดฝุ่นและทำความสะอาดเฉพาะจุด
 
 [CATALOGUE.rail_compare]
-EN: Compare the fleet →
-TH: เปรียบเทียบทุกรุ่น →
-
-[CATALOGUE.hero_eyebrow]
-EN: The cleaning robot catalogue
-TH: แคตตาล็อกหุ่นยนต์ทำความสะอาด
+EN: Compare the fleet
+TH: เปรียบเทียบทุกรุ่น
 
 [CATALOGUE.hero_h1]
 EN: Commercial cleaning robots
@@ -3326,20 +3322,16 @@ EN: Hard floors
 TH: พื้นแข็ง
 
 [CATALOGUE.spot_scrub_text]
-EN: Explore scrubber-dryers →
-TH: ดูหุ่นยนต์ขัดและซับแห้ง →
+EN: Explore scrubber-dryers
+TH: ดูหุ่นยนต์ขัดและซับแห้ง
 
 [CATALOGUE.spot_vacuum_eyebrow]
 EN: Dry cleaning
 TH: ทำความสะอาดแบบแห้ง
 
 [CATALOGUE.spot_vacuum_text]
-EN: Explore vacuums →
-TH: ดูหุ่นยนต์ดูดฝุ่น →
-
-[CATALOGUE.list_eyebrow]
-EN: Explore the fleet
-TH: สำรวจกลุ่มหุ่นยนต์
+EN: Explore vacuums
+TH: ดูหุ่นยนต์ดูดฝุ่น
 
 [CATALOGUE.list_heading]
 EN: Find a robot by cleaning job
@@ -3389,10 +3381,6 @@ TH: ไม่พบหุ่นยนต์ที่ตรงกับคำค�
 EN: Show all robots
 TH: แสดงหุ่นยนต์ทั้งหมด
 
-[CATALOGUE.cmp_eyebrow]
-EN: Shortlist
-TH: รายการที่เลือก
-
 [CATALOGUE.cmp_heading]
 EN: Compare two machines
 TH: เปรียบเทียบ 2 รุ่น
@@ -3432,10 +3420,6 @@ TH: พื้นที่ที่เหมาะสม
 [CATALOGUE.cmp_row_what]
 EN: What it does
 TH: ทำอะไรได้
-
-[CATALOGUE.vid_eyebrow]
-EN: Reference videos
-TH: วิดีโออ้างอิง
 
 [CATALOGUE.vid_heading]
 EN: See the robots in action

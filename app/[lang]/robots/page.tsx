@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProductCard } from "@/components/product-card";
 import { Reveal } from "@/components/reveal";
-import { Eyebrow } from "@/components/ui";
+import { Arrowed } from "@/components/icons";
 import { QuoteBand } from "@/components/quote-band";
 import { pageMetadata } from "@/lib/page-metadata";
 import { byCategory, cardRobot, cardStrings, categoryLabels } from "@/lib/catalogue";
@@ -148,8 +148,7 @@ export default async function FleetPage({
       <section className="border-b border-line bg-base">
         <div className="mx-auto max-w-6xl px-5 pb-14 pt-16 sm:pt-20">
           <Reveal>
-            <Eyebrow>{t("FLEET.hero.eyebrow")}</Eyebrow>
-            <h1 className="display mt-4 max-w-3xl text-4xl text-snow sm:text-5xl">
+            <h1 className="display max-w-3xl text-4xl text-snow sm:text-5xl">
               {t("FLEET.hero.heading")}
             </h1>
             <p className="mt-6 max-w-2xl leading-relaxed text-fog">
@@ -177,8 +176,7 @@ export default async function FleetPage({
       <section className="border-t border-line bg-base">
         <div className="mx-auto max-w-6xl px-5 py-16">
           <Reveal>
-            <Eyebrow>{t("FLEET.table.eyebrow")}</Eyebrow>
-            <h2 className="display mt-4 text-3xl text-snow sm:text-4xl">
+            <h2 className="display text-3xl text-snow sm:text-4xl">
               {t("FLEET.table.heading")}
             </h2>
           </Reveal>
@@ -252,7 +250,7 @@ export default async function FleetPage({
                         href={localePath(locale, `/quote?robot=${r.slug}`)}
                         className="press-text hit-lg stencil text-amber hover:text-amber-hot"
                       >
-                        {t("FLEET.table.cta")}
+                        <Arrowed text={t("FLEET.table.cta")} />
                       </Link>
                     </td>
                   ))}

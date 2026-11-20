@@ -3275,11 +3275,7 @@ EN: Vacuum & spot-clean
 TH:
 
 [CATALOGUE.rail_compare]
-EN: Compare the fleet →
-TH:
-
-[CATALOGUE.hero_eyebrow]
-EN: The cleaning robot catalogue
+EN: Compare the fleet
 TH:
 
 [CATALOGUE.hero_h1]
@@ -3303,7 +3299,7 @@ EN: Hard floors
 TH:
 
 [CATALOGUE.spot_scrub_text]
-EN: Explore scrubber-dryers →
+EN: Explore scrubber-dryers
 TH:
 
 [CATALOGUE.spot_vacuum_eyebrow]
@@ -3311,11 +3307,7 @@ EN: Dry cleaning
 TH:
 
 [CATALOGUE.spot_vacuum_text]
-EN: Explore vacuums →
-TH:
-
-[CATALOGUE.list_eyebrow]
-EN: Explore the fleet
+EN: Explore vacuums
 TH:
 
 [CATALOGUE.list_heading]
@@ -3366,10 +3358,6 @@ TH:
 EN: Show all robots
 TH:
 
-[CATALOGUE.cmp_eyebrow]
-EN: Shortlist
-TH:
-
 [CATALOGUE.cmp_heading]
 EN: Compare two machines
 TH:
@@ -3408,10 +3396,6 @@ TH:
 
 [CATALOGUE.cmp_row_what]
 EN: What it does
-TH:
-
-[CATALOGUE.vid_eyebrow]
-EN: Reference videos
 TH:
 
 [CATALOGUE.vid_heading]

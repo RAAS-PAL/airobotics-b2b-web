@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { CloseIcon, PlayIcon } from "@/components/icons";
 
 export type ReferenceVideo = {
   slug: string;
@@ -38,17 +39,24 @@ export function ReferenceVideos({
           <article key={video.slug} className="c-reference">
             <button
               type="button"
-              className="c-video-poster"
+              className="c-video-poster press-card"
               aria-label={strings.watchAria.replace("{name}", video.name)}
-              onClick={() => {
-                setPlaying(video);
+              onClick={(event) => {
+                const dialog = dialogRef.current;
                 const player = videoRef.current;
-                if (player) {
-                  player.poster = video.poster ?? "";
-                  player.src = video.src;
-                }
-                dialogRef.current?.showModal();
-                player?.play().catch(() => {});
+                if (!dialog || !player) return;
+                setPlaying(video);
+                player.poster = video.poster ?? "";
+                player.src = video.src;
+                dialog.showModal();
+                // The player grows out of the poster that was pressed: its
+                // centre, measured from the centred dialog's own corner.
+                const poster = event.currentTarget.getBoundingClientRect();
+                const left = (window.innerWidth - dialog.offsetWidth) / 2;
+                const top = (window.innerHeight - dialog.offsetHeight) / 2;
+                dialog.style.setProperty("--from-x", `${poster.left + poster.width / 2 - left}px`);
+                dialog.style.setProperty("--from-y", `${poster.top + poster.height / 2 - top}px`);
+                player.play().catch(() => {});
               }}
             >
               {/* A plain img: these are small posters on the media host,
@@ -57,14 +65,15 @@ export function ReferenceVideos({
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={video.poster} loading="lazy" alt="" width={360} height={202} />
               )}
-              <span className="c-play" aria-hidden="true">
-                ▶
+              <span className="c-play">
+                <PlayIcon size={18} />
               </span>
             </button>
             <div className="c-reference-copy">
-              <span className="c-eyebrow">{video.sector}</span>
               <h3>{video.name}</h3>
-              <p>{video.location}</p>
+              <p>
+                {video.sector} · {video.location}
+              </p>
             </div>
           </article>
         ))}
@@ -85,8 +94,8 @@ export function ReferenceVideos({
         <div className="c-dialog-header">
           <h3 id="clip-title">{playing?.name ?? strings.dialogTitle}</h3>
           <form method="dialog">
-            <button aria-label={strings.close} autoFocus>
-              ×
+            <button className="press" aria-label={strings.close} autoFocus>
+              <CloseIcon />
             </button>
           </form>
         </div>

@@ -16,7 +16,6 @@ export type CatalogueRobot = ProductCardRobot & {
 };
 
 export type CatalogueStrings = {
-  listEyebrow: string;
   listHeading: string;
   compareSelected: string;
   filtersLabel: string;
@@ -27,7 +26,6 @@ export type CatalogueStrings = {
   compareAria: string;
   emptyText: string;
   emptyReset: string;
-  cmpEyebrow: string;
   cmpHeading: string;
   cmpNone: string;
   cmpOne: string;
@@ -88,12 +86,9 @@ export function Catalogue({
     <>
       <section className="c-section c-ui" id="catalogue" aria-labelledby="catalogue-title">
         <div className="c-section-heading">
-          <div>
-            <p className="c-eyebrow">{strings.listEyebrow}</p>
-            <h2 className="c-h2" id="catalogue-title">
-              {strings.listHeading}
-            </h2>
-          </div>
+          <h2 className="c-h2" id="catalogue-title">
+            {strings.listHeading}
+          </h2>
           <a href="#comparison" className="press btn btn-secondary">
             {strings.compareSelected}{" "}
             <span className="tabular-nums">({selected.length})</span>
@@ -173,12 +168,9 @@ export function Catalogue({
 
       <section className="c-section c-ui" id="comparison" aria-labelledby="comparison-title">
         <div className="c-section-heading">
-          <div>
-            <p className="c-eyebrow">{strings.cmpEyebrow}</p>
-            <h2 className="c-h2" id="comparison-title">
-              {strings.cmpHeading}
-            </h2>
-          </div>
+          <h2 className="c-h2" id="comparison-title">
+            {strings.cmpHeading}
+          </h2>
         </div>
         <div className="c-panel c-compare">
           <p className="c-compare-note" role="status">

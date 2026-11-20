@@ -3,6 +3,7 @@
 import { useActionState, useEffect, useRef } from "react";
 import { submitQuote, type QuoteFormState } from "./actions";
 import { track } from "@/components/analytics";
+import { CheckIcon } from "@/components/icons";
 
 export type QuoteFormStrings = {
   name: string; namePlaceholder: string;
@@ -112,9 +113,7 @@ export function QuoteForm({
   if (state.status === "success") {
     return (
       <div className="border border-amber/50 bg-surface p-10 text-center">
-        <p className="font-mono text-4xl text-amber" aria-hidden="true">
-          ✓
-        </p>
+        <CheckIcon size={40} className="mx-auto text-amber" />
         <h2 className="display mt-4 text-2xl text-snow">{strings.successHeading}</h2>
         <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-fog">
           {strings.successBody}

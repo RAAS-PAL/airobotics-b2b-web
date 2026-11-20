@@ -30,7 +30,7 @@ export function SpecTable({
         <div
           role="group"
           aria-label={strings.unitsLabel}
-          className="flex rounded-sm border border-line font-mono text-xs"
+          className="flex overflow-hidden rounded-sm border border-line text-xs"
         >
           {(["metric", "imperial"] as const).map((u) => (
             <button

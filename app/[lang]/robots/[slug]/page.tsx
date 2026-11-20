@@ -12,7 +12,8 @@ import { SpecTable } from "@/components/spec-table";
 import { ProductCard } from "@/components/product-card";
 import { cardRobot, cardStrings, categoryLabels } from "@/lib/catalogue";
 import { Reveal } from "@/components/reveal";
-import { Eyebrow, StatTile } from "@/components/ui";
+import { StatTile } from "@/components/ui";
+import { Arrowed } from "@/components/icons";
 import { QuoteBand } from "@/components/quote-band";
 import { BreadcrumbJsonLd } from "@/components/breadcrumb-json-ld";
 
@@ -187,8 +188,7 @@ export default async function RobotPage({
             >
               {statementFeatures.map((feature, i) => (
                 <Reveal key={feature.title} delay={i * 80}>
-                  <Eyebrow>{feature.eyebrow}</Eyebrow>
-                  <h2 className="display mt-4 text-2xl text-snow sm:text-3xl">
+                  <h2 className="display text-2xl text-snow sm:text-3xl">
                     {feature.title}
                   </h2>
                   <p className="mt-4 leading-relaxed text-fog">{feature.body}</p>
@@ -244,8 +244,7 @@ export default async function RobotPage({
                       />
                     </div>
                     <div>
-                      <Eyebrow>{feature.eyebrow}</Eyebrow>
-                      <h2 className="display mt-4 text-2xl text-snow sm:text-3xl">
+                      <h2 className="display text-2xl text-snow sm:text-3xl">
                         {feature.title}
                       </h2>
                       <p className="mt-4 leading-relaxed text-fog">
@@ -289,7 +288,9 @@ export default async function RobotPage({
       {/* ── Environments ─────────────────────────────────────── */}
       <section className="border-t border-line bg-base">
         <div className="mx-auto max-w-6xl px-5 py-14">
-          <Eyebrow>{t("ROBOTDETAIL.works_in", { model: robot.model })}</Eyebrow>
+          <h2 className="display text-2xl text-snow sm:text-3xl">
+            {t("ROBOTDETAIL.works_in", { model: robot.model })}
+          </h2>
           {images?.scenes ? (
             <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {images.scenes.map((scene) => (
@@ -341,7 +342,7 @@ export default async function RobotPage({
                 href={localePath(locale, "/robots")}
                 className="press-text hit-lg stencil text-amber hover:text-amber-hot"
               >
-                {t("ROBOTDETAIL.crosssell_link")}
+                <Arrowed text={t("ROBOTDETAIL.crosssell_link")} />
               </Link>
             </Reveal>
             <div className="c-products mt-8">

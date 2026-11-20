@@ -1,9 +1,10 @@
 import Link from "next/link";
+import { ArrowRightIcon } from "@/components/icons";
 import { getDictionary, translator } from "@/lib/i18n/dictionary";
 import { localePath, type Locale } from "@/lib/i18n/config";
 
-/** The quote call to action that closes a page: a panel with an orange edge,
- *  optionally pre-targeting a robot. The home page passes its own wording. */
+/** The quote call to action that closes a page: a panel one step lighter
+ *  than the page, optionally pre-targeting a robot. The home page passes its own wording. */
 export async function QuoteBand({
   locale,
   robotSlug,
@@ -37,7 +38,7 @@ export async function QuoteBand({
           <p>{body ?? t("QUOTEBAND.body")}</p>
         </div>
         <Link href={href} className="press btn btn-primary">
-          {cta ?? t("QUOTEBAND.cta")} <span aria-hidden="true">↗</span>
+          {cta ?? t("QUOTEBAND.cta")} <ArrowRightIcon />
         </Link>
       </div>
     </section>

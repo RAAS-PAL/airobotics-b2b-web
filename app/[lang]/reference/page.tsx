@@ -4,7 +4,6 @@ import { ReferenceGallery } from "@/components/reference-gallery";
 import { MediaFrame } from "@/components/media-frame";
 import { mediaForReference } from "@/lib/reference-media";
 import { Reveal } from "@/components/reveal";
-import { Eyebrow } from "@/components/ui";
 import { QuoteBand } from "@/components/quote-band";
 import { pageMetadata } from "@/lib/page-metadata";
 import { getDictionary, translator } from "@/lib/i18n/dictionary";
@@ -41,8 +40,7 @@ export default async function ReferencePage({
       <section className="border-b border-line bg-base">
         <div className="mx-auto max-w-6xl px-5 pb-14 pt-16 sm:pt-20">
           <Reveal>
-            <Eyebrow>{t("REFERENCE.eyebrow")}</Eyebrow>
-            <h1 className="display mt-4 max-w-3xl text-4xl text-snow sm:text-5xl">
+            <h1 className="display max-w-3xl text-4xl text-snow sm:text-5xl">
               {t("REFERENCE.heading")}
             </h1>
             <p className="mt-6 max-w-2xl leading-relaxed text-fog">
@@ -74,18 +72,12 @@ export default async function ReferencePage({
                     <div className="flex flex-1 flex-col p-7">
                       <p className="stencil text-amber">{ref.sector}</p>
 
-                      <span
-                        className="mt-4 font-mono text-3xl leading-none text-amber"
-                        aria-hidden="true"
-                      >
-                        &ldquo;
-                      </span>
-                      <blockquote className="mt-2 flex-1 leading-relaxed text-cloud">
+                      <blockquote className="mt-4 flex-1 text-lg leading-relaxed text-snow">
                         {ref.quote}
                       </blockquote>
 
                       {ref.outcome && (
-                        <p className="mt-5 border-l-2 border-amber py-1 pl-3 font-mono text-xs text-snow">
+                        <p className="mt-5 text-sm font-semibold text-cloud">
                           {ref.outcome}
                         </p>
                       )}

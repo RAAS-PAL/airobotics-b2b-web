@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ArrowRightIcon } from "@/components/icons";
 import { useCatalogue, type CatalogueCategory } from "./context";
 
 /** The cleaning-job list beside the hero. Picking a job filters the list
@@ -27,6 +28,7 @@ export function CategoryRail({
         <button
           key={item.id}
           type="button"
+          className="press"
           aria-pressed={category === item.id}
           onClick={() => {
             chooseCategory(item.id);
@@ -37,7 +39,7 @@ export function CategoryRail({
         </button>
       ))}
       <Link href={compareHref} className="press-text">
-        {compareLabel}
+        {compareLabel} <ArrowRightIcon />
       </Link>
     </aside>
   );

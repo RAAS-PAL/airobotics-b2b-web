@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Wordmark } from "@/components/logo";
+import { ArrowRightIcon, GridIcon } from "@/components/icons";
 import { useCatalogue } from "@/components/catalogue/context";
 import { localePath, locales, localeNames, type Locale } from "@/lib/i18n/config";
 
@@ -107,7 +108,7 @@ export function SiteHeader({
             aria-current={pathname === quoteHref ? "page" : undefined}
             className="press btn btn-primary"
           >
-            {strings.quote} <span aria-hidden="true">↗</span>
+            {strings.quote} <ArrowRightIcon />
           </Link>
         </div>
 
@@ -118,15 +119,7 @@ export function SiteHeader({
               className="c-nav-browse press"
               onClick={() => chooseCategory("all")}
             >
-              <svg
-                viewBox="0 0 16 16"
-                width="14"
-                height="14"
-                fill="currentColor"
-                aria-hidden="true"
-              >
-                <path d="M1 1h4v4H1zM6 1h4v4H6zM11 1h4v4h-4zM1 6h4v4H1zM6 6h4v4H6zM11 6h4v4h-4zM1 11h4v4H1zM6 11h4v4H6zM11 11h4v4h-4z" />
-              </svg>
+              <GridIcon />
               {strings.browse}
             </Link>
             {links.map((item) => (

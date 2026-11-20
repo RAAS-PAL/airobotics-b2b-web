@@ -18,20 +18,16 @@
   line-height: 1.7;
 }
 
+/* Small labels: the body face one size down, semibold, in sentence case.
+   They were monospace capitals, which is a costume here: mono is kept for
+   figures and nothing else. */
 .c-eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 600;
   line-height: 1.4;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
 }
-/* Thai has no capitals and its marks need room: no tracking, a 12px floor. */
 :root[lang="th"] .c-eyebrow {
-  font-size: 0.75rem;
   line-height: 1.55;
-  letter-spacing: 0;
-  text-transform: none;
 }
 
 /* ── Buttons ── */
@@ -52,21 +48,28 @@
   white-space: nowrap;
   cursor: pointer;
 }
+.btn svg {
+  flex: none;
+}
 .btn-primary {
   background: var(--color-amber);
   color: var(--color-ink);
 }
-.btn-primary:hover {
-  background: var(--color-amber-hot);
+@media (hover: hover) {
+  .btn-primary:hover {
+    background: var(--color-amber-hot);
+  }
 }
 .btn-secondary {
   background: var(--color-surface);
   border-color: var(--color-control);
   color: var(--color-snow);
 }
-.btn-secondary:hover {
-  background: var(--color-raise);
-  border-color: var(--color-amber);
+@media (hover: hover) {
+  .btn-secondary:hover {
+    background: var(--color-raise);
+    border-color: var(--color-amber);
+  }
 }
 .btn[aria-disabled="true"] {
   cursor: wait;
@@ -116,8 +119,10 @@
   position: absolute;
   inset: -12px -8px;
 }
-.c-lang a:hover {
-  color: var(--color-snow);
+@media (hover: hover) {
+  .c-lang a:hover {
+    color: var(--color-snow);
+  }
 }
 .c-lang a[aria-current] {
   color: var(--color-amber);
@@ -183,8 +188,10 @@
   white-space: nowrap;
   cursor: pointer;
 }
-.c-search button:hover {
-  background: var(--color-raise);
+@media (hover: hover) {
+  .c-search button:hover {
+    background: var(--color-raise);
+  }
 }
 
 /* ── Navigation bar ── */
@@ -206,8 +213,10 @@
   font-size: 0.875rem;
   text-decoration: none;
 }
-.c-nav a:hover {
-  background: var(--color-surface);
+@media (hover: hover) {
+  .c-nav a:hover {
+    background: var(--color-surface);
+  }
 }
 .c-nav a:focus-visible {
   outline-offset: -3px;
@@ -224,8 +233,10 @@
   color: var(--color-ink);
   font-weight: 700;
 }
-.c-nav a.c-nav-browse:hover {
-  background: var(--color-amber-hot);
+@media (hover: hover) {
+  .c-nav a.c-nav-browse:hover {
+    background: var(--color-amber-hot);
+  }
 }
 .c-nav a.c-nav-browse:focus-visible {
   outline-color: var(--color-snow);
@@ -266,15 +277,16 @@
   font-weight: 600;
   cursor: pointer;
 }
-.c-rail button:hover {
-  background: var(--color-raise);
+@media (hover: hover) {
+  .c-rail button:hover {
+    background: var(--color-raise);
+  }
 }
 .c-rail button:focus-visible {
   outline-offset: -3px;
 }
 .c-rail button[aria-pressed="true"] {
   background: var(--color-selected);
-  box-shadow: inset 2px 0 var(--color-amber);
   color: var(--color-amber);
 }
 .c-rail small {
@@ -285,14 +297,17 @@
 .c-rail a {
   display: flex;
   align-items: center;
+  gap: 7px;
   min-height: 44px;
   margin-top: auto;
   padding: 10px 13px;
   font-weight: 700;
   text-decoration: none;
 }
-.c-rail a:hover {
-  color: var(--color-amber);
+@media (hover: hover) {
+  .c-rail a:hover {
+    color: var(--color-amber);
+  }
 }
 
 .c-hero {
@@ -325,16 +340,12 @@
     rgb(20 24 32 / 0.05) 100%
   );
 }
-.c-hero .c-eyebrow {
-  color: var(--color-amber);
-}
 .c-hero h1 {
   max-width: 11.7ch;
-  margin-top: 10px;
   font-size: clamp(34px, 4vw, 58px);
   font-weight: 700;
   line-height: 1.02;
-  letter-spacing: -0.047em;
+  letter-spacing: -0.04em;
   text-wrap: balance;
 }
 :root[lang="th"] .c-hero h1 {
@@ -369,9 +380,11 @@
   text-align: left;
   text-decoration: none;
 }
-.c-spotlight:hover {
-  background: var(--color-raise);
-  border-color: var(--color-amber);
+@media (hover: hover) {
+  .c-spotlight:hover {
+    background: var(--color-raise);
+    border-color: var(--color-amber);
+  }
 }
 .c-spotlight p {
   font-size: 0.8125rem;
@@ -384,7 +397,11 @@
 .c-spotlight .c-eyebrow {
   display: block;
   margin-bottom: 4px;
-  color: var(--color-amber);
+  color: var(--color-fog);
+}
+.c-spotlight svg {
+  display: inline-block;
+  vertical-align: -2px;
 }
 .c-spotlight img {
   width: 100%;
@@ -422,10 +439,6 @@
   line-height: 1.4;
   letter-spacing: 0;
 }
-.c-section-heading .c-eyebrow {
-  margin-bottom: 5px;
-  color: var(--color-amber);
-}
 .c-sub {
   color: var(--color-fog);
 }
@@ -439,7 +452,7 @@
   margin-bottom: 12px;
 }
 .c-filters button {
-  min-height: 40px;
+  min-height: 44px;
   border: 1px solid var(--color-control);
   border-radius: var(--radius-sm);
   background: var(--color-surface);
@@ -447,8 +460,10 @@
   font-weight: 600;
   cursor: pointer;
 }
-.c-filters button:hover {
-  background: var(--color-raise);
+@media (hover: hover) {
+  .c-filters button:hover {
+    background: var(--color-raise);
+  }
 }
 .c-filters button[aria-pressed="true"] {
   background: var(--color-selected);
@@ -496,8 +511,10 @@
   object-fit: contain;
   filter: drop-shadow(4px 9px 7px #12141a66);
 }
-.c-product-image:hover {
-  --color-studio: var(--color-studio-hot);
+@media (hover: hover) {
+  .c-product-image:hover {
+    --color-studio: var(--color-studio-hot);
+  }
 }
 .c-product-image:focus-visible {
   outline-offset: -4px;
@@ -529,12 +546,15 @@
   font-size: 25px;
   font-weight: 700;
   line-height: 1.1;
+  letter-spacing: -0.02em;
 }
 .c-product h3 a {
   text-decoration: none;
 }
-.c-product h3 a:hover {
-  text-decoration: underline;
+@media (hover: hover) {
+  .c-product h3 a:hover {
+    text-decoration: underline;
+  }
 }
 .c-kind {
   font-weight: 600;
@@ -569,8 +589,10 @@
   color: var(--color-amber);
   text-decoration: none;
 }
-.c-model-link:hover {
-  text-decoration: underline;
+@media (hover: hover) {
+  .c-model-link:hover {
+    text-decoration: underline;
+  }
 }
 .c-compare-check {
   cursor: pointer;
@@ -683,10 +705,11 @@
   border-radius: 50%;
   background: var(--color-amber);
   color: var(--color-ink);
-  font-size: 17px;
 }
-.c-video-poster:hover .c-play {
-  background: var(--color-amber-hot);
+@media (hover: hover) {
+  .c-video-poster:hover .c-play {
+    background: var(--color-amber-hot);
+  }
 }
 .c-reference-copy {
   padding: 13px;
@@ -695,7 +718,6 @@
   font-size: 17px;
   font-weight: 700;
 }
-.c-reference .c-eyebrow,
 .c-reference p {
   font-size: 0.75rem;
   color: var(--color-fog);
@@ -711,8 +733,62 @@
   background: var(--color-mast);
   color: var(--color-snow);
 }
+/* The one authored moment on the page: the player grows out of the poster
+   that was pressed (the script sets --from-x / --from-y) and settles without
+   overshoot; it leaves faster than it came. Reduced motion keeps the fade. */
+.c-dialog {
+  transform-origin: var(--from-x, 50%) var(--from-y, 50%);
+  opacity: 0;
+  transform: scale(0.94);
+  transition:
+    opacity 140ms ease-in,
+    transform 140ms ease-in,
+    overlay 140ms allow-discrete,
+    display 140ms allow-discrete;
+}
+.c-dialog[open] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 180ms var(--ease-strong),
+    transform 280ms var(--ease-strong),
+    overlay 280ms allow-discrete,
+    display 280ms allow-discrete;
+}
+@starting-style {
+  .c-dialog[open] {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
 .c-dialog::backdrop {
-  background: #10141bbd;
+  background-color: #10141b00;
+  transition:
+    background-color 140ms ease-in,
+    overlay 140ms allow-discrete,
+    display 140ms allow-discrete;
+}
+.c-dialog[open]::backdrop {
+  background-color: #10141bbd;
+  transition-duration: 240ms;
+  transition-timing-function: var(--ease-strong);
+}
+@starting-style {
+  .c-dialog[open]::backdrop {
+    background-color: #10141b00;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .c-dialog,
+  .c-dialog[open] {
+    transform: none;
+    transition-property: opacity, overlay, display;
+  }
+  @starting-style {
+    .c-dialog[open] {
+      transform: none;
+    }
+  }
 }
 .c-dialog-header {
   display: flex;
@@ -725,11 +801,13 @@
   font-weight: 700;
 }
 .c-dialog-header button {
-  min-width: 42px;
-  min-height: 42px;
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--color-control);
   color: var(--color-snow);
-  font-size: 19px;
   cursor: pointer;
 }
 .c-dialog video {
@@ -749,7 +827,6 @@
   padding: 25px;
   background: var(--color-raise);
   color: var(--color-snow);
-  border-left: 5px solid var(--color-amber);
   border-radius: var(--radius-sm);
 }
 .c-quote-band p {
@@ -783,14 +860,6 @@
 @media (max-width: 700px) {
   .c-utility > .c-wrap {
     padding-block: 7px;
-  }
-  .c-utility .c-eyebrow {
-    font-size: 0.625rem;
-    letter-spacing: 0.04em;
-  }
-  :root[lang="th"] .c-utility .c-eyebrow {
-    font-size: 0.75rem;
-    letter-spacing: 0;
   }
   .c-masthead {
     grid-template-columns: minmax(0, 1fr) auto;

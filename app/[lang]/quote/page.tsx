@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Eyebrow } from "@/components/ui";
 import { QuoteForm } from "./quote-form";
 import { pageMetadata } from "@/lib/page-metadata";
 import { contact } from "@/lib/contact";
@@ -44,8 +43,7 @@ export default async function ContactPage({
     <section className="bg-base">
       <div className="mx-auto grid max-w-6xl gap-14 px-5 py-16 sm:py-20 lg:grid-cols-[1fr_1.4fr]">
         <div>
-          <Eyebrow>{t("CONTACT.eyebrow")}</Eyebrow>
-          <h1 className="display mt-4 text-4xl text-snow sm:text-5xl">
+          <h1 className="display text-4xl text-snow sm:text-5xl">
             {robot
               ? t("CONTACT.heading_with_robot", { model: robot.model })
               : t("CONTACT.heading_no_robot")}

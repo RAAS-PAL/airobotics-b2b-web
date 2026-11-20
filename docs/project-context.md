@@ -97,10 +97,12 @@ One width: `max-w-6xl` is 1340px of content, the same column as `.c-wrap`.
 |---|---|---|
 | Display | **IBM Plex Sans** 700 | `.display` / `.c-h2`: sentence case, tracking −0.035em, `text-wrap: balance` |
 | Body | **IBM Plex Sans** | Tailwind's text and leading utilities |
-| Data | **IBM Plex Mono** | `.stencil` for eyebrows and labels (12px, 0.14em); `.tag` for small chips, readouts and codes (11px, 0.12em, caps); all specs and numbers |
+| Data | **IBM Plex Mono** | figures only: spec values, stat readouts, the comparison table's cells |
+| Labels | **IBM Plex Sans** 600 | `.stencil`, `.tag`, `.c-eyebrow`: 12–13px, sentence case. No capitals, no label above a heading |
 | Thai | **IBM Plex Sans Thai** | behind every Latin face; Plex has no Thai glyphs |
 
 Numbers are always mono + `tabular-nums` — specs should read like instrument readouts.
+Icons are drawn in `components/icons.tsx` (16px grid, 1.75 stroke), not typed as characters.
 
 **Thai rules (globals.css, `:root[lang="th"]`):** no letter-spacing anywhere
 (`.display`, `.stencil`, `.tag`, `.caps`), no case transforms, a 12px floor for

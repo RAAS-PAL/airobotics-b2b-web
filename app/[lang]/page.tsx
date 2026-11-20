@@ -18,6 +18,7 @@ import { CategoryLink, CategoryRail } from "@/components/catalogue/category-cont
 import { ReferenceVideos, type ReferenceVideo } from "@/components/catalogue/reference-videos";
 import type { CatalogueCategory } from "@/components/catalogue/context";
 import { QuoteBand } from "@/components/quote-band";
+import { ArrowDownIcon, Arrowed } from "@/components/icons";
 import { OrganizationJsonLd } from "@/components/organization-json-ld";
 import { getDictionary, translator } from "@/lib/i18n/dictionary";
 import { localizeRobots } from "@/lib/i18n/localize-robots";
@@ -117,14 +118,13 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
               className="c-hero-photo"
             />
             <div>
-              <p className="c-eyebrow">{t("CATALOGUE.hero_eyebrow")}</p>
               <h1 id="hero-title">{t("CATALOGUE.hero_h1")}</h1>
               <p className="c-hero-body">{t("CATALOGUE.hero_body")}</p>
               <CategoryLink category="all" className="press btn btn-primary">
                 {t("CATALOGUE.hero_cta", {
                   count: countWord(robots.length, locale),
-                })}{" "}
-                <span aria-hidden="true">↓</span>
+                })}
+                <ArrowDownIcon />
               </CategoryLink>
             </div>
           </section>
@@ -146,7 +146,9 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
                     <span className="c-eyebrow">
                       {t(`CATALOGUE.spot_${spot.category}_eyebrow`)}
                     </span>
-                    <p>{t(`CATALOGUE.spot_${spot.category}_text`)}</p>
+                    <p>
+                      <Arrowed text={t(`CATALOGUE.spot_${spot.category}_text`)} size={14} />
+                    </p>
                   </div>
                   {front && <Image src={front} alt="" sizes="72px" />}
                 </CategoryLink>
@@ -159,7 +161,6 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           robots={cards}
           categories={categories}
           strings={{
-            listEyebrow: t("CATALOGUE.list_eyebrow"),
             listHeading: t("CATALOGUE.list_heading"),
             compareSelected: t("CATALOGUE.compare_selected"),
             filtersLabel: t("CATALOGUE.filters_label"),
@@ -169,7 +170,6 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             compareAria: t("CATALOGUE.card_compare_aria"),
             emptyText: t("CATALOGUE.empty_text"),
             emptyReset: t("CATALOGUE.empty_reset"),
-            cmpEyebrow: t("CATALOGUE.cmp_eyebrow"),
             cmpHeading: t("CATALOGUE.cmp_heading"),
             cmpNone: t("CATALOGUE.cmp_none"),
             cmpOne: t("CATALOGUE.cmp_one"),
@@ -190,12 +190,9 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           aria-labelledby="video-title"
         >
           <div className="c-section-heading">
-            <div>
-              <p className="c-eyebrow">{t("CATALOGUE.vid_eyebrow")}</p>
-              <h2 className="c-h2" id="video-title">
-                {t("CATALOGUE.vid_heading")}
-              </h2>
-            </div>
+            <h2 className="c-h2" id="video-title">
+              {t("CATALOGUE.vid_heading")}
+            </h2>
             <p className="c-sub">{t("CATALOGUE.vid_note")}</p>
           </div>
           <ReferenceVideos

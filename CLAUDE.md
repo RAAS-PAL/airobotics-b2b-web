@@ -30,6 +30,20 @@ tokens are in `app/globals.css`. Build new sections from the `c-` classes and
 the design section for section; the other pages share its header, footer,
 palette, cards and buttons.
 
+House rules from the 2026-11-20 clean-up pass (Impeccable + the Apple design
+skill); keep to them in new work:
+
+- No small label above a heading. The heading says it.
+- Monospace is for figures (specs, stats). Labels are the body face, in
+  sentence case; nothing is set in capitals.
+- No thick coloured stripe down one side of a panel, card or list row.
+- Icons are drawn (`components/icons.tsx`), never arrow or symbol characters.
+  `Arrowed` puts an arrow after link text and keeps it with the last word.
+- Hover styles sit inside `@media (hover: hover)`; anything pressable has
+  `.press` and is at least 44px tall.
+- One piece of motion: the video player grows out of the poster pressed.
+  Filtering and searching the catalogue do not animate.
+
 - The Thai for the catalogue strings (`CATALOGUE.*`, `ROBOT.*.fit`,
   `ROBOT.*.summary`) is a developer draft, not yet reviewed by the translator.
 - Adding a robot: see "Adding a robot" in `docs/project-context.md`.

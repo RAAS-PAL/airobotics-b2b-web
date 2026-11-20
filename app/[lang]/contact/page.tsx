@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Eyebrow } from "@/components/ui";
+import { ArrowRightIcon } from "@/components/icons";
 import { Reveal } from "@/components/reveal";
 import { CopyId } from "@/components/copy-id";
 import { pageMetadata } from "@/lib/page-metadata";
@@ -41,8 +41,7 @@ export default async function ContactDetailsPage({
     <section className="bg-base">
       <div className="mx-auto max-w-6xl px-5 py-16 sm:py-20">
         <Reveal>
-          <Eyebrow>{t("CONTACTPAGE.eyebrow")}</Eyebrow>
-          <h1 className="display mt-4 max-w-2xl text-4xl sm:text-5xl">
+          <h1 className="display max-w-2xl text-4xl sm:text-5xl">
             {t("CONTACTPAGE.heading")}
           </h1>
           <p className="mt-6 max-w-2xl leading-relaxed text-fog">
@@ -144,9 +143,9 @@ export default async function ContactDetailsPage({
                     href={contact.line.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="press-text hit-lg stencil text-amber hover:text-amber-hot"
+                    className="press-text hit-lg stencil inline-flex items-center gap-1.5 text-amber hover:text-amber-hot"
                   >
-                    {t("CONTACTPAGE.line_open")} →
+                    {t("CONTACTPAGE.line_open")} <ArrowRightIcon />
                   </a>
                 </div>
               </div>

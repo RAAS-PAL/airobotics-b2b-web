@@ -1,6 +1,7 @@
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { LogoMark } from "@/components/logo";
+import { ArrowRightIcon } from "@/components/icons";
 
 /** What a card needs of a robot. Plain data, so a server page can hand a
  *  list of these to the catalogue, which filters them in the browser. */
@@ -74,7 +75,7 @@ export function ProductCard({
         <p className="c-description">{robot.summary}</p>
         <div className="c-product-actions">
           <Link href={robot.href} className="c-model-link press-text" aria-label={viewAria}>
-            {strings.view} <span aria-hidden="true">↗</span>
+            {strings.view} <ArrowRightIcon />
           </Link>
           {action}
         </div>

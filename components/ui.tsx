@@ -31,7 +31,7 @@ export function StatTile({
   const dark = tone === "dark";
   return (
     <div
-      className={`border-l-2 py-1 pl-4 ${dark ? "border-amber" : "border-amber-deep"}`}
+      className={`border-t pt-4 ${dark ? "border-line" : "border-cloud"}`}
     >
       <p
         className={`font-mono text-2xl font-semibold tabular-nums sm:text-3xl ${
