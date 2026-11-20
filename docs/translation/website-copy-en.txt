@@ -3422,6 +3422,10 @@ TH:
 EN: Close reference video
 TH:
 
+[CATALOGUE.vid_error]
+EN: This video could not be loaded. Check your connection and try again.
+TH:
+
 [CATALOGUE.quote_heading]
 EN: Request a site-specific quote
 TH:

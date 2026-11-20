@@ -201,6 +201,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
               watchAria: t("CATALOGUE.vid_watch_aria"),
               dialogTitle: t("CATALOGUE.vid_dialog_title"),
               close: t("CATALOGUE.vid_close"),
+              error: t("CATALOGUE.vid_error"),
             }}
           />
         </section>

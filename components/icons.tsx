@@ -52,10 +52,12 @@ export function CloseIcon(props: IconProps) {
   );
 }
 
-export function CheckIcon(props: IconProps) {
+/** `draw` strokes the tick in once (see .c-check-draw): for the moment a
+ *  quote request is sent, nowhere else. */
+export function CheckIcon({ draw, className, ...props }: IconProps & { draw?: boolean }) {
   return (
-    <Icon {...props}>
-      <path d="m2.75 8.5 3.5 3.5 7-8" />
+    <Icon {...props} className={draw ? `c-check-draw ${className ?? ""}` : className}>
+      <path d="m2.75 8.5 3.5 3.5 7-8" pathLength={1} />
     </Icon>
   );
 }

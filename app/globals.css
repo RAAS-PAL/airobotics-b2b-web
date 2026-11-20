@@ -48,8 +48,6 @@
   --font-sans: var(--font-plex), var(--font-thai), system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), var(--font-thai), ui-monospace, monospace;
 
-  --tracking-badge: 0.14em;
-
   /* One corner for everything: 5px, crisp. And one page width: max-w-6xl
      is the 1340px column of the design plus the 20px side padding the pages
      add, so page content lines up with the header's .c-wrap. */
@@ -69,6 +67,16 @@
   caret-color: var(--color-amber);
   accent-color: var(--color-amber);
   scrollbar-color: var(--color-control) var(--color-mast);
+}
+
+/* Visitors who ask for more contrast get stronger dividers, stronger
+   control borders and brighter secondary text. */
+@media (prefers-contrast: more) {
+  :root {
+    --color-line: #8a96a8;
+    --color-control: #b3bcc9;
+    --color-fog: #dde1e8;
+  }
 }
 
 body {

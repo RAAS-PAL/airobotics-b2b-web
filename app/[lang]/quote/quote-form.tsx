@@ -113,7 +113,7 @@ export function QuoteForm({
   if (state.status === "success") {
     return (
       <div className="border border-amber/50 bg-surface p-10 text-center">
-        <CheckIcon size={40} className="mx-auto text-amber" />
+        <CheckIcon draw size={40} className="mx-auto text-amber" />
         <h2 className="display mt-4 text-2xl text-snow">{strings.successHeading}</h2>
         <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-fog">
           {strings.successBody}

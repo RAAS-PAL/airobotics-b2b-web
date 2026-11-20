@@ -17,6 +17,8 @@ export type ReferenceVideoStrings = {
   watchAria: string;
   dialogTitle: string;
   close: string;
+  /** shown in the player when the clip cannot be fetched */
+  error: string;
 };
 
 /** Three customer clips as posters; a poster opens its video in a dialog.
@@ -31,6 +33,7 @@ export function ReferenceVideos({
   const dialogRef = useRef<HTMLDialogElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState<ReferenceVideo | null>(null);
+  const [failed, setFailed] = useState(false);
 
   return (
     <>
@@ -46,6 +49,7 @@ export function ReferenceVideos({
                 const player = videoRef.current;
                 if (!dialog || !player) return;
                 setPlaying(video);
+                setFailed(false);
                 player.poster = video.poster ?? "";
                 player.src = video.src;
                 dialog.showModal();
@@ -99,7 +103,24 @@ export function ReferenceVideos({
             </button>
           </form>
         </div>
-        <video ref={videoRef} controls playsInline preload="none" />
+{/* The clips come from a media host: on a bad connection the player
+            would otherwise sit there black. Only while open: closing unloads
+            the clip, which must not read as a failure. */}
+        {failed && (
+          <p className="c-dialog-error" role="alert">
+            {strings.error}
+          </p>
+        )}
+        <video
+          ref={videoRef}
+          hidden={failed}
+          controls
+          playsInline
+          preload="none"
+          onError={() => {
+            if (dialogRef.current?.open) setFailed(true);
+          }}
+        />
       </dialog>
     </>
   );

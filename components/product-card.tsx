@@ -33,15 +33,19 @@ export function ProductCard({
   robot,
   strings,
   action,
+  transitionName,
 }: {
   robot: ProductCardRobot;
   strings: ProductCardStrings;
   action?: React.ReactNode;
+  /** names the card for a view transition, so it can move, not jump, when
+   *  the list around it changes; must be unique on the page */
+  transitionName?: string;
 }) {
   const viewAria = strings.viewAria.replace("{model}", robot.model);
 
   return (
-    <article className="c-product c-ui">
+    <article className="c-product c-ui" style={{ viewTransitionName: transitionName }}>
       {/* The picture repeats the name's link, so it is kept out of the tab
           order and the accessibility tree: one stop per card, not two. */}
       <Link

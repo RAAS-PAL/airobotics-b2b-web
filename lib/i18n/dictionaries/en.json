@@ -82,6 +82,7 @@
   "CATALOGUE.strap": "Commercial cleaning robots · Thailand",
   "CATALOGUE.vid_close": "Close reference video",
   "CATALOGUE.vid_dialog_title": "Reference video",
+  "CATALOGUE.vid_error": "This video could not be loaded. Check your connection and try again.",
   "CATALOGUE.vid_heading": "See the robots in action",
   "CATALOGUE.vid_location": "{location} · USA",
   "CATALOGUE.vid_note": "Footage from customer sites in the United States.",

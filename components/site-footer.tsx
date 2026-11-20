@@ -19,7 +19,7 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
         </div>
 
         <div>
-          <h2 className="c-eyebrow mb-4 text-amber">
+          <h2 className="c-eyebrow mb-4 text-snow">
             {t("FOOTER.col_fleet_heading")}
           </h2>
           <ul className="space-y-2.5">
@@ -34,7 +34,7 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
         </div>
 
         <div>
-          <h2 className="c-eyebrow mb-4 text-amber">
+          <h2 className="c-eyebrow mb-4 text-snow">
             {t("FOOTER.col_company_heading")}
           </h2>
           <ul className="space-y-2.5">
@@ -62,7 +62,7 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
         </div>
 
         <div>
-          <h2 className="c-eyebrow mb-4 text-amber">
+          <h2 className="c-eyebrow mb-4 text-snow">
             {t("FOOTER.col_contact_heading")}
           </h2>
           <p className="leading-relaxed">{t("FOOTER.contact_body")}</p>

@@ -843,6 +843,120 @@
   font-size: 0.8125rem;
 }
 
+/* ── Refinements (Impeccable pass, 2026-11-20) ───────────────────────────
+   Kept together, after the design's own rules, so what was tuned is easy to
+   find. Phone-width counterparts are at the end of the file. */
+
+/* Type: the hero paragraph is the page's one piece of prose, so it gets the
+   body size; paragraphs avoid a lone last word; nothing sits under 12px. */
+.c-hero-body {
+  font-size: 1.0625rem;
+  text-wrap: pretty;
+}
+.c-fit,
+.c-description,
+.c-compare-note,
+.c-quote-band p,
+.c-reference p {
+  text-wrap: pretty;
+}
+.c-model-tag,
+.c-rail small {
+  font-size: 0.75rem;
+}
+
+/* Rhythm: sections stand further apart than a heading stands from its own
+   content, so the page reads as four parts and not one long run. */
+.c-section {
+  margin-top: clamp(2.5rem, 1.5rem + 3vw, 4rem);
+}
+.c-section-heading {
+  margin-bottom: 16px;
+}
+
+/* Colour: orange means "press this" or "this is chosen". A list heading is
+   neither, so it goes quiet. */
+.c-rail .c-eyebrow {
+  color: var(--color-fog);
+}
+
+/* The search field shows keyboard focus as a ring, like every other control;
+   the border colour alone was a 1px change. */
+.c-search:has(input:focus-visible) {
+  outline: 2px solid var(--color-amber);
+  outline-offset: 2px;
+}
+
+.c-spotlight {
+  transition:
+    background-color 160ms var(--ease-strong),
+    border-color 160ms var(--ease-strong);
+}
+
+/* The quote panel is what every page is for, so it is the one region the
+   accent owns outright: orange ground, dark text, dark button. */
+.c-quote-band {
+  padding: clamp(20px, 3vw, 36px);
+  background: var(--color-amber);
+  color: var(--color-ink);
+}
+.c-quote-band p {
+  color: var(--color-ink);
+}
+.c-quote-band .btn-primary {
+  background: var(--color-ink);
+  color: var(--color-snow);
+}
+@media (hover: hover) {
+  .c-quote-band .btn-primary:hover {
+    background: var(--color-surface);
+  }
+}
+.c-quote-band .btn:focus-visible {
+  outline-color: var(--color-ink);
+}
+.c-quote-band ::selection {
+  background: var(--color-ink);
+  color: var(--color-snow);
+}
+
+/* Picking a cleaning job: the cards that stay slide to their new places and
+   the others fade, so it is clear what was filtered out. Typing in the
+   search box does not animate; neither does anything under reduced motion
+   (the script skips the transition). */
+::view-transition-group(*) {
+  animation-duration: 260ms;
+  animation-timing-function: var(--ease-strong);
+}
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 180ms;
+}
+
+/* Quote sent: the tick draws itself once. Visible without the animation. */
+.c-check-draw path {
+  stroke-dasharray: 1;
+  animation: c-check-draw 480ms var(--ease-strong) 150ms backwards;
+}
+@keyframes c-check-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .c-check-draw path {
+    animation: none;
+  }
+}
+
+.c-dialog-error {
+  padding: 28px 15px 32px;
+  color: var(--color-fog);
+}
+
 @media (max-width: 1100px) {
   .c-discovery {
     grid-template-columns: 190px minmax(0, 1fr);
@@ -977,5 +1091,39 @@
   }
   .c-model-link {
     font-size: 0.8125rem;
+  }
+}
+
+/* Phone-width counterparts of the refinements above. */
+@media (max-width: 700px) {
+  .c-hero-body {
+    font-size: 1rem;
+  }
+  .c-section {
+    margin-top: 2.5rem;
+  }
+  .c-model-tag {
+    font-size: 0.6875rem;
+  }
+}
+/* Thai labels are longer: four links wrapped as three and one. Two rows of
+   two instead. */
+@media (max-width: 520px) {
+  :root[lang="th"] .c-nav > .c-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+/* Under 380px two cards side by side leave about 150px each, and Thai card
+   text ran to twelve lines. One card per row. */
+@media (max-width: 379px) {
+  .c-products {
+    grid-template-columns: 1fr;
+  }
+  .c-product-image {
+    min-height: 168px;
+  }
+  .c-product-image img {
+    height: 140px;
   }
 }

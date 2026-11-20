@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useRef } from "react";
 import { Wordmark } from "@/components/logo";
 import { ArrowRightIcon, GridIcon } from "@/components/icons";
 import { useCatalogue } from "@/components/catalogue/context";
@@ -43,6 +44,21 @@ export function SiteHeader({
   const pathname = usePathname();
   const router = useRouter();
   const { query, search, chooseCategory } = useCatalogue();
+
+  /* "/" jumps to the search box, as it does on most catalogues and docs
+     sites. Ignored while typing in any field, and with a modifier held. */
+  const searchRef = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey) return;
+      const target = event.target as HTMLElement | null;
+      if (target?.closest("input, textarea, select, [contenteditable='true']")) return;
+      event.preventDefault();
+      searchRef.current?.focus();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   const home = localePath(locale);
   const onHome = pathname === home;
@@ -91,7 +107,9 @@ export function SiteHeader({
             }}
           >
             <input
+              ref={searchRef}
               type="search"
+              aria-keyshortcuts="/"
               value={query}
               onChange={(event) => search(event.target.value)}
               aria-label={strings.searchLabel}

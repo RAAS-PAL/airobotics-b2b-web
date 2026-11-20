@@ -41,8 +41,16 @@ skill); keep to them in new work:
   `Arrowed` puts an arrow after link text and keeps it with the last word.
 - Hover styles sit inside `@media (hover: hover)`; anything pressable has
   `.press` and is at least 44px tall.
-- One piece of motion: the video player grows out of the poster pressed.
-  Filtering and searching the catalogue do not animate.
+- Motion: the video player grows out of the poster pressed; picking a
+  cleaning job slides the cards that stay (a view transition); the tick draws
+  once when a quote is sent. Typing in the search box does not animate, and
+  nothing moves under reduced motion.
+- Orange means "press this" or "this is chosen". Headings and labels are
+  never orange. The quote panel that closes each page is the one region set
+  on orange.
+- Sections sit further apart (40–64px) than a heading sits from its content
+  (16px). Nothing is set under 12px (11px for card tags on phones).
+- "/" focuses the search box. A clip that cannot load says so in the player.
 
 - The Thai for the catalogue strings (`CATALOGUE.*`, `ROBOT.*.fit`,
   `ROBOT.*.summary`) is a developer draft, not yet reviewed by the translator.

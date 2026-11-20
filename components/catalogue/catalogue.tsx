@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import {
   ProductCard,
   type ProductCardRobot,
@@ -59,6 +60,18 @@ export function Catalogue({
   const [compared, setCompared] = useState<string[]>([]);
   const filtersRef = useRef<HTMLDivElement>(null);
 
+  /* A job picked from the buttons: the cards that stay slide to their new
+     places. flushSync so the browser's snapshot of "after" is the filtered
+     list. Skipped where unsupported or when less motion is asked for. */
+  const pick = (next: CatalogueCategory) => {
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (still || !("startViewTransition" in document)) {
+      chooseCategory(next);
+      return;
+    }
+    document.startViewTransition(() => flushSync(() => chooseCategory(next)));
+  };
+
   const terms = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
   const visible = robots.filter(
     (robot) =>
@@ -89,7 +102,10 @@ export function Catalogue({
           <h2 className="c-h2" id="catalogue-title">
             {strings.listHeading}
           </h2>
-          <a href="#comparison" className="press btn btn-secondary">
+          <a
+            href="#comparison"
+            className={`press btn ${full ? "btn-primary" : "btn-secondary"}`}
+          >
             {strings.compareSelected}{" "}
             <span className="tabular-nums">({selected.length})</span>
           </a>
@@ -107,7 +123,7 @@ export function Catalogue({
               type="button"
               className="press"
               aria-pressed={category === item.id}
-              onClick={() => chooseCategory(item.id)}
+              onClick={() => pick(item.id)}
             >
               {item.label}
             </button>
@@ -125,6 +141,7 @@ export function Catalogue({
                 key={robot.slug}
                 robot={robot}
                 strings={strings.card}
+                transitionName={`card-${robot.slug}`}
                 action={
                   <label className="c-compare-check">
                     <input

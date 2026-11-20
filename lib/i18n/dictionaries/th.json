@@ -82,6 +82,7 @@
   "CATALOGUE.strap": "หุ่นยนต์ทำความสะอาดเชิงพาณิชย์ · ประเทศไทย",
   "CATALOGUE.vid_close": "ปิดวิดีโออ้างอิง",
   "CATALOGUE.vid_dialog_title": "วิดีโออ้างอิง",
+  "CATALOGUE.vid_error": "ไม่สามารถโหลดวิดีโอนี้ได้ กรุณาตรวจสอบการเชื่อมต่ออินเทอร์เน็ตแล้วลองอีกครั้ง",
   "CATALOGUE.vid_heading": "ดูหุ่นยนต์ทำงานจริง",
   "CATALOGUE.vid_location": "{location} · สหรัฐอเมริกา",
   "CATALOGUE.vid_note": "ภาพจากสถานที่ของลูกค้าในสหรัฐอเมริกา",

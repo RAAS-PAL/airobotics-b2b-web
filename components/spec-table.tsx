@@ -54,10 +54,7 @@ export function SpecTable({
       <div className="grid gap-x-12 gap-y-10 md:grid-cols-2">
         {groups.map((group) => (
           <section key={group.title}>
-            <h3 className="stencil mb-3 flex items-center gap-2 text-amber">
-              <span className="inline-block h-2 w-2 bg-amber" aria-hidden="true" />
-              {group.title}
-            </h3>
+            <h3 className="stencil mb-3 text-snow">{group.title}</h3>
             <dl>
               {group.specs.map((spec) => (
                 <div

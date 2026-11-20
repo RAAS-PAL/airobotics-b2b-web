@@ -3445,6 +3445,10 @@ TH: วิดีโออ้างอิง
 EN: Close reference video
 TH: ปิดวิดีโออ้างอิง
 
+[CATALOGUE.vid_error]
+EN: This video could not be loaded. Check your connection and try again.
+TH: ไม่สามารถโหลดวิดีโอนี้ได้ กรุณาตรวจสอบการเชื่อมต่ออินเทอร์เน็ตแล้วลองอีกครั้ง
+
 [CATALOGUE.quote_heading]
 EN: Request a site-specific quote
 TH: ขอใบเสนอราคาสำหรับพื้นที่ของคุณ
