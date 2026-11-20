@@ -18,3 +18,18 @@ Three things that bite immediately:
 - **Never invent a specification.** If a manufacturer doesn't publish a figure, it
   stays `—`.
 - **Supply a commit message with every change.** The user runs the commits.
+
+## Visual style (owner's design, 2026-11-20, branch `redesign/catalogue`)
+
+The site follows the owner's catalogue design,
+`../design-exploration/ai-robotics-catalogue-preview.html`: a dark product
+catalogue (slate panels, one orange accent, IBM Plex Sans bold in sentence
+case, 5px corners), not a brochure. Its styles are `app/catalogue.css`; the
+tokens are in `app/globals.css`. Build new sections from the `c-` classes and
+`.btn`, and check the result against the design file. The home page follows
+the design section for section; the other pages share its header, footer,
+palette, cards and buttons.
+
+- The Thai for the catalogue strings (`CATALOGUE.*`, `ROBOT.*.fit`,
+  `ROBOT.*.summary`) is a developer draft, not yet reviewed by the translator.
+- Adding a robot: see "Adding a robot" in `docs/project-context.md`.

@@ -63,31 +63,39 @@ docs, not in customer-facing copy.
 
 Full token definitions: **`app/globals.css`** (`@theme` block). Summary:
 
-### Palette — Industrial Graphite + Safety Amber
+### The catalogue design (2026-11-20)
+
+The site is a **product catalogue**, not a brochure: the owner's design is
+`design-exploration/ai-robotics-catalogue-preview.html` (one folder up, outside
+this repo). Its styles are ported in **`app/catalogue.css`** (`c-` classes,
+`.btn`), on the tokens in `app/globals.css`. Dark only (`color-scheme: dark`).
+
+### Palette — slate panels, one orange accent
 
 | Token | Value | Role |
 |---|---|---|
-| `base` | `#12141A` | page ground |
-| `surface` | `#1C1F26` | cards, raised panels |
-| `raise` | `#232733` | card image wells |
-| `line` | `#2C313C` | borders, dividers |
-| `amber` | `#FF9A1F` | **the accent** — CTAs, key data, eyebrows |
-| `amber-hot` | `#FFB84D` | hover |
-| `amber-deep` | `#C46F00` | amber on light backgrounds (contrast) |
-| `paper` / `paper-dim` | `#FAFAF8` / `#F1F0EC` | light sections |
-| `ink` / `ink-soft` | `#0A0B0E` / `#4C515B` | text on light |
-| `fog` / `cloud` / `snow` | `#9AA1AC` / `#E4E6EA` / `#F4F5F7` | text on dark |
+| `mast` | `#171A20` | utility strip, masthead, footer |
+| `base` | `#191C22` | page ground |
+| `surface` | `#242932` | panels and cards |
+| `raise` | `#343C4B` | navigation bar, hover on a panel |
+| `slate` / `studio` | `#414A5C` / `#586478` | image wells and the light behind a robot |
+| `line` / `control` | `#46505F` / `#6A7688` | dividers / borders of things you press or type in |
+| `amber` / `amber-hot` | `#F89925` / `#FFAF51` | **the accent**: actions, the current choice |
+| `selected` | `#392F25` | ground of the chosen filter |
+| `ink` | `#171A20` | text on orange |
+| `fog` / `snow` | `#B7BFCC` / `#F4F6F9` | secondary / primary text |
 | `danger` | `#E5484D` | **errors only** |
 
-**Rules:** amber is for action and data, never decoration. Red is reserved for genuine
-error states so amber never reads as a warning. Amber fails contrast on white at body
-sizes — on light sections use `amber-deep`, or amber only for fills and large display type.
+The token names are the old ones with new values, so every page changed at
+once. `paper`, `cloud` and the `amber-deep` / `amber-ink` pair are left from
+the light sections the site no longer has. One corner: 5px (`rounded-sm`).
+One width: `max-w-6xl` is 1340px of content, the same column as `.c-wrap`.
 
 ### Typography
 
 | Role | Face | Notes |
 |---|---|---|
-| Display | **IBM Plex Sans** 600 | `.display`: caps, `text-wrap: balance`. Tracking and leading follow the size through one formula each (−0.01em / 1.0 at 60px to +0.036em / 1.33 at 14px) |
+| Display | **IBM Plex Sans** 700 | `.display` / `.c-h2`: sentence case, tracking −0.035em, `text-wrap: balance` |
 | Body | **IBM Plex Sans** | Tailwind's text and leading utilities |
 | Data | **IBM Plex Mono** | `.stencil` for eyebrows and labels (12px, 0.14em); `.tag` for small chips, readouts and codes (11px, 0.12em, caps); all specs and numbers |
 | Thai | **IBM Plex Sans Thai** | behind every Latin face; Plex has no Thai glyphs |
@@ -104,23 +112,19 @@ hand-write `tracking-[…]` or `text-[0.6rem]`-style sizes: use `.tag` / `.caps`
 Small amber text on the light paper sections uses `amber-ink` (#A05500, 5.3:1);
 `amber-deep` stays for fills and rules only.
 
-### Signature motifs
+### Header and footer
 
-- **Hazard striping** (`.hazard`, `.hazard-thin`) — diagonal amber/black bands from
-  warehouse floor marking. Used at section seams and under the footer.
-- **Stencil eyebrows** — mono uppercase label preceded by a small amber square.
-- **Scanner stage** — the homepage robot spotlight (see §5).
+`components/site-header.tsx`: a utility strip (strap line, language switch),
+the masthead (logo, catalogue search, quote button) and the navigation bar
+(the orange **Browse robots** block, then Compare → `/robots`, In action →
+`/reference`, Talk to sales → `/contact`). Nothing is sticky and there is no
+phone menu: below 700px the search drops to its own row and the links wrap.
+The current page gets `aria-current` and an orange bar under its link.
 
-### Header
-
-The sticky header is the **only translucent surface** (`.header-material`: 78%
-graphite, blur 20px; solid under reduced transparency or more contrast). No
-hard bottom line: a short shade fades in once content scrolls under it.
-Current page = `aria-current` + an amber bar on the header's bottom edge.
-Desktop nav from **1024px** (English labels overflowed below that); the phone
-menu (`components/mobile-menu.tsx`) is a sheet over a dimmed page with a
-swipe-up dismiss. Below 640px the wordmark folds to its A mark once the first
-section has scrolled away, making room for the quote button.
+The search box and the home page's list share state through
+`components/catalogue/context.tsx` (the provider is in the layout): typing
+on the home page filters as you type; on any other page, Search takes you to
+the list with the words kept.
 
 ### Motion
 
@@ -158,6 +162,10 @@ app/page.tsx                 → homepage (hero, spotlight, lineup, proof, testi
 
 ### `lib/robots.ts` — the `Robot` shape
 
+- `category` (`scrub` / `sweep` / `vacuum`), `fit`, `summary`, `searchTerms`:
+  the catalogue card and its filters. `lib/catalogue.ts` turns a robot into
+  a card; `components/product-card.tsx` draws it on every page.
+
 - `heroStats` — 4 figures for the instrument-panel band under the hero.
 - `features[]` — each has `eyebrow`, `title`, `body`, optional `bullets`, optional
   `imageKey`. **Features *with* an `imageKey` render in the light "paper" sections with
@@ -175,7 +183,8 @@ app/page.tsx                 → homepage (hero, spotlight, lineup, proof, testi
 | `heroClass` | crop bias override (e.g. L50 needs `object-[65%_30%]`) |
 | `heroForeground` | transparent cutout composited on the hero — for robots with no wide banner (C5, S5) |
 | `heroForegroundClass` | position/size override for that cutout |
-| `product` | transparent cutout for lineup cards |
+| `product` | transparent cutout (3/4 view) |
+| `front` | front-facing cutout trimmed to the machine (`public/robots/fleet/`): the catalogue cards, drawn at one height |
 | `features{}` | keyed to `feature.imageKey` in `robots.ts` |
 | `scenes[]` | in-situ gallery replacing the plain environment chips (only L50 has these) |
 
@@ -198,23 +207,28 @@ slug to every row, or its column renders blank.
 
 | Route | Notes |
 |---|---|
-| `/` | Hero (headline above the machine, copy below — see [D-007](decisions.md#d-007)), animated L3 spotlight, ROI proof band, lineup, verticals, testimonials, quote CTA |
+| `/` | The catalogue: cleaning-job list, hero, two shortcuts, filterable cards, two-robot comparison, customer videos in a dialog, quote panel |
 | `/robots` | Lineup grid + 5-column comparison table |
 | `/robots/[slug]` | Static-generated for all 6 machines from one template |
 | `/contact` | Quote form. Accepts `?robot=<slug>` to pre-select a machine |
 | `not-found` | 404 |
 
-### The homepage finder — `components/robot-spotlight.tsx`
+### Adding a robot
 
-"Which machine fits your floor?": six situation tabs (the full WAI tabs
-pattern: one tab stop, arrows, Home/End) and a scanner stage with **one slide
-per model**, robot and readouts together, at a fixed height (wide machines are
-drawn shorter so they never run under the edge readouts). The stage is a
-native scroll-snap row: phones swipe it with the browser's own momentum and
-the tabs follow. A tab click switches in the same frame with an 8px settle;
-arrow keys switch without motion. The answers share one grid cell so nothing
-below moves. Point-cloud positions are hard-coded so server and client markup
-match — **don't introduce `Math.random()` here.**
+1. `lib/robots.ts`: the entry, with `category`, `fit`, `summary`, `searchTerms`.
+2. `lib/robot-images.ts`: its photos, and a `front` cut-out trimmed to the
+   machine (`scripts/build-fleet-cutout.mjs`) so it matches the other cards.
+3. `docs/translation/website-copy-*.txt`: every `ROBOT.<slug>.*` string, then
+   `node scripts/build-dictionaries.mjs` (it names any key still missing).
+4. `app/[lang]/robots/page.tsx`: the slug in every `compareRows` row.
+5. A new cleaning job also needs `robotCategories`, `categoryLabels()` and a
+   `CATALOGUE.cat_*` string.
+
+The counts ("06", "Browse all six robots") and the filters follow the data.
+
+`robot-spotlight.tsx`, `hero-fleet.tsx`, `faq.tsx` and `offscreen-pause.tsx`
+are the old home page's sections. Nothing imports them now; they are kept
+until the owner decides whether any of those sections comes back.
 
 ### The quote form — `app/contact/`
 
