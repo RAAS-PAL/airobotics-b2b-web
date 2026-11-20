@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { RobotCard } from "@/components/robot-card";
+import { ProductCard } from "@/components/product-card";
 import { Reveal } from "@/components/reveal";
 import { Eyebrow } from "@/components/ui";
 import { QuoteBand } from "@/components/quote-band";
 import { pageMetadata } from "@/lib/page-metadata";
+import { byCategory, cardRobot, cardStrings, categoryLabels } from "@/lib/catalogue";
 import { getDictionary, translator, type T } from "@/lib/i18n/dictionary";
 import { localizeRobots } from "@/lib/i18n/localize-robots";
 import { isLocale, localePath, localeUnits, type Locale } from "@/lib/i18n/config";
@@ -137,12 +138,10 @@ export default async function FleetPage({
   const locale = lang as Locale;
   const dict = await getDictionary(locale);
   const t = translator(dict);
-  const robots = localizeRobots(dict, locale);
+  const robots = byCategory(localizeRobots(dict, locale));
+  const labels = categoryLabels(t);
   const compareRows = buildCompareRows(t, localeUnits[locale]);
-  const cardStrings = {
-    view: t("ROBOTDETAIL.card_view"),
-    photoPlaceholder: t("ROBOTDETAIL.card_photo_placeholder"),
-  };
+  const card = cardStrings(t);
 
   return (
     <>
@@ -162,11 +161,13 @@ export default async function FleetPage({
 
       <section className="bg-base">
         <div className="mx-auto max-w-6xl px-5 py-14">
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {robots.map((robot, i) => (
-              <Reveal key={robot.slug} delay={(i % 3) * 80} className="h-full">
-                <RobotCard robot={robot} locale={locale} strings={cardStrings} />
-              </Reveal>
+          <div className="c-products">
+            {robots.map((robot) => (
+              <ProductCard
+                key={robot.slug}
+                robot={cardRobot(robot, locale, labels)}
+                strings={card}
+              />
             ))}
           </div>
         </div>

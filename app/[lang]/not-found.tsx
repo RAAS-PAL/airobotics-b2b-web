@@ -19,7 +19,7 @@ export default async function NotFound() {
         </p>
         <Link
           href={localePath(defaultLocale, "/robots")}
-          className="press stencil mt-8 inline-block rounded-sm bg-amber px-7 py-4 text-ink hover:bg-amber-hot"
+          className="press btn btn-primary mt-8"
         >
           {t("404.cta")}
         </Link>

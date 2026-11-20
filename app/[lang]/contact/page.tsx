@@ -167,7 +167,7 @@ export default async function ContactDetailsPage({
             </div>
             <Link
               href={localePath(locale, "/quote")}
-              className="press stencil shrink-0 rounded-sm bg-amber px-7 py-4 text-ink hover:bg-amber-hot"
+              className="press btn btn-primary shrink-0"
             >
               {t("CONTACTPAGE.quote_cta")}
             </Link>

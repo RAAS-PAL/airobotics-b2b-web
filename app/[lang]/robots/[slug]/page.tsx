@@ -9,30 +9,12 @@ import { getDictionary, translator } from "@/lib/i18n/dictionary";
 import { localizeRobots } from "@/lib/i18n/localize-robots";
 import { isLocale, localePath, locales, localeUnits, type Locale } from "@/lib/i18n/config";
 import { SpecTable } from "@/components/spec-table";
-import { RobotCard } from "@/components/robot-card";
+import { ProductCard } from "@/components/product-card";
+import { cardRobot, cardStrings, categoryLabels } from "@/lib/catalogue";
 import { Reveal } from "@/components/reveal";
 import { Eyebrow, StatTile } from "@/components/ui";
 import { QuoteBand } from "@/components/quote-band";
 import { BreadcrumbJsonLd } from "@/components/breadcrumb-json-ld";
-
-import l3Front from "@/public/robots/fleet/l3.webp";
-import l4Front from "@/public/robots/fleet/l4.webp";
-import l50Front from "@/public/robots/fleet/l50.webp";
-import sp50Front from "@/public/robots/fleet/sp50.webp";
-import s5Front from "@/public/robots/fleet/s5.webp";
-import v3Front from "@/public/robots/fleet/v3.webp";
-
-/* Front-facing trimmed cutouts (the home selector's), shown beside the model
-   name on phones, where the hero photo sits behind the text and the desktop
-   cutout is hidden: a phone's first screen used to show no robot at all. */
-const phoneFront: Record<string, typeof l3Front> = {
-  l3: l3Front,
-  l4: l4Front,
-  l50: l50Front,
-  sp50: sp50Front,
-  s5: s5Front,
-  v3: v3Front,
-};
 
 export function generateStaticParams() {
   return locales.flatMap((lang) =>
@@ -82,10 +64,8 @@ export default async function RobotPage({
   const siblings = robot.compare
     .map((sib) => localized.find((r) => r.slug === sib))
     .filter((r) => r !== undefined);
-  const cardStrings = {
-    view: t("ROBOTDETAIL.card_view"),
-    photoPlaceholder: t("ROBOTDETAIL.card_photo_placeholder"),
-  };
+  const labels = categoryLabels(t);
+  const card = cardStrings(t);
 
   return (
     <>
@@ -149,9 +129,13 @@ export default async function RobotPage({
                 </span>
                 <span className="stencil mt-3 block text-fog">{robot.kind}</span>
               </h1>
-              {phoneFront[robot.slug] && (
+              {/* The front cut-out stands beside the model name on phones,
+                  where the hero photo sits behind the text and the desktop
+                  cut-out is hidden: a phone's first screen used to show no
+                  robot at all. */}
+              {images?.front && (
                 <Image
-                  src={phoneFront[robot.slug]}
+                  src={images.front}
                   alt=""
                   aria-hidden="true"
                   className="h-auto w-[32%] max-w-[9rem] shrink-0 drop-shadow-2xl sm:hidden"
@@ -166,20 +150,19 @@ export default async function RobotPage({
             <div className="mt-9 flex flex-wrap gap-4">
               <Link
                 href={localePath(locale, `/quote?robot=${robot.slug}`)}
-                className="press stencil rounded-sm bg-amber px-7 py-4 text-ink hover:bg-amber-hot"
+                className="press btn btn-primary"
               >
                 {t("ROBOTDETAIL.cta_quote")}
               </Link>
               <a
                 href="#specs"
-                className="press stencil rounded-sm border border-snow/40 px-7 py-4 text-snow hover:border-snow hover:bg-snow/10"
+                className="press btn btn-secondary"
               >
                 {t("ROBOTDETAIL.cta_specs")}
               </a>
             </div>
           </div>
         </div>
-        <div className="hazard-thin" aria-hidden="true" />
       </section>
 
       {/* ── Instrument panel: headline stats ─────────────────── */}
@@ -226,9 +209,9 @@ export default async function RobotPage({
         </section>
       )}
 
-      {/* ── Image features (paper, alternating) ──────────────── */}
+      {/* ── Image features (a panel band, alternating) ───────── */}
       {imageFeatures.length > 0 && (
-        <section className="border-y border-line bg-paper text-ink">
+        <section className="border-y border-line bg-surface">
           <div className="mx-auto max-w-6xl space-y-20 px-5 py-16 sm:py-24">
             {imageFeatures.map((feature, i) => {
               const img = images!.features[feature.imageKey!];
@@ -242,9 +225,9 @@ export default async function RobotPage({
                     {/* Portrait shots would tower over the column at full width,
                         so they sit centred at a capped height instead. */}
                     <div
-                      className={`overflow-hidden border border-cloud ${
+                      className={`overflow-hidden rounded-sm border border-line ${
                         isPortrait(img.src)
-                          ? "flex justify-center bg-paper-dim py-8"
+                          ? "flex justify-center bg-slate py-8"
                           : ""
                       }`}
                     >
@@ -261,18 +244,18 @@ export default async function RobotPage({
                       />
                     </div>
                     <div>
-                      <Eyebrow tone="light">{feature.eyebrow}</Eyebrow>
-                      <h2 className="display mt-4 text-2xl sm:text-3xl">
+                      <Eyebrow>{feature.eyebrow}</Eyebrow>
+                      <h2 className="display mt-4 text-2xl text-snow sm:text-3xl">
                         {feature.title}
                       </h2>
-                      <p className="mt-4 leading-relaxed text-ink-soft">
+                      <p className="mt-4 leading-relaxed text-fog">
                         {feature.body}
                       </p>
                       {feature.bullets && (
                         <ul className="mt-6 space-y-2.5">
                           {feature.bullets.map((b) => (
-                            <li key={b} className="flex gap-3 text-sm text-ink">
-                              <span className="mt-[calc(0.5lh-3px)] h-1.5 w-1.5 shrink-0 bg-amber-deep" aria-hidden="true" />
+                            <li key={b} className="flex gap-3 text-sm text-cloud">
+                              <span className="mt-[calc(0.5lh-3px)] h-1.5 w-1.5 shrink-0 bg-amber" aria-hidden="true" />
                               {b}
                             </li>
                           ))}
@@ -361,9 +344,13 @@ export default async function RobotPage({
                 {t("ROBOTDETAIL.crosssell_link")}
               </Link>
             </Reveal>
-            <div className="mt-8 grid gap-6 sm:grid-cols-2">
+            <div className="c-products mt-8">
               {siblings.map((s) => (
-                <RobotCard key={s.slug} robot={s} locale={locale} strings={cardStrings} />
+                <ProductCard
+                  key={s.slug}
+                  robot={cardRobot(s, locale, labels)}
+                  strings={card}
+                />
               ))}
             </div>
           </div>
