@@ -224,23 +224,30 @@ export default async function RobotPage({
                       i % 2 === 1 ? "lg:[&>*:first-child]:order-2" : ""
                     }`}
                   >
-                    {/* Portrait shots would tower over the column at full width,
-                        so they sit centred at a capped height instead. */}
+                    {/* Cut-out renders sit in the card well, whole and
+                        centred, with no frame. Portrait shots would tower over
+                        the column at full width, so they sit centred at a
+                        capped height instead. */}
                     <div
-                      className={`overflow-hidden rounded-sm border border-line ${
-                        isPortrait(img.src)
-                          ? "flex justify-center bg-slate py-8"
-                          : ""
-                      }`}
+                      className={
+                        img.cutout
+                          ? "c-feature-well flex items-center justify-center rounded-sm px-8 py-10"
+                          : `overflow-hidden rounded-sm border border-line ${
+                              isPortrait(img.src) ? "flex justify-center bg-slate py-8" : ""
+                            }`
+                      }
                     >
                       <Image
                         src={img.src}
                         alt={img.alt}
-                        placeholder="blur"
+                        // a blurred preview of a cut-out is a dark smudge
+                        placeholder={img.cutout ? "empty" : "blur"}
                         className={
-                          isPortrait(img.src)
-                            ? "h-auto max-h-[24rem] w-auto max-w-full object-contain"
-                            : "h-auto w-full object-cover"
+                          img.cutout
+                            ? "h-auto max-h-[22rem] w-auto max-w-full object-contain"
+                            : isPortrait(img.src)
+                              ? "h-auto max-h-[24rem] w-auto max-w-full object-contain"
+                              : "h-auto w-full object-cover"
                         }
                         sizes="(min-width: 1024px) 560px, 92vw"
                       />

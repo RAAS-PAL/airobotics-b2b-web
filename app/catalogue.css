@@ -581,6 +581,16 @@
   color: var(--color-fog);
 }
 
+/* A cut-out render on a robot page: the same well as the cards. */
+.c-feature-well {
+  background:
+    radial-gradient(ellipse at 50% 45%, var(--color-well-light), transparent 72%),
+    var(--color-well);
+}
+.c-feature-well img {
+  filter: drop-shadow(4px 9px 7px #12141a66);
+}
+
 /* ── Product cards: every card the same frame, every robot the same height ── */
 .c-products {
   display: grid;

@@ -85,8 +85,10 @@ export type RobotImages = {
   /** front-facing trimmed cut-out: catalogue cards, and beside the model
    *  name on a phone's robot page */
   front?: StaticImageData;
-  /** keyed feature-section imagery */
-  features: Record<string, { src: StaticImageData; alt: string }>;
+  /** keyed feature-section imagery. `cutout` marks a render with no
+   *  background: it sits in the card well rather than in a bordered frame,
+   *  which would hug the machine's edges. */
+  features: Record<string, { src: StaticImageData; alt: string; cutout?: boolean }>;
   /** in-situ environment gallery for the "where it works" section */
   scenes?: { src: StaticImageData; alt: string; label: string }[];
 };
@@ -325,10 +327,12 @@ export const robotImages: Record<string, RobotImages> = {
     features: {
       handle: {
         src: apx20Side,
+        cutout: true,
         alt: "APX20 from the side, showing the steering handle, the mast and the forks",
       },
       forks: {
         src: apx20Top,
+        cutout: true,
         alt: "APX20 from above, showing its two forks",
       },
     },
@@ -346,10 +350,12 @@ export const robotImages: Record<string, RobotImages> = {
     features: {
       mast: {
         src: ar15Rear,
+        cutout: true,
         alt: "AR15 from behind, showing the lifting mast and the forks",
       },
       forks: {
         src: ar15Top,
+        cutout: true,
         alt: "AR15 from above, showing its two forks",
       },
     },
