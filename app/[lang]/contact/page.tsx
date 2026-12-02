@@ -58,7 +58,7 @@ export default async function ContactDetailsPage({
                 pushing it all below the last row reads as a hole. */}
             <div className="flex h-full flex-col justify-between gap-8 border border-line bg-surface p-7 sm:p-9">
               <div>
-                <p className="stencil text-amber">
+                <p className="stencil text-fog">
                   {t("CONTACTPAGE.label_phone")}
                 </p>
                 <a
@@ -70,7 +70,7 @@ export default async function ContactDetailsPage({
               </div>
 
               <div>
-                <p className="stencil text-amber">
+                <p className="stencil text-fog">
                   {t("CONTACTPAGE.label_email")}
                 </p>
                 <a
@@ -84,7 +84,7 @@ export default async function ContactDetailsPage({
               {/* Rendered only once a confirmed address exists — see lib/contact.ts */}
               {address.length > 0 && (
                 <div>
-                  <p className="stencil text-amber">
+                  <p className="stencil text-fog">
                     {t("CONTACTPAGE.label_address")}
                   </p>
                   <address className="mt-3 not-italic leading-relaxed text-cloud">
@@ -106,7 +106,7 @@ export default async function ContactDetailsPage({
           {/* ── LINE ─────────────────────────────────────────── */}
           <Reveal delay={80} className="h-full">
             <div className="flex h-full flex-col border border-line bg-surface p-7 sm:p-9">
-              <p className="stencil text-amber">
+              <p className="stencil text-fog">
                 {t("CONTACTPAGE.label_line")}
               </p>
               <p className="mt-3 text-sm leading-relaxed text-fog">

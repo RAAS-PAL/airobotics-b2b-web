@@ -645,17 +645,17 @@
   gap: 5px;
   padding: 14px;
 }
-.c-product h3 {
+.c-product :is(h2, h3) {
   font-size: 25px;
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.02em;
 }
-.c-product h3 a {
+.c-product :is(h2, h3) a {
   text-decoration: none;
 }
 @media (hover: hover) {
-  .c-product h3 a:hover {
+  .c-product :is(h2, h3) a:hover {
     text-decoration: underline;
   }
 }
@@ -1206,6 +1206,12 @@
     object-position: 46% 50%;
   }
 }
+@media (max-width: 520px) {
+  .c-strap-place {
+    display: none;
+  }
+}
+
 /* Phone-width counterparts of the refinements above. */
 @media (max-width: 700px) {
   .c-hero-photo-pallet {

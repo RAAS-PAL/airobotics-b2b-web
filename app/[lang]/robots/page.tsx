@@ -170,6 +170,7 @@ export default async function FleetPage({
                 key={robot.slug}
                 robot={cardRobot(robot, locale, labels)}
                 strings={card}
+                headingLevel={2}
               />
             ))}
           </div>
@@ -234,7 +235,10 @@ export default async function FleetPage({
                     {tableRobots.map((r) => (
                       <td
                         key={r.slug}
-                        className="px-4 py-4 align-top font-mono text-xs text-cloud"
+                        // figures in the figures face; words in the body face
+                        className={`px-4 py-4 align-top text-[0.8125rem] text-cloud ${
+                          /\d/.test(row.values[r.slug] ?? "") ? "font-mono" : ""
+                        }`}
                       >
                         {row.values[r.slug]}
                       </td>

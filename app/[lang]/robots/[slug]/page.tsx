@@ -170,7 +170,7 @@ export default async function RobotPage({
 
       {/* ── Instrument panel: headline stats ─────────────────── */}
       <section className="border-b border-line bg-base">
-        <div className="mx-auto grid max-w-6xl gap-8 px-5 py-12 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mx-auto grid max-w-6xl grid-cols-2 gap-8 px-5 py-12 lg:grid-cols-4">
           {robot.heroStats.map((stat, i) => (
             <Reveal key={stat.label} delay={i * 70}>
               <StatTile stat={stat} />

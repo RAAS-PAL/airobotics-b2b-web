@@ -70,7 +70,7 @@ export default async function ReferencePage({
                     )}
 
                     <div className="flex flex-1 flex-col p-7">
-                      <p className="stencil text-amber">{ref.sector}</p>
+                      <p className="stencil text-fog">{ref.sector}</p>
 
                       <blockquote className="mt-4 flex-1 text-lg leading-relaxed text-snow">
                         {ref.quote}

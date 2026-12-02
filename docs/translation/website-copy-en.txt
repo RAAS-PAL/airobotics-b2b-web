@@ -79,7 +79,7 @@ TH:
 ================================================================
 
 [FOOTER.tagline]
-EN: Autonomous cleaning robots for facilities that can't afford a missed night. Every machine is configured, delivered and supported by AI Robotics.
+EN: Autonomous robots for facilities that can't afford a missed shift. Every machine is configured, delivered and supported by AI Robotics.
 TH:
 
 [FOOTER.col_fleet_heading]
@@ -423,11 +423,11 @@ EN: Yes. We run demonstrations — get in touch and we will arrange one.
 TH: 
 
 [FLEET.meta_title]
-EN: Compare 6 Floor Cleaning Robots
+EN: Compare Cleaning Robots and Autonomous Forklifts
 TH:
 
 [FLEET.meta_description]
-EN: Compare the AI Robotics fleet: L3 and L4 autonomous scrubbers, the L50 industrial workhorse, the SP50 AI spot cleaner, the S5 industrial sweeper and the V3 vacuum sweeper.
+EN: Compare the AI Robotics fleet: L3 and L4 autonomous scrubbers, the L50 industrial scrubber, the SP50 AI spot cleaner, the S5 industrial sweeper, the V3 vacuum sweeper, and the APX20 and AR15 autonomous forklifts.
 TH:
 
 [FLEET.hero.eyebrow]
@@ -439,7 +439,7 @@ EN: Wet or dry. Tight or vast. Covered.
 TH:
 
 [FLEET.hero.body]
-EN: Two compact scrubbers for occupied buildings, an industrial workhorse for warehouse floors, an AI spot cleaner that patrols for spills and litter and cleans only where needed, and an industrial sweeper with AI navigation and HEPA filtration that can work as a fleet, and a vacuum sweeper for carpet and hard floors in lobbies and offices — all reporting to the same AI Robotics app.
+EN: Six cleaning robots: two compact scrubbers for occupied buildings, an industrial scrubber for warehouse floors, an AI spot cleaner that cleans only where it is needed, an industrial sweeper that works as a fleet, and a vacuum sweeper for carpet and hard floors, all reporting to the same AI Robotics app. And two autonomous forklifts: a pallet truck that carries 2,000 kg and a reach truck that lifts pallets into racking.
 TH:
 
 --- Comparison table ---
@@ -2704,7 +2704,7 @@ EN: Request a quote
 TH:
 
 [CONTACT.meta_description]
-EN: Tell us about your facility and get a quotation for the AI Robotics autonomous cleaning fleet — usually within one business day.
+EN: Tell us about your facility and get a quotation for AI Robotics cleaning robots and autonomous forklifts — usually within one business day.
 TH:
 
 [CONTACT.eyebrow]
@@ -3029,7 +3029,7 @@ EN: An AI Robotics autonomous scrubber in an empty warehouse aisle at night
 TH: 
 
 [META.site_description]
-EN: Autonomous floor scrubbers and sweepers for hospitals, factories, warehouses and malls in Thailand. Request a quote, usually answered within one business day.
+EN: Autonomous floor scrubbers, sweepers and forklifts for hospitals, factories, warehouses and malls in Thailand. Request a quote, usually answered within one business day.
 TH:
 
 
@@ -3203,7 +3203,7 @@ The catalogue design of the home page and the site header. The Thai
 here is a first draft by the developer, not the translator: review it.
 
 [CATALOGUE.strap]
-EN: Commercial cleaning robots · Thailand
+EN: Cleaning robots and autonomous forklifts · Thailand
 TH:
 
 [CATALOGUE.skip]

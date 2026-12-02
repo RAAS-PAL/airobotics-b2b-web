@@ -60,6 +60,7 @@ export function SiteHeader({
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  const strap = strings.strap.split(" · ");
   const home = localePath(locale);
   const onHome = pathname === home;
   const catalogueHref = `${home}#catalogue`;
@@ -79,7 +80,12 @@ export function SiteHeader({
 
       <div className="c-utility">
         <div className="c-wrap c-eyebrow">
-          <span>{strings.strap}</span>
+          {/* "What we sell · where": on a narrow phone only the first part,
+              so the strip stays one line beside the language switch. */}
+          <span>
+            {strap[0]}
+            {strap.length > 1 && <span className="c-strap-place"> · {strap.slice(1).join(" · ")}</span>}
+          </span>
           <LocaleSwitcher
             locale={locale}
             pathname={pathname}

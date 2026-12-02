@@ -34,6 +34,7 @@ export function ProductCard({
   strings,
   action,
   transitionName,
+  headingLevel = 3,
 }: {
   robot: ProductCardRobot;
   strings: ProductCardStrings;
@@ -41,7 +42,11 @@ export function ProductCard({
   /** names the card for a view transition, so it can move, not jump, when
    *  the list around it changes; must be unique on the page */
   transitionName?: string;
+  /** h3 under a section heading (the default); h2 where the cards come
+   *  straight after the page's h1 */
+  headingLevel?: 2 | 3;
 }) {
+  const Heading = headingLevel === 2 ? "h2" : "h3";
   const viewAria = strings.viewAria.replace("{model}", robot.model);
 
   return (
@@ -69,9 +74,9 @@ export function ProductCard({
         )}
       </Link>
       <div className="c-product-copy">
-        <h3>
+        <Heading>
           <Link href={robot.href}>{robot.model}</Link>
-        </h3>
+        </Heading>
         <p className="c-kind">{robot.kind}</p>
         <p className="c-fit">
           <span>{strings.bestFor}</span> {robot.fit}

@@ -79,8 +79,8 @@ TH: ปิดเมนู
 ================================================================
 
 [FOOTER.tagline]
-EN: Autonomous cleaning robots for facilities that can't afford a missed night. Every machine is configured, delivered and supported by AI Robotics.
-TH: หุ่นยนต์ทำความสะอาดอัตโนมัติ สำหรับสถานที่ที่งานทำความสะอาดหยุดไม่ได้แม้แต่คืนเดียว ทุกเครื่องได้รับการตั้งค่า ส่งมอบ และดูแลโดยทีม AI Robotics
+EN: Autonomous robots for facilities that can't afford a missed shift. Every machine is configured, delivered and supported by AI Robotics.
+TH: หุ่นยนต์อัตโนมัติ สำหรับสถานที่ที่งานหยุดไม่ได้แม้แต่กะเดียว ทุกเครื่องได้รับการตั้งค่า ส่งมอบ และดูแลโดยทีม AI Robotics
 
 [FOOTER.col_fleet_heading]
 EN: The fleet
@@ -379,12 +379,12 @@ EN: Yes. We run demonstrations — get in touch and we will arrange one.
 TH: ได้ เรามีบริการสาธิตการทำงาน กรุณาติดต่อเราเพื่อนัดหมาย
 
 [FLEET.meta_title]
-EN: Compare 6 Floor Cleaning Robots
-TH: เปรียบเทียบหุ่นยนต์ทำความสะอาดพื้น 6 รุ่น
+EN: Compare Cleaning Robots and Autonomous Forklifts
+TH: เปรียบเทียบหุ่นยนต์ทำความสะอาดและรถโฟล์คลิฟท์อัตโนมัติ
 
 [FLEET.meta_description]
-EN: Compare the AI Robotics fleet: L3 and L4 autonomous scrubbers, the L50 industrial workhorse, the SP50 AI spot cleaner, the S5 industrial sweeper and the V3 vacuum sweeper.
-TH: เปรียบเทียบหุ่นยนต์ทำความสะอาด 6 รุ่น: หุ่นยนต์ขัดพื้น L3, L4 และ L50 หุ่นยนต์ทำความสะอาดเฉพาะจุด SP50 หุ่นยนต์กวาดพื้น S5 และหุ่นยนต์กวาดและดูดฝุ่น V3 เลือกรุ่นที่เหมาะกับพื้นที่ของคุณ
+EN: Compare the AI Robotics fleet: L3 and L4 autonomous scrubbers, the L50 industrial scrubber, the SP50 AI spot cleaner, the S5 industrial sweeper, the V3 vacuum sweeper, and the APX20 and AR15 autonomous forklifts.
+TH: เปรียบเทียบหุ่นยนต์ของ AI Robotics: หุ่นยนต์ขัดพื้น L3, L4 และ L50 หุ่นยนต์ทำความสะอาดเฉพาะจุด SP50 หุ่นยนต์กวาดพื้น S5 หุ่นยนต์กวาดและดูดฝุ่น V3 และรถโฟล์คลิฟท์อัตโนมัติ APX20 และ AR15 เลือกรุ่นที่เหมาะกับพื้นที่ของคุณ
 
 [FLEET.hero.eyebrow]
 EN: The fleet
@@ -395,8 +395,8 @@ EN: Wet or dry. Tight or vast. Covered.
 TH: พื้นเปียกหรือแห้ง พื้นที่แคบหรือกว้าง เรามีรุ่นที่เหมาะ
 
 [FLEET.hero.body]
-EN: Two compact scrubbers for occupied buildings, an industrial workhorse for warehouse floors, an AI spot cleaner that patrols for spills and litter and cleans only where needed, and an industrial sweeper with AI navigation and HEPA filtration that can work as a fleet, and a vacuum sweeper for carpet and hard floors in lobbies and offices — all reporting to the same AI Robotics app.
-TH: หุ่นยนต์ขัดพื้นขนาดกะทัดรัด 2 รุ่นสำหรับอาคารที่มีผู้ใช้งาน, รุ่นประสิทธิภาพสูงสำหรับพื้นที่คลังสินค้า, หุ่นยนต์ AI ที่ตรวจตราหาคราบหกและเศษขยะ แล้วทำความสะอาดเฉพาะจุด และหุ่นยนต์กวาดพื้นอุตสาหกรรมที่ใช้ AI นำทาง พร้อมกรอง HEPA ที่รองรับการทำงานเป็น Fleet และหุ่นยนต์กวาดและดูดฝุ่นสำหรับพรมและพื้นแข็งในล็อบบี้และสำนักงาน — ทั้งหมดสามารถติดตามและจัดการผ่านแอปเดียวกัน
+EN: Six cleaning robots: two compact scrubbers for occupied buildings, an industrial scrubber for warehouse floors, an AI spot cleaner that cleans only where it is needed, an industrial sweeper that works as a fleet, and a vacuum sweeper for carpet and hard floors, all reporting to the same AI Robotics app. And two autonomous forklifts: a pallet truck that carries 2,000 kg and a reach truck that lifts pallets into racking.
+TH: หุ่นยนต์ทำความสะอาด 6 รุ่น ได้แก่ หุ่นยนต์ขัดพื้นขนาดกะทัดรัด 2 รุ่นสำหรับอาคารที่มีผู้ใช้งาน หุ่นยนต์ขัดพื้นอุตสาหกรรมสำหรับพื้นที่คลังสินค้า หุ่นยนต์ AI ที่ทำความสะอาดเฉพาะจุดที่จำเป็น หุ่นยนต์กวาดพื้นอุตสาหกรรมที่ทำงานร่วมกันเป็นกลุ่มได้ และหุ่นยนต์กวาดและดูดฝุ่นสำหรับพรมและพื้นแข็ง ทั้งหมดติดตามและจัดการผ่านแอป AI Robotics เดียวกัน พร้อมรถโฟล์คลิฟท์อัตโนมัติ 2 รุ่น ได้แก่ รถลากพาเลทที่บรรทุกได้ 2,000 kg และรถยก Reach Truck ที่ยกพาเลทขึ้นชั้นวาง
 
 --- Comparison table ---
 
@@ -2660,8 +2660,8 @@ EN: Request a quote
 TH: ขอใบเสนอราคา
 
 [CONTACT.meta_description]
-EN: Tell us about your facility and get a quotation for the AI Robotics autonomous cleaning fleet — usually within one business day.
-TH: บอกข้อมูลสถานที่ของคุณเพื่อรับใบเสนอราคาสำหรับกลุ่มหุ่นยนต์ทำความสะอาดอัตโนมัติ AI Robotics โดยปกติภายใน 1 วันทำการ
+EN: Tell us about your facility and get a quotation for AI Robotics cleaning robots and autonomous forklifts — usually within one business day.
+TH: บอกข้อมูลสถานที่ของคุณเพื่อรับใบเสนอราคาสำหรับหุ่นยนต์ทำความสะอาดและรถโฟล์คลิฟท์อัตโนมัติของ AI Robotics โดยปกติภายใน 1 วันทำการ
 
 [CONTACT.eyebrow]
 EN: Request a quote
@@ -2985,8 +2985,8 @@ EN: An AI Robotics autonomous scrubber in an empty warehouse aisle at night
 TH: หุ่นยนต์ขัดพื้นอัตโนมัติของ AI Robotics ในทางเดินคลังสินค้าช่วงกลางคืน
 
 [META.site_description]
-EN: Autonomous floor scrubbers and sweepers for hospitals, factories, warehouses and malls in Thailand. Request a quote, usually answered within one business day.
-TH: หุ่นยนต์ขัดพื้นและหุ่นยนต์กวาดพื้นอัตโนมัติ สำหรับโรงพยาบาล โรงงาน คลังสินค้า และห้างสรรพสินค้า ขอใบเสนอราคาได้ที่นี่ ตอบกลับโดยปกติภายใน 1 วันทำการ
+EN: Autonomous floor scrubbers, sweepers and forklifts for hospitals, factories, warehouses and malls in Thailand. Request a quote, usually answered within one business day.
+TH: หุ่นยนต์ขัดพื้น หุ่นยนต์กวาดพื้น และรถโฟล์คลิฟท์อัตโนมัติ สำหรับโรงพยาบาล โรงงาน คลังสินค้า และห้างสรรพสินค้า ขอใบเสนอราคาได้ที่นี่ ตอบกลับโดยปกติภายใน 1 วันทำการ
 
 
 ================================================================
@@ -3226,8 +3226,8 @@ The catalogue design of the home page and the site header. The Thai
 here is a first draft by the developer, not the translator: review it.
 
 [CATALOGUE.strap]
-EN: Commercial cleaning robots · Thailand
-TH: หุ่นยนต์ทำความสะอาดเชิงพาณิชย์ · ประเทศไทย
+EN: Cleaning robots and autonomous forklifts · Thailand
+TH: หุ่นยนต์ทำความสะอาดและรถโฟล์คลิฟท์อัตโนมัติ · ประเทศไทย
 
 [CATALOGUE.skip]
 EN: Skip to the robot catalogue
