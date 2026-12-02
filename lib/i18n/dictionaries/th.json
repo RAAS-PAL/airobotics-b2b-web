@@ -35,7 +35,7 @@
   "CATALOGUE.card_view": "ดูรายละเอียดรุ่น",
   "CATALOGUE.card_view_aria": "ดูรายละเอียด {model}",
   "CATALOGUE.cat_all": "หุ่นยนต์ทั้งหมด",
-  "CATALOGUE.cat_pallet": "ขนย้ายพาเลท",
+  "CATALOGUE.cat_pallet": "ขนย้ายและจัดเก็บพาเลท",
   "CATALOGUE.cat_scrub": "ขัดและซับแห้ง",
   "CATALOGUE.cat_sweep": "กวาดเศษขยะ",
   "CATALOGUE.cat_vacuum": "ดูดฝุ่นและทำความสะอาดเฉพาะจุด",

@@ -4013,7 +4013,7 @@ EN: Food & pharmaceuticals
 TH:
 
 [CATALOGUE.cat_pallet]
-EN: Move pallets
+EN: Move & stack pallets
 TH:
 
 [CATALOGUE.hero2_cta]

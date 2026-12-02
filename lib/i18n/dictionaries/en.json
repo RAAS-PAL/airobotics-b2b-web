@@ -35,7 +35,7 @@
   "CATALOGUE.card_view": "View model",
   "CATALOGUE.card_view_aria": "View {model} details",
   "CATALOGUE.cat_all": "All robots",
-  "CATALOGUE.cat_pallet": "Move pallets",
+  "CATALOGUE.cat_pallet": "Move & stack pallets",
   "CATALOGUE.cat_scrub": "Scrub & dry",
   "CATALOGUE.cat_sweep": "Sweep debris",
   "CATALOGUE.cat_vacuum": "Vacuum & spot-clean",

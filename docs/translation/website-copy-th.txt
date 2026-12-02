@@ -4035,8 +4035,8 @@ EN: Food & pharmaceuticals
 TH: อาหารและยา
 
 [CATALOGUE.cat_pallet]
-EN: Move pallets
-TH: ขนย้ายพาเลท
+EN: Move & stack pallets
+TH: ขนย้ายและจัดเก็บพาเลท
 
 [CATALOGUE.hero2_cta]
 EN: See the forklifts

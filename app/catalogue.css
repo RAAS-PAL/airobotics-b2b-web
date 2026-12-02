@@ -603,8 +603,8 @@
   min-height: 196px;
   padding: 22px 12px 10px;
   background:
-    radial-gradient(ellipse at 50% 42%, var(--color-studio), transparent 73%),
-    var(--color-slate);
+    radial-gradient(ellipse at 50% 42%, var(--color-well-light), transparent 73%),
+    var(--color-well);
   border-bottom: 1px solid var(--color-line);
 }
 .c-product-image img {
@@ -616,7 +616,7 @@
 }
 @media (hover: hover) {
   .c-product-image:hover {
-    --color-studio: var(--color-studio-hot);
+    --color-well-light: var(--color-well-hot);
   }
 }
 .c-product-image:focus-visible {

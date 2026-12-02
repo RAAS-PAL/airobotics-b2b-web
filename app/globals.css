@@ -15,6 +15,12 @@
   --color-slate: #414a5c; /* image wells */
   --color-studio: #586478; /* the light behind a robot in its well */
   --color-studio-hot: #647085;
+  /* The robot cards' photo well: the slate above, a few steps lighter, so
+     the dark machines stand clear of it. Separate tokens because the search
+     button shares --color-slate. */
+  --color-well: #5d687c;
+  --color-well-light: #7f8ba0;
+  --color-well-hot: #8c98ad;
   --color-line: #46505f; /* dividers and panel borders */
   --color-control: #6a7688; /* borders of things you can press or type in */
   --color-selected: #392f25; /* the chosen filter: orange-tinted ground */
