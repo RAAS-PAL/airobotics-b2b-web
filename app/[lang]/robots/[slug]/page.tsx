@@ -139,7 +139,9 @@ export default async function RobotPage({
                   src={images.front}
                   alt=""
                   aria-hidden="true"
-                  className="h-auto w-[32%] max-w-[9rem] shrink-0 drop-shadow-2xl sm:hidden"
+                  className={`h-auto w-[32%] max-w-[9rem] shrink-0 drop-shadow-2xl ${
+                    images.heroForegroundFrom === "lg" ? "lg:hidden" : "sm:hidden"
+                  }`}
                   sizes="9rem"
                 />
               )}

@@ -77,6 +77,9 @@ export type RobotImages = {
   heroForeground?: { src: StaticImageData; alt: string };
   /** positioning override for the hero cutout; defaults to a bottom-right portrait slot */
   heroForegroundClass?: string;
+  /** the breakpoint the hero cutout appears from; below it, the front cut-out
+   *  stands beside the model name instead. Defaults to sm. */
+  heroForegroundFrom?: "sm" | "lg";
   /** transparent product cut-out for cards and lineup */
   product?: StaticImageData;
   /** front-facing trimmed cut-out: catalogue cards, and beside the model
@@ -314,6 +317,9 @@ export const robotImages: Record<string, RobotImages> = {
       src: apx20Cutout,
       alt: "APX20 autonomous pallet truck, three-quarter front view",
     },
+    heroForegroundClass:
+      "pointer-events-none absolute inset-y-10 right-[max(1.25rem,calc(50%-41.875rem))] z-0 hidden w-[min(28vw,24rem)] items-center justify-center lg:flex [&>img]:max-h-full [&>img]:max-w-full [&>img]:w-auto",
+    heroForegroundFrom: "lg",
     product: apx20Cutout,
     front: apx20Cutout,
     features: {
@@ -332,6 +338,9 @@ export const robotImages: Record<string, RobotImages> = {
       src: ar15Cutout,
       alt: "AR15 autonomous reach truck, three-quarter front view",
     },
+    heroForegroundClass:
+      "pointer-events-none absolute inset-y-10 right-[max(1.25rem,calc(50%-41.875rem))] z-0 hidden w-[min(28vw,24rem)] items-center justify-center lg:flex [&>img]:max-h-full [&>img]:max-w-full [&>img]:w-auto",
+    heroForegroundFrom: "lg",
     product: ar15Cutout,
     front: ar15Cutout,
     features: {
