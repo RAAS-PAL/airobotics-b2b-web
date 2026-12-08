@@ -360,7 +360,7 @@ TH: หุ่นยนต์ปลอดภัยหรือไม่เมื�
 
 [HOME.faq.safety_a]
 EN: The machines detect obstacles at up to 150 m, including protruding objects and the floor-to-ceiling glass that defeats simpler sensors. The S5 additionally recognises forklifts and AGVs and keeps clear of them.
-TH: หุ่นยนต์ตรวจจับสิ่งกีดขวางได้ในระยะสูงสุด 150 m รวมถึงวัตถุที่ยื่นออกมาและผนังกระจกสูงจรดเพดานที่เซ็นเซอร์ทั่วไปมักตรวจไม่พบ รุ่น S5 ยังสามารถตรวจจับรถโฟล์คลิฟต์และ AGV พร้อมรักษาระยะห่างและหลีกเลี่ยงได้โดยอัตโนมัติ
+TH: หุ่นยนต์ตรวจจับสิ่งกีดขวางได้ในระยะสูงสุด 150 m รวมถึงวัตถุที่ยื่นออกมาและผนังกระจกสูงจรดเพดานที่เซนเซอร์ทั่วไปมักตรวจไม่พบ รุ่น S5 ยังสามารถตรวจจับรถโฟล์คลิฟต์และ AGV พร้อมรักษาระยะห่างและหลีกเลี่ยงได้โดยอัตโนมัติ
 
 [HOME.faq.support_q]
 EN: Do you service and support these in Thailand?
@@ -1059,7 +1059,7 @@ TH: มองเห็นเส้นทางล่วงหน้าได้�
 
 [ROBOT.l4.f3.body]
 EN: A 32-beam 3D LiDAR with 150 m of range, backed by 3D depth cameras and bumper sensors, maps the building and everything moving through it — so the L4 plans clean lines and gives people and pallet trucks a wide berth.
-TH: 32-beam 3D LiDAR ระยะ 150 m ทำงานร่วมกับกล้อง 3D depth และเซ็นเซอร์กันชน เพื่อสร้างแผนที่อาคารและตรวจจับสิ่งที่เคลื่อนไหวในพื้นที่ ช่วยให้ L4 วางเส้นทางทำความสะอาดได้เป็นระเบียบและเว้นระยะจากคนหรือรถลากพาเลทอย่างปลอดภัย
+TH: 32-beam 3D LiDAR ระยะ 150 m ทำงานร่วมกับกล้อง 3D depth และเซนเซอร์กันชน เพื่อสร้างแผนที่อาคารและตรวจจับสิ่งที่เคลื่อนไหวในพื้นที่ ช่วยให้ L4 วางเส้นทางทำความสะอาดได้เป็นระเบียบและเว้นระยะจากคนหรือรถลากพาเลทอย่างปลอดภัย
 
 [ROBOT.l4.f3.bullet1]
 EN: 32-beam 3D LiDAR, 150 m detection range
@@ -1067,7 +1067,7 @@ TH: 32-beam 3D LiDAR ระยะตรวจจับ 150 m
 
 [ROBOT.l4.f3.bullet2]
 EN: 3D depth cameras and bumper sensors
-TH: กล้อง 3D depth และเซ็นเซอร์กันชน
+TH: กล้อง 3D depth และเซนเซอร์กันชน
 
 [ROBOT.l4.f3.bullet3]
 EN: Re-plans live when the aisle changes
@@ -1876,7 +1876,7 @@ TH: ผสานเลเซอร์และการมองเห็น
 
 [ROBOT.c5.f2.body]
 EN: Laser-vision fusion positioning keeps the C5 located when either sensor alone would drift — through glass atriums, past mirrored shopfronts, across the wide open floors that defeat pure-LiDAR machines.
-TH: ระบบระบุตำแหน่งแบบผสานเลเซอร์และการมองเห็นช่วยให้ C5 รักษาตำแหน่งได้แม่นยำ แม้ในพื้นที่ที่เซ็นเซอร์ชนิดเดียวอาจคลาดเคลื่อน เช่น โถงกระจก หน้าร้านที่มีกระจกเงา หรือพื้นที่เปิดกว้างที่ระบบ LiDAR เพียงอย่างเดียวทำงานได้ยาก
+TH: ระบบระบุตำแหน่งแบบผสานเลเซอร์และการมองเห็นช่วยให้ C5 รักษาตำแหน่งได้แม่นยำ แม้ในพื้นที่ที่เซนเซอร์ชนิดเดียวอาจคลาดเคลื่อน เช่น โถงกระจก หน้าร้านที่มีกระจกเงา หรือพื้นที่เปิดกว้างที่ระบบ LiDAR เพียงอย่างเดียวทำงานได้ยาก
 
 [ROBOT.c5.f2.bullet1]
 EN: Laser-vision fusion positioning
@@ -2527,7 +2527,7 @@ TH: ชิปประมวลผล AI
 
 [ROBOT.v3.spec_lidar]
 EN: LiDAR
-TH: เซ็นเซอร์นำทาง
+TH: เซนเซอร์นำทาง
 
 [ROBOT.v3.specgroup3_title]
 EN: Dimensions & movement
@@ -3036,7 +3036,7 @@ TH: หน้าจอควบคุมบน L50 แสดงงานทำ�
 
 [ALT.l50.safety]
 EN: Top-down view of the L50 sensor head: 150 m detection range, protruding-object and glass detection
-TH: มุมมองจากด้านบนของชุดเซ็นเซอร์ L50: ระยะตรวจจับ 150 m พร้อมตรวจจับวัตถุยื่นออกมาและกระจก
+TH: มุมมองจากด้านบนของชุดเซนเซอร์ L50: ระยะตรวจจับ 150 m พร้อมตรวจจับวัตถุยื่นออกมาและกระจก
 
 [ALT.l50.app]
 EN: Completed-run report in the AI Robotics app: route map, coverage, water use and cleaning time
@@ -3487,7 +3487,7 @@ TH: เปิดแบบฟอร์มขอใบเสนอราคา
 
 [ROBOT.l3.fit]
 EN: Clinics, corridors and tighter layouts
-TH: คลินิก ทางเดิน และพื้นที่ที่มีผังแคบ
+TH: คลินิก ทางเดิน และพื้นที่ที่มีทางเดินแคบ
 
 [ROBOT.l3.summary]
 EN: Scrub and dry hard floors where a larger machine won’t comfortably fit.
